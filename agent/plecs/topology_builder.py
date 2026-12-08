@@ -80,6 +80,9 @@ LAYOUT_WIDTH = 1120
 LAYOUT_HEIGHT = 500
 MARGIN = 100
 
+# 进程内候选模板记忆（见 _candidates_cached）
+_CANDIDATE_MEMO: dict = {}
+
 
 class TopologyError(PlacementError):
     """拓扑生成失败：输入参数非法、模板/端子/参数名无证据、写入后自证不符。"""
@@ -265,6 +268,40 @@ def _candidate_models(model_path, models, roots) -> list:
     return ordered
 
 
+def _candidates_cached(model_path, models, roots):
+    """候选模板列表 + 指纹的进程内记忆（V8.2 提速）。
+
+    MCP Server 是长驻进程，而模板库（PLECS 安装目录）几乎不变；目录 rglob 与
+    逐文件 stat 每次生成都会重复。这里按 (model_path, models, roots) 记住结果，
+    命中后直接复用，省掉「列目录 + 指纹」这一层。
+
+    文件级变化仍由跨进程的 template_cache.json 兜底（它比的是 mtime 指纹）；
+    本缓存最坏情况是漏看本进程存活期间新增的模板文件——重启 MCP 即失效。
+    设 PLECS_TEMPLATE_CACHE=off 一并关闭。
+    """
+
+    if not template_cache.cache_enabled():
+        candidates = _candidate_models(model_path, models, roots)
+        return candidates, template_cache.file_fingerprint(candidates)
+
+    key = (
+        str(Path(model_path).resolve()) if model_path else None,
+        tuple(str(Path(item).resolve()) for item in (models or ())),
+        tuple(str(Path(item))
+              for item in (roots if roots is not None else TEMPLATE_ROOTS)),
+    )
+    hit = _CANDIDATE_MEMO.get(key)
+
+    if hit is not None:
+        return hit
+
+    candidates = _candidate_models(model_path, models, roots)
+    fingerprint = template_cache.file_fingerprint(candidates)
+    _CANDIDATE_MEMO[key] = (candidates, fingerprint)
+
+    return candidates, fingerprint
+
+
 def _cache_key(needed: dict, candidates) -> str:
     """缓存键：需求（类型 + 端子号）+ 候选文件路径集合。
 
@@ -367,12 +404,11 @@ def mine_templates(requirements, *, model_path=None, models=None,
     if not needed:
         raise TopologyError("mine_templates 需要至少一个「元件类型 → 端子号」需求")
 
-    candidates = _candidate_models(model_path, models, roots)
+    candidates, fingerprint = _candidates_cached(model_path, models, roots)
 
     # ---- 缓存查询：命中就直接返回（仍做端子覆盖性校验）----
     cache_data = None
     cache_key = None
-    fingerprint = None
 
     if use_cache is None:
         use_cache = template_cache.cache_enabled()
@@ -380,7 +416,6 @@ def mine_templates(requirements, *, model_path=None, models=None,
     if use_cache and candidates:
 
         try:
-            fingerprint = template_cache.file_fingerprint(candidates)
             cache_key = _cache_key(needed, candidates)
             cache_data = template_cache.load()
             payload = template_cache.get_entry(cache_data, cache_key,

@@ -4245,6 +4245,7 @@ def plecs_build_topology(
         f"输出文件：{result.output_path}",
         "下一步：plecs_open_model 载入 → plecs_simulate 取顶层 Output 波形"
         "（本模型的 Output 端口已在根级声明，能直接拿到曲线）。",
+        "生成多个版本后，可用 plecs_cleanup(keep=[最终文件名]) 清理中间测试版本。",
     ])
 
 
@@ -4422,6 +4423,7 @@ def plecs_build_circuit(
         f"输出文件：{result.output_path}",
         "下一步：plecs_inspect_schematic 复核 → plecs_open_model 载入 → "
         "plecs_simulate 取波形（顶层 Output 端口已自动在根级声明）。",
+        "生成多个版本后，可用 plecs_cleanup(keep=[最终文件名]) 清理中间测试版本。",
     ])
 
 
@@ -4560,6 +4562,157 @@ def plecs_connect(
     lines.append(f"输出文件：{wires[0].output_path}")
     lines.append("下一步：plecs_lint_schematic 查几何（R1 幽灵线 / R3 端子重复），"
                  "再用 plecs_open_model 载入。")
+
+    return "\n".join(lines)
+
+
+@mcp.tool()
+def plecs_cleanup(
+    directory: str | None = None,
+    keep: list | None = None,
+    confirm: bool = False,
+    pattern: str = "auto"
+) -> str:
+    """
+    清理生成过程中留下的中间/测试版本文件，只保留最终交付文件（V8.3）。
+
+    典型用法：生成最终电路后调用一次，keep 写最终文件名（或相对路径），
+    工具会删掉同目录下明显是「中间/测试版本」的 .plecs 与临时数据。
+
+    directory ：清理目录，缺省 results\\TEST。只允许落在本项目 results\\ 内。
+    keep      ：要保留的文件名或相对路径（相对 directory）；这些永不删除。
+    confirm   ：默认 False = 只列出将要删除的文件，不真删；True 才执行删除。
+    pattern   ："auto"（默认）按后缀/目录名识别中间文件；
+                "versions" 只删带版本号后缀的（*_v2、*_v16 …）；
+                "all" 删除目录下除 keep 外的全部文件（慎用）。
+
+    识别为「中间/测试」的规则（pattern=auto）：
+      - 位于 _tmp / _superseded 子目录内；
+      - 文件名以 probe_ / tmp_ / _ 开头；
+      - 文件名匹配 *_v<N>、*_test / *_copy / *_backup / *_draft / *_old；
+      - 扩展名为 .npz / .bak 的临时数据。
+
+    安全保证：只删普通文件、不删目录、不跟随符号链接；路径规范化后必须落在
+    本项目 results 内，否则拒绝；keep 里列出的路径一律保护；返回逐文件清单。
+    """
+
+    root = (os.path.abspath(str(directory).strip())
+            if directory and str(directory).strip() else TEST_DIR)
+    results_root = os.path.abspath(RESULTS_DIR)
+
+    if not (root == results_root
+            or root.startswith(results_root + os.sep)):
+        return (f"参数无效：directory 必须落在本项目 results 目录内"
+                f"（{results_root}），收到 {root}")
+
+    if not os.path.isdir(root):
+        return f"目录不存在：{root}"
+
+    keep_set: set = set()
+
+    try:
+        keep_items = _normalize_circuit_items(keep, "keep")
+
+    except ValueError as exc:
+        return f"参数无效：{exc}"
+
+    for item in keep_items:
+        text = str(item)
+
+        if os.path.isabs(text):
+            keep_set.add(os.path.normcase(os.path.abspath(text)))
+        else:
+            keep_set.add(
+                os.path.normcase(os.path.abspath(os.path.join(root, text))))
+
+    pattern = str(pattern or "auto").strip().lower()
+
+    if pattern not in ("auto", "versions", "all"):
+        return "参数无效：pattern 只支持 auto / versions / all，收到 %r" % pattern
+
+    def is_intermediate(rel: str, name: str, ext: str) -> bool:
+        if pattern == "all":
+            return True
+
+        parts = rel.replace("\\", "/").split("/")
+
+        if any(part in ("_tmp", "_superseded") for part in parts):
+            return True
+
+        lower = name.lower()
+
+        if pattern == "versions":
+            return bool(re.search(r"_v\d+", lower)) and ext in (".plecs",)
+
+        if ext in (".npz", ".bak"):
+            return True
+
+        if lower.startswith(("probe_", "tmp_", "_")):
+            return True
+
+        if re.search(r"_v\d+", lower):
+            return True
+
+        return any(marker in lower
+                   for marker in ("_test", "_copy", "_backup",
+                                  "_draft", "_old"))
+
+    candidates = []
+    protected = 0
+
+    for dirpath, _dirnames, filenames in os.walk(root):
+        for name in filenames:
+            full = os.path.join(dirpath, name)
+            rel = os.path.relpath(full, root)
+
+            if os.path.normcase(os.path.abspath(full)) in keep_set:
+                protected += 1
+                continue
+
+            ext = os.path.splitext(name)[1].lower()
+
+            if is_intermediate(rel, name, ext):
+                candidates.append(full)
+
+    lines = [f"目录：{root}"]
+
+    if not candidates:
+        lines.append("没有需要清理的中间文件（目录干净，或全部被 keep 保护）。")
+        return "\n".join(lines)
+
+    lines.append(f"待清理 {len(candidates)} 个中间文件：")
+
+    for full in sorted(candidates):
+        lines.append("  - %s" % os.path.relpath(full, root))
+
+    lines.append(f"被 keep 保护（不删）：{protected} 个")
+
+    if not confirm:
+        lines.append("")
+        lines.append("本次为预览（dry-run），未删除任何文件。"
+                     "确认清单无误后传 confirm=True 执行。")
+        return "\n".join(lines)
+
+    deleted = 0
+    failed = 0
+
+    for full in candidates:
+        try:
+            if os.path.islink(full):
+                failed += 1
+                lines.append(f"  跳过（符号链接，不删）："
+                             f"{os.path.relpath(full, root)}")
+                continue
+
+            os.remove(full)
+            deleted += 1
+
+        except OSError as exc:
+            failed += 1
+            lines.append(f"  删除失败：{os.path.relpath(full, root)}（{exc}）")
+
+    lines.append("")
+    lines.append(f"删除完成：成功 {deleted} 个，失败 {failed} 个。")
 
     return "\n".join(lines)
 

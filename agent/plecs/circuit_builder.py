@@ -639,7 +639,7 @@ def _normalize_links(values, default_wire_type: str = ELECTRICAL_WIRE_TYPE
 
 
 # ---------------------------------------------------------------------------
-# 自动布局（没给坐标的元件按网格排开）
+# 自动布局（没给坐标的元件按功能区排开）
 # ---------------------------------------------------------------------------
 #
 # 间距沿用 BUCK 布局的实测安全值：相邻元件至少留 300 格，否则 PLECS 的自动
@@ -649,31 +649,105 @@ AUTO_LAYOUT_DX = 300
 AUTO_LAYOUT_DY = 200
 AUTO_LAYOUT_COLUMNS = 4
 
+# 控制/信号类元件：自动布局时集中到顶部「控制带」，按信号流从左到右排，
+# 不再与功率器件混进同一个网格里（解决 PID/求和/比较器被拆散的问题）。
+_CONTROL_TYPES = {
+    "Sum", "Reference", "RelationalOperator", "TriangleGenerator",
+    "SawtoothGenerator", "PulseGenerator", "Constant", "Step", "Function",
+    "Gain", "Math", "SignalGenerator", "SineWaveGenerator", "RampGenerator",
+    "Clock", "Manual Switch", "Switch", "Mux", "Demux", "SampleAndHold",
+    "Differentiator", "Integrator", "TransferFunction",
+}
 
-def _assign_positions(specs, *, origin, occupied=(), columns: int = AUTO_LAYOUT_COLUMNS):
-    """给缺坐标的元件补坐标；已有坐标的一个都不动。"""
+# 信号标签（From / Goto）：归入控制带，紧邻它们桥接的模块。
+_SIGNAL_TYPES = {"From", "Goto"}
 
-    taken = set(occupied)
+# 测量/观察类元件：放在功率带下方单独一排，靠近被测对象。
+_MEASURE_TYPES = {"Voltmeter", "Ammeter", "Scope", "Output", "Probe"}
 
-    for spec in specs:
-        if spec.x is not None and spec.y is not None:
-            taken.add((spec.x, spec.y))
+
+def _component_kind(component_type: str) -> str:
+    """把元件类型归入 control / signal / measure / power 四类。"""
+
+    kind = component_type.strip()
+
+    if kind in _SIGNAL_TYPES:
+        return "signal"
+
+    if kind in _CONTROL_TYPES:
+        return "control"
+
+    if kind in _MEASURE_TYPES:
+        return "measure"
+
+    return "power"
+
+
+def _control_flow_order(specs, link_specs) -> list:
+    """按信号流给控制类元件排序（拓扑序，同层稳定按输入顺序）。"""
+
+    names = [spec.name for spec in specs]
+    name_set = set(names)
+    indeg = {name: 0 for name in names}
+    adj = {name: [] for name in names}
+
+    def add_edge(src, dst) -> None:
+        if src != dst and src in name_set and dst in name_set:
+            adj[src].append(dst)
+            indeg[dst] += 1
+
+    for spec in (link_specs or ()):
+        add_edge(spec.component_a, spec.component_b)
+
+        for component, _port, _points in getattr(spec, "branches", ()) or ():
+            add_edge(spec.component_a, component)
+
+    order: list = []
+    placed: set = set()
+
+    while len(order) < len(names):
+        progressed = False
+
+        for name in names:
+            if name in placed:
+                continue
+
+            if indeg[name] <= 0:
+                order.append(name)
+                placed.add(name)
+
+                for nxt in adj[name]:
+                    indeg[nxt] -= 1
+
+                progressed = True
+                break
+
+        if not progressed:
+            # 出现环或重复边导致的不可达：剩余元件按输入顺序兜底
+            for name in names:
+                if name not in placed:
+                    order.append(name)
+                    placed.add(name)
+            break
+
+    by_name = {spec.name: spec for spec in specs}
+
+    return [by_name[name] for name in order]
+
+
+def _fill_band(specs, taken, start_x, start_y, columns):
+    """把一组元件从左到右、按 columns 列换行排进网格。"""
 
     filled = []
     slot = 0
 
     for spec in specs:
-
-        if spec.x is not None and spec.y is not None:
-            filled.append(spec)
-            continue
-
         while True:
             column = slot % columns
             row = slot // columns
             slot += 1
-            x = origin[0] + column * AUTO_LAYOUT_DX
-            y = origin[1] + row * AUTO_LAYOUT_DY
+            x = start_x + column * AUTO_LAYOUT_DX
+            y = start_y + row * AUTO_LAYOUT_DY
 
             if (x, y) not in taken:
                 break
@@ -681,7 +755,64 @@ def _assign_positions(specs, *, origin, occupied=(), columns: int = AUTO_LAYOUT_
         taken.add((x, y))
         filled.append(replace(spec, x=x, y=y))
 
-    return filled
+    if specs:
+        next_y = start_y + ((slot - 1) // columns + 1) * AUTO_LAYOUT_DY
+    else:
+        next_y = start_y
+
+    return filled, next_y
+
+
+def _assign_positions(specs, *, origin, occupied=(),
+                      columns: int = AUTO_LAYOUT_COLUMNS,
+                      link_specs=None):
+    """给缺坐标的元件补坐标；已有坐标的一个都不动。
+
+    缺坐标的元件按功能区从上到下排：
+      1. 控制带：控制/信号类元件，按信号流从左到右（Sum → PID → 比较器…）；
+      2. 功率带：电阻/电容/电感/开关/电源等，按网格排；
+      3. 测量带：电压表/电流表/示波器/Output，单独一排。
+    """
+
+    taken = set(occupied)
+    explicit = []
+
+    for spec in specs:
+        if spec.x is not None and spec.y is not None:
+            taken.add((spec.x, spec.y))
+            explicit.append(spec)
+
+    pending = [spec for spec in specs
+               if spec.x is None or spec.y is None]
+
+    if not pending:
+        return list(specs)
+
+    control, power, measure = [], [], []
+
+    for spec in pending:
+        kind = _component_kind(spec.component_type)
+
+        if kind in ("control", "signal"):
+            control.append(spec)
+        elif kind == "measure":
+            measure.append(spec)
+        else:
+            power.append(spec)
+
+    control = _control_flow_order(control, link_specs)
+
+    start_x, start_y = origin
+    placed_control, y1 = _fill_band(control, taken, start_x, start_y, columns)
+    placed_power, y2 = _fill_band(power, taken, start_x, y1, columns)
+    placed_measure, _ = _fill_band(measure, taken, start_x, y2, columns)
+
+    by_name = {spec.name: spec for spec in explicit}
+
+    for spec in placed_control + placed_power + placed_measure:
+        by_name[spec.name] = spec
+
+    return [by_name[spec.name] for spec in specs]
 
 
 def _route_links(specs, link_specs, document, *, blank_canvas: bool) -> list:
@@ -997,12 +1128,19 @@ def _plan_with_library(document, specs, link_specs, *, seen, existing_names,
                                   info.source, sorted(allowed)))
 
     if auto_layout:
+        needs_layout = any(spec.x is None or spec.y is None for spec in specs)
         origin = ((MARGIN, MARGIN)
                   if blank_canvas or not document.components
                   else _suggest_origin(document))
         occupied = (set() if blank_canvas
                     else {tuple(block.position) for block in document.components})
-        specs = _assign_positions(specs, origin=origin, occupied=occupied)
+        specs = _assign_positions(specs, origin=origin, occupied=occupied,
+                                  link_specs=link_specs)
+
+        if needs_layout:
+            notes.append(
+                "自动布局：控制模块（PID/求和/比较器等）按信号流集中排在顶部"
+                "控制带，功率器件居中网格，测量元件在底部（间距 300×200）。")
 
     else:
         missing = [spec.name for spec in specs
