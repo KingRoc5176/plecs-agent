@@ -71,6 +71,64 @@ GRID = 5
 BOX_HALF_VERTICAL = (50, 130)       # 竖直放置（up/down）：(半宽, 半高)
 BOX_HALF_HORIZONTAL = (130, 50)     # 水平放置（left/right）：(半宽, 半高)
 
+# 端子偏移表：(Type, Direction, Flipped) -> {terminal: (dx, dy)}，相对元件中心。
+# 与 server/check_connection_geometry.py 同源（BUCK / sync_buck 实测校准）。
+#
+# 为什么路由不再用「元件中心」：真实端子距中心只有 ±20 左右，之前用中心当
+# 端点算折点，折点与端子错位，PLECS 会用真实端子再补一段线，于是出现大跨度
+# 飞线和斜穿元件（V8.4 修复）。
+TERMINAL_OFFSETS = {
+    ("DCVoltageSource", "up", "off"): {1: (0, -84), 2: (0, 4)},
+    ("DCVoltageSource", "down", "off"): {1: (0, -110), 2: (0, 100)},
+    ("MosfetWithDiode", "up", "off"): {1: (0, -19), 2: (0, 21), 3: (-29, 0)},
+    ("MosfetWithDiode", "down", "off"): {1: (0, 19), 2: (0, -21), 3: (-29, 0)},
+    ("MosfetWithDiode", "right", "off"): {1: (-19, 0), 2: (21, 0), 3: (0, -29)},
+    ("MosfetWithDiode", "left", "off"): {1: (19, 0), 2: (-21, 0), 3: (0, -29)},
+    ("Inductor", "right", "off"): {1: (-27, 0), 2: (27, 0)},
+    ("Inductor", "left", "off"): {1: (27, 0), 2: (-27, 0)},
+    ("Inductor", "up", "off"): {1: (0, -27), 2: (0, 27)},
+    ("Inductor", "down", "off"): {1: (0, 27), 2: (0, -27)},
+    ("Capacitor", "down", "on"): {1: (0, -24), 2: (0, 11)},
+    ("Capacitor", "down", "off"): {1: (0, -24), 2: (0, 11)},
+    ("Capacitor", "up", "on"): {1: (0, 24), 2: (0, -11)},
+    ("Capacitor", "up", "off"): {1: (0, 24), 2: (0, -11)},
+    ("Resistor", "down", "on"): {1: (0, -19), 2: (0, 16)},
+    ("Resistor", "down", "off"): {1: (0, -19), 2: (0, 16)},
+    ("Resistor", "right", "off"): {1: (-20, 0), 2: (20, 0)},
+    ("Resistor", "left", "off"): {1: (20, 0), 2: (-20, 0)},
+    ("Voltmeter", "down", "on"): {1: (0, -14), 2: (0, 21), 3: (-15, 0)},
+    ("Voltmeter", "up", "off"): {1: (0, 14), 2: (0, -21), 3: (-15, 0)},
+    ("Ground", "right", "off"): {1: (0, 0)},
+    ("Output", "right", "off"): {1: (-10, 0)},
+}
+
+
+def terminal_xy(name, port, positions, directions, kinds=None):
+    """元件端子绝对坐标；查不到类型/方向/端子时退回元件中心（旧行为）。"""
+
+    position = positions.get(name)
+
+    if position is None:
+        return None
+
+    kind = (kinds or {}).get(name)
+    direction = (directions.get(name) or "right").lower()
+
+    offsets = None
+
+    if kind:
+        offsets = TERMINAL_OFFSETS.get((kind, direction, "off"))
+
+        if offsets is None:
+            offsets = TERMINAL_OFFSETS.get((kind, direction, "on"))
+
+    if not offsets or port not in offsets:
+        return tuple(position)
+
+    dx, dy = offsets[port]
+
+    return (position[0] + dx, position[1] + dy)
+
 # 坐标绝对值上限：超出说明调用方传了脏数据（真实画布不会这么大）
 _COORDINATE_LIMIT = 100000
 
@@ -162,9 +220,9 @@ def route_points(positions, directions, src_key: str, dst_key: str, *,
     else:                                           # 错开 → L 形两种走法
         candidates = [(ax, by), (bx, ay)]
 
-    snapped = [(snap_coordinate(x, "route.x", error=error),
-                snap_coordinate(y, "route.y", error=error))
-               for x, y in candidates]
+    # 不做网格吸附：L 形拐点必须与端子严格共线。真实端子常落在 y=41 这种
+    # 非 5 倍坐标上，吸附到 40 会把最后一段变成 1 格斜线（V8.4 飞线根因）。
+    snapped = [(int(round(x)), int(round(y))) for x, y in candidates]
 
     for point in snapped:
         if outside_symbols(point, positions, directions):
@@ -205,9 +263,8 @@ def route_from(point, positions, directions, dst_key: str, *,
 
     candidates = [(px, dy), (dx, py)]     # 两种 L 形（先竖后横 / 先横后竖）
 
-    snapped = [(snap_coordinate(x, "route.x", error=error),
-                snap_coordinate(y, "route.y", error=error))
-               for x, y in candidates]
+    # 同样不做网格吸附：拐点必须与端子共线。
+    snapped = [(int(round(x)), int(round(y))) for x, y in candidates]
 
     # 起点本身常在元件符号里（主干终点通常贴着元件），所以只校验拐点。
     for candidate in snapped:
@@ -221,7 +278,9 @@ def route_from(point, positions, directions, dst_key: str, *,
 # 而端子引线还会再外伸一段（`BUCK.plecs` 实测 Capacitor(down) 的端子偏移是
 # (0,-70)/(0,+50)）。走线压到引线上同样会被 PLECS 判成
 # `Unconnected terminals overlapped by other elements`，所以避障矩形要外扩。
-LEAD_MARGIN = 80
+# V8.4：从 80 收到 30。端子实测距中心只有 ±20~24，80 会把每个元件外扩成
+# 200 宽的禁区，逼着路由器绕大 U 形（用户反馈的「飞线」主因之一）。
+LEAD_MARGIN = 30
 
 # 绕行时试探的偏移量（模型单位，均为 5 的倍数，便于对齐网格）。
 # 档位要覆盖到「绕过整片电路」的量级：三相逆变器里 GND 到最左上角的
@@ -230,11 +289,11 @@ LEAD_MARGIN = 80
 DETOUR_STEPS = (60, 100, 140, 180, 240, 320, 420, 540, 700, 900, 1150)
 
 
-def obstacle_rects(positions: dict, directions: dict, kinds: dict,
-                   skip=()) -> list:
-    """每个元件的避障矩形 `(x1, y1, x2, y2)`（符号外框 + 端子引线余量）。"""
+def obstacle_entries(positions: dict, directions: dict, kinds: dict,
+                     skip=()) -> list:
+    """每个元件的避障矩形，带元件名：`[(name, (x1, y1, x2, y2)), ...]`。"""
 
-    rects = []
+    entries = []
 
     for name, position in positions.items():
         if name in skip:
@@ -253,10 +312,18 @@ def obstacle_rects(positions: dict, directions: dict, kinds: dict,
             x1, y1 = position[0] - half_w, position[1] - half_h
             x2, y2 = position[0] + half_w, position[1] + half_h
 
-        rects.append((x1 - LEAD_MARGIN, y1 - LEAD_MARGIN,
-                      x2 + LEAD_MARGIN, y2 + LEAD_MARGIN))
+        entries.append((name, (x1 - LEAD_MARGIN, y1 - LEAD_MARGIN,
+                               x2 + LEAD_MARGIN, y2 + LEAD_MARGIN)))
 
-    return rects
+    return entries
+
+
+def obstacle_rects(positions: dict, directions: dict, kinds: dict,
+                   skip=()) -> list:
+    """每个元件的避障矩形 `(x1, y1, x2, y2)`（符号外框 + 端子引线余量）。"""
+
+    return [rect for _name, rect in
+            obstacle_entries(positions, directions, kinds, skip)]
 
 
 def _segment_hits(rect, p1, p2) -> bool:
@@ -283,6 +350,23 @@ def _segment_hits(rect, p1, p2) -> bool:
     return True         # 斜线段一律算冲突：调用方不该产出斜段
 
 
+def _point_near_segment(point, segment, radius: float = 14.0) -> bool:
+    """点到轴对齐线段的距离是否在 `radius` 内（用来放行本网端子附近）。"""
+
+    px, py = point
+    (ax, ay), (bx, by) = segment
+
+    if ax == bx:
+        lo, hi = sorted((ay, by))
+        return abs(px - ax) <= radius and lo - radius <= py <= hi + radius
+
+    if ay == by:
+        lo, hi = sorted((ax, bx))
+        return abs(py - ay) <= radius and lo - radius <= px <= hi + radius
+
+    return True
+
+
 def path_blocked(path, rects) -> bool:
     """折线路径是否有任意一段穿过元件（`path` 是点序列，含起止点）。"""
 
@@ -306,7 +390,10 @@ def _detour_candidates(start, end) -> list:
     if sy == ey or sx == ex:                 # 同行/同列：先试直线
         candidates = [[start, end]]
     else:
-        candidates = [[start, (sx, ey), end], [start, (ex, sy), end]]
+        # 先「沿起始轴走」再拐（水平优先）：母线/滤波轨道的起点通常就在
+        # 轨线高度上，这样优先保持长横线在轨道上，而不是先钻进元件行
+        # （V8.4：中性轨曾先横穿 RC 电阻本体）。
+        candidates = [[start, (ex, sy), end], [start, (sx, ey), end]]
 
     # U 形绕行：先离开两端元件，再横过去/竖过去，最后回到目标
     for step in DETOUR_STEPS:
@@ -323,7 +410,8 @@ def _detour_candidates(start, end) -> list:
 
 
 def route_avoiding(start, positions: dict, directions: dict, kinds: dict,
-                   dst_key: str, *, error=RoutingError, skip=()) -> tuple:
+                   dst_key: str, *, error=RoutingError, skip=(),
+                   end=None, allow=()) -> tuple:
     """从 `start` 到 `dst_key` 元件的正交路径，**尽量绕开其它元件**。
 
     为什么「正交 + 不压折点」还不够（V7.12 实测）
@@ -342,23 +430,46 @@ def route_avoiding(start, positions: dict, directions: dict, kinds: dict,
     if dst_key not in positions:
         raise error("布线找不到元件 %r 的坐标" % (dst_key,))
 
-    end = positions[dst_key]
-    obstacles = obstacle_rects(positions, directions, kinds,
-                               skip=set(skip) | {dst_key})
+    end = tuple(positions[dst_key]) if end is None else tuple(end)
+    # 有 allow 时限只剔除显式 skip：目标元件本体仍参与避障，只在它自己的
+    # 端子附近放行；否则会为了「到达目标端子」直接从目标元件身体里穿过去。
+    obstacles = obstacle_entries(positions, directions, kinds,
+                                 skip=set(skip) | (set() if allow
+                                                   else {dst_key}))
+
+    # allow = [(元件名, 端子坐标), ...]：本网端子附近放行（母线本来就要经过
+    # 这些端子），但同一元件的「身体」仍然不能穿（V8.4）。
+    allowed = {}
+
+    for component, point in allow:
+        allowed.setdefault(component, []).append(tuple(point))
+
+    def near_allowed(component, segment) -> bool:
+        for point in allowed.get(component, ()):
+            if _point_near_segment(point, segment, radius=14):
+                return True
+
+        return False
 
     best = None
     best_hits = None
 
     for path in _detour_candidates(tuple(start), tuple(end)):
-        snapped = [path[0]] + [
-            (snap_coordinate(x, "route.x", error=error),
-             snap_coordinate(y, "route.y", error=error))
-            for x, y in path[1:]
-        ]
+        # 端点（真实端子）与拐点一律不吸附网格：吸附会把共线关系破坏成
+        # 1 格斜线，PLECS 为此再补线，表现为大跨度飞线（V8.4 根因修复）。
+        snapped = [(int(round(x)), int(round(y))) for x, y in path]
 
-        hits = sum(1 for left, right in zip(snapped, snapped[1:])
-                   for rect in obstacles
-                   if _segment_hits(rect, left, right))
+        hits = 0
+
+        for left, right in zip(snapped, snapped[1:]):
+            for component, rect in obstacles:
+                if not _segment_hits(rect, left, right):
+                    continue
+
+                if near_allowed(component, (left, right)):
+                    continue
+
+                hits += 1
 
         if hits == 0:
             return tuple(snapped)
@@ -416,10 +527,18 @@ def route_net(positions, directions, terminals, *, error=RoutingError,
                     for key, port in pairs[2:]]
         return trunk, branches
 
-    # 主干：从根元件中心出发到主目标，绕开挡路的元件
-    trunk_path = route_avoiding(positions[root_key], positions, directions,
+    # 本网端子附近放行（母线要经过自己的端子），但元件本体仍要绕开（V8.4）。
+    allow = [
+        (component, terminal_xy(component, port, positions, directions, kinds))
+        for component, port in pairs
+    ]
+
+    # 主干：从根「端子」出发到主目标「端子」，绕开挡路的元件
+    root_xy = terminal_xy(root_key, pairs[0][1], positions, directions, kinds)
+    main_xy = terminal_xy(main_key, pairs[1][1], positions, directions, kinds)
+    trunk_path = route_avoiding(root_xy, positions, directions,
                                kinds, main_key, error=error,
-                               skip=(root_key,))
+                               skip=(), end=main_xy, allow=allow)
     trunk = tuple(trunk_path[1:-1])
 
     # 顶层一个 Points 都没有时，lint R1（幽灵线）就会判定成立——PLECS 保存时
@@ -439,8 +558,9 @@ def route_net(positions, directions, terminals, *, error=RoutingError,
 
     if not trunk and has_branches:
         (sx, sy), (ex, ey) = trunk_path[0], trunk_path[-1]
-        trunk = ((snap_coordinate((sx + ex) / 2, "route.x", error=error),
-                  snap_coordinate((sy + ey) / 2, "route.y", error=error)),)
+        # 中点也不能吸附：它要同时位于两端点的正交路径上（V8.4）。
+        trunk = ((int(round((sx + ex) / 2)),
+                  int(round((sy + ey) / 2))),)
 
     if not trunk:
         return (), []
@@ -454,8 +574,10 @@ def route_net(positions, directions, terminals, *, error=RoutingError,
     branches = []
 
     for key, port in pairs[2:]:
+        branch_xy = terminal_xy(key, port, positions, directions, kinds)
         segment = route_avoiding(parent, positions, directions, kinds, key,
-                                 error=error, skip=(key,))
+                                 error=error, skip=(), end=branch_xy,
+                                 allow=allow)
         branches.append(((key, port), tuple(segment[1:-1])))
 
     return trunk, branches
