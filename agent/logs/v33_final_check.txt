@@ -1,0 +1,5 @@
+﻿['stage', 'created_at', 'run_id', 'model_name', 'model_file', 'stop_time_s', 'time_start_s', 'time_end_s', 'sample_count', 'channel_count', 'channels', 'switching_frequency_hz', 'reference_v', 'pi_snapshot_before', 'pi_snapshot_after', 'checks', 'metrics', 'data_archive', 'latest_json', 'integrity', 'supplementary', 'supplemented_at', 'interpretation', 'interpreted_at']
+run run_20261105_180417_262da2
+span 0.0 1.0
+checks {'pi_and_model_params_unchanged': True, 'orig_model_sha256_unchanged': True, 'copy_file_sha256_unchanged': True, 'time_start_is_zero': True, 'time_end_reached_stop_time': True, 'channel_count_is_2': True, 'both_channels_have_data': True, 'time_strictly_increasing': True}
+interp ['stability', 'band_criterion', 'current_sign', 'model_timespan']

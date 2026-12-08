@@ -1,0 +1,404 @@
+========================================================================
+MCP 工具清单
+========================================================================
+发现 7 个 MCP 工具：
+  - get_component: component_path*
+  - set_component_parameters: component_path*, parameters*
+  - simulate_model: model_name*, max_step_s
+  - analyze_waveform: channel_index, steady_window_s, switching_frequency_hz
+  - list_simulation_runs: （无参数）
+  - load_simulation_run: run_id*
+  - plot_waveform: channel_index, start_time_s, end_time_s, max_points, title
+========================================================================
+inputSchema 原始定义
+========================================================================
+
+### get_component
+{
+  "properties": {
+    "component_path": {
+      "title": "Component Path",
+      "type": "string"
+    }
+  },
+  "required": [
+    "component_path"
+  ],
+  "title": "get_componentArguments",
+  "type": "object"
+}
+
+### set_component_parameters
+{
+  "properties": {
+    "component_path": {
+      "title": "Component Path",
+      "type": "string"
+    },
+    "parameters": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      },
+      "title": "Parameters",
+      "type": "object"
+    }
+  },
+  "required": [
+    "component_path",
+    "parameters"
+  ],
+  "title": "set_component_parametersArguments",
+  "type": "object"
+}
+
+### simulate_model
+{
+  "properties": {
+    "model_name": {
+      "title": "Model Name",
+      "type": "string"
+    },
+    "max_step_s": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Max Step S"
+    }
+  },
+  "required": [
+    "model_name"
+  ],
+  "title": "simulate_modelArguments",
+  "type": "object"
+}
+
+### analyze_waveform
+{
+  "properties": {
+    "channel_index": {
+      "default": 0,
+      "title": "Channel Index",
+      "type": "integer"
+    },
+    "steady_window_s": {
+      "default": 0.002,
+      "title": "Steady Window S",
+      "type": "number"
+    },
+    "switching_frequency_hz": {
+      "default": 20000.0,
+      "title": "Switching Frequency Hz",
+      "type": "number"
+    }
+  },
+  "title": "analyze_waveformArguments",
+  "type": "object"
+}
+
+### list_simulation_runs
+{
+  "properties": {},
+  "title": "list_simulation_runsArguments",
+  "type": "object"
+}
+
+### load_simulation_run
+{
+  "properties": {
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id"
+  ],
+  "title": "load_simulation_runArguments",
+  "type": "object"
+}
+
+### plot_waveform
+{
+  "properties": {
+    "channel_index": {
+      "default": 0,
+      "title": "Channel Index",
+      "type": "integer"
+    },
+    "start_time_s": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Start Time S"
+    },
+    "end_time_s": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "End Time S"
+    },
+    "max_points": {
+      "default": 10000,
+      "title": "Max Points",
+      "type": "integer"
+    },
+    "title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Title"
+    }
+  },
+  "title": "plot_waveformArguments",
+  "type": "object"
+}
+========================================================================
+OpenAI function calling 转换结果
+========================================================================
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "get_component",
+      "description": "读取 PLECS 模型中指定元件的参数。\n示例：双向DCDC/R1",
+      "parameters": {
+        "properties": {
+          "component_path": {
+            "title": "Component Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "component_path"
+        ],
+        "title": "get_componentArguments",
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "set_component_parameters",
+      "description": "修改 PLECS 模型中指定元件的一个或多个参数，并在写入后回读校验。\n\n示例：set_component_parameters(\"双向DCDC/R1\", {\"R\": 0.35})\n\ncomponent_path：元件路径，需与 get_component 使用的路径一致。\nparameters    ：{参数名: 新值}。参数名必须是该元件已存在的参数；\n                新值可以是数值，也可以是 PLECS 表达式文本。\n\n安全约定：\n- 只写入本次调用显式列出的参数，不触碰其他元件与其他参数；\n- 写入前先完成全部输入校验，任一项不合法则整体不写入；\n- 不保存、不覆盖模型文件（本 RPC 无保存接口，本工具也不调用）；\n- 写入返回 0 不代表值已生效，因此总是回读核对并如实报告。",
+      "parameters": {
+        "properties": {
+          "component_path": {
+            "title": "Component Path",
+            "type": "string"
+          },
+          "parameters": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Parameters",
+            "type": "object"
+          }
+        },
+        "required": [
+          "component_path",
+          "parameters"
+        ],
+        "title": "set_component_parametersArguments",
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "simulate_model",
+      "description": "运行指定 PLECS 模型，并在 MCP Server 内保存原始波形。\n示例：双向DCDC\n\nmax_step_s：可选的最大求解步长（单位：秒）。\n            为 None 时按模型自身的仿真参数运行；\n            给出数值时通过 XML-RPC 的 SolverOpts -> MaxStep 覆盖，\n            用于获取更密集的输出采样数据。",
+      "parameters": {
+        "properties": {
+          "model_name": {
+            "title": "Model Name",
+            "type": "string"
+          },
+          "max_step_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Step S"
+          }
+        },
+        "required": [
+          "model_name"
+        ],
+        "title": "simulate_modelArguments",
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "analyze_waveform",
+      "description": "分析最近一次仿真的指定输出通道。\n\nchannel_index：通道索引，从0开始。\nsteady_window_s：稳态分析窗口，默认最后2ms。\nswitching_frequency_hz：开关频率，默认20kHz。\n\n计算全程最大值、最小值、峰峰值；\n计算稳态算术平均值、时间加权平均值、时间加权 RMS、\n最大值、最小值、峰峰值；\n按开关周期计算每周期纹波。",
+      "parameters": {
+        "properties": {
+          "channel_index": {
+            "default": 0,
+            "title": "Channel Index",
+            "type": "integer"
+          },
+          "steady_window_s": {
+            "default": 0.002,
+            "title": "Steady Window S",
+            "type": "number"
+          },
+          "switching_frequency_hz": {
+            "default": 20000.0,
+            "title": "Switching Frequency Hz",
+            "type": "number"
+          }
+        },
+        "title": "analyze_waveformArguments",
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "list_simulation_runs",
+      "description": "扫描 results/runs 目录，按时间倒序列出历史仿真记录。\n\n每条记录包含 run_id、模型名、保存时间、采样点数、通道数、\nMaxStep 与文件路径；不返回 time / values 数组，避免结果过大。\n目录不存在时返回空列表提示，损坏文件跳过并给出警告。",
+      "parameters": {
+        "properties": {},
+        "title": "list_simulation_runsArguments",
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "load_simulation_run",
+      "description": "按 run_id 加载历史仿真记录到内存 latest_simulation，\n加载成功后可直接调用 analyze_waveform 分析该历史波形。\n\n流程为「先读取 → 再校验 → 最后一次性替换」，\n任一步失败都不会修改当前内存数据，也不会写任何文件。",
+      "parameters": {
+        "properties": {
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id"
+        ],
+        "title": "load_simulation_runArguments",
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "plot_waveform",
+      "description": "把内存中最近一次仿真数据的指定通道绘制成 PNG 图片。\n\nchannel_index：通道索引，从 0 开始。\nstart_time_s / end_time_s：可选绘图时间区间，缺省为数据起止；\n                          超出数据范围时自动裁剪，不交换起止顺序。\nmax_points：最多绘制点数，默认 10000，取值范围 >= 2；\n            超出时按索引等间隔抽稀并保留首尾点。\ntitle：可选图片标题；缺省包含模型名、数据来源与 run_id。\n\n返回 [TextContent]，仅含文本信息与图片绝对路径；\n图片二进制不再通过 MCP 返回，请用 read_files 读取该 PNG 查看波形。",
+      "parameters": {
+        "properties": {
+          "channel_index": {
+            "default": 0,
+            "title": "Channel Index",
+            "type": "integer"
+          },
+          "start_time_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Start Time S"
+          },
+          "end_time_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "End Time S"
+          },
+          "max_points": {
+            "default": 10000,
+            "title": "Max Points",
+            "type": "integer"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Title"
+          }
+        },
+        "title": "plot_waveformArguments",
+        "type": "object"
+      }
+    }
+  }
+]
+
+[日志文件] D:\PLECS\PLECS_AGENT\agent\logs\agent_console_20261105_172542.log

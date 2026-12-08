@@ -1,0 +1,18 @@
+﻿  [通过] 元件齐全：10 个元件全部就位
+  [通过] 类型/坐标/朝向
+  [通过] 参数值
+  [通过] 连接齐全：13 条连接（电气 11 / 信号 2）全部写入
+  [通过] 无重复端子对：每个端子对只出现一次
+  [通过] 电气网络：实际 (BUCK_C1:1, BUCK_L1:2, BUCK_R1:1, BUCK_Vm1:1)；(BUCK_C1:2, BUCK_D1:1, BUCK_GND:1, BUCK_R1:2, BUCK_V_dc:2, BUCK_Vm1:2)；(BUCK_D1:2, BUCK_L1:1, BUCK_S1:2)；(BUCK_S1:1, BUCK_V_dc:1)；期望 (BUCK_C1:1, BUCK_L1:2, BUCK_R1:1, BUCK_Vm1:1)；(BUCK_C1:2, BUCK_D1:1, BUCK_GND:1, BUCK_R1:2, BUCK_V_dc:2, BUCK_Vm1:2)；(BUCK_D1:2, BUCK_L1:1, BUCK_S1:2)；(BUCK_S1:1, BUCK_V_dc:1)
+  [通过] 原模型元件：4 个原有元件原样保留
+  [通过] 原模型连线：4 条原有连线原样保留
+  [通过] 模型设置：仿真参数与 Schematic 之外的设置行应与输入模型一致
+生成 tmp_v52_clean_buck.plecs（12126 字节）
+load = 0
+component = [['Name', 'BUCK_L1'], ['Type', 'Inductor'], ['CommentStatus', 'Active'], ['L', '0.00022'], ['i_init', '0']]
+失败：Simulation error: Info: The state variable tmp_v52_clean_buck/BUCK_L1 is redundant and will be eliminated from the equation system. Its initial value (0) will be ignored.
+Error: Undefined physical measurements.
+
+- The voltage across tmp_v52_clean_buck/BUCK_Vm1 is undefined.
+
+

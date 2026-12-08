@@ -1,0 +1,15 @@
+﻿easyeda : unknown command "components
+" for "easyeda sch"
+所在位置 行:1 字符: 1
++ easyeda sch components --project '新
+辅助电源板' --doc 856991b18342f31c 2>&1 ..
+.
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpe 
+   cified: (unknown command...r "ea  
+  syeda sch":String) [], RemoteExc   
+ eption
+    + FullyQualifiedErrorId : Native 
+   CommandError
+ 

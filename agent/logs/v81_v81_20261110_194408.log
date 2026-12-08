@@ -1,0 +1,29 @@
+复用调用方已建立的 MCP 通道：4 个工具 → get_component, set_component_parameters, simulate_model, analyze_waveform
+========================================================================
+[1] 模型重载（close → load → get）
+========================================================================
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_V"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_I"})
+  写入前（当前内存）电压环：kp=0.665 ki=6.65 kd=0.0 limit=[0.0, 10.0] aw=none
+  写入前（当前内存）电流环：kp=0.0569675 ki=2.51327 kd=0.0 limit=[-1.0, 1.0] aw=none
+  plecs.close(单相全桥整流_layout) 返回 0
+  plecs.load(D:\PLECS\PLECS_AGENT\results\TEST\单相全桥整流_layout.plecs) 返回 0
+  加载后模型根可读：Name=单相全桥整流_layout, TimeSpan=1.0, MaxStep=1e-3
+  模型根：Name=单相全桥整流_layout TimeSpan=1.0 MaxStep=1e-3 Solver=auto
+========================================================================
+[2] 起始参数由理论计算阶段给出（本步骤暂不写入 PI）
+========================================================================
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_V"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_I"})
+  当前内存参数：电压环 Kp=0.665/Ki=6.65 ｜ 电流环 Kp=0.0569675/Ki=2.51327（将被理论计算值覆盖）
+========================================================================
+[2] 理论 PI 计算（读取模型真实电路参数 → 公式初值）
+========================================================================
+    [MCP] get_component({"component_path": "单相全桥整流_layout/L1"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/R_L1"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/C_dc1"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/C1"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/R_load"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/R_Cdc1"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/Tri"})
+保留调用方的 MCP 通道（不由本会话关闭）

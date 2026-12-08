@@ -1,0 +1,123 @@
+﻿==============================================================================
+BUCK.plecs | 35 个元件 | ['Ammeter', 'Capacitor', 'Constant', 'DCVoltageSource', 'From', 'Function', 'Goto', 'Inductor', 'MosfetWithDiode', 'Reference', 'RelationalOperator', 'Resistor', 'Scope', 'Step', 'Sum', 'TriangleGenerator', 'Voltmeter']
+-- 元件
+   Goto             Goto                 pos=(710, 65)    dir=right flip=off Tag=pwm, Visibility=1
+   From1            From                 pos=(45, 110)    dir=right flip=off Tag=Vbus1, Visibility=1
+   Sum1             Sum                  pos=(115, 85)    dir=up    flip=off IconShape=1, Inputs=+-, DataType=10
+   Discrete PID\nController Reference            pos=(200, 85)    dir=up    flip=off cont_type=5, par_source=1, kp=0.01, ki=2, kd=0, kf=1, ex_reset=1, x0_source=1, x0=0, ex_sat=1, sat_lim=1, int_method=1, t_sample=1e-3, up_limit=10, low_limit=0, aw_method=1, kbc=0.001
+   FETD2            MosfetWithDiode      pos=(865, 340)   dir=up    flip=off Ron=0, s_init=0, thermal=, Rth=0, T_init=
+   FETD3            MosfetWithDiode      pos=(865, 425)   dir=up    flip=off Ron=0, s_init=0, thermal=, Rth=0, T_init=
+   L2               Inductor             pos=(895, 385)   dir=left  flip=off L=300e-6, i_init=0
+   Fcn1             Function             pos=(785, 425)   dir=right flip=off f(u)=!u
+   From3            From                 pos=(715, 425)   dir=right flip=off Tag=pwm, Visibility=1
+   Scope4           Scope                pos=(1195, 485)  dir=up    flip=off 
+   Goto3            Goto                 pos=(1205, 445)  dir=right flip=off Tag=Vbus1, Visibility=1
+   Scope6           Scope                pos=(1120, 210)  dir=up    flip=off 
+   Goto4            Goto                 pos=(1015, 175)  dir=up    flip=off Tag=Ibus1, Visibility=1
+   V_dc1            DCVoltageSource      pos=(1135, 405)  dir=down  flip=on  V=50
+   Am2              Ammeter              pos=(1015, 385)  dir=left  flip=off 
+   Vm2              Voltmeter            pos=(1105, 445)  dir=up    flip=off 
+   C3               Capacitor            pos=(930, 455)   dir=down  flip=on  C=1000e-6, v_init=0
+   C4               Capacitor            pos=(955, 455)   dir=down  flip=on  C=1000e-6, v_init=0
+   C5               Capacitor            pos=(985, 455)   dir=down  flip=on  C=4.7e-6, v_init=0
+   Triangular Wave1 TriangleGenerator    pos=(380, 215)   dir=right flip=off Min=0, Max=1, f=20e3, DutyCycle=0.5, Delay=0
+   Relational\nOperator1 RelationalOperator   pos=(605, 130)   dir=right flip=off Operator=6
+   Scope1           Scope                pos=(705, 130)   dir=up    flip=off 
+   Scope2           Scope                pos=(480, 250)   dir=up    flip=off 
+   From             From                 pos=(290, 125)   dir=right flip=off Tag=Ibus1, Visibility=1
+   Sum2             Sum                  pos=(340, 90)    dir=up    flip=off IconShape=1, Inputs=+-, DataType=10
+   Discrete PID\nController1 Reference            pos=(445, 90)    dir=up    flip=off cont_type=5, par_source=1, kp=0.000001, ki=20, kd=0, kf=1, ex_reset=1, x0_source=1, x0=0, ex_sat=1, sat_lim=1, int_method=1, t_sample=1e-3, up_limit=1, low_limit=0, aw_method=1, kbc=0.01
+   Scope7           Scope                pos=(1245, 310)  dir=up    flip=off 
+   Scope3           Scope                pos=(440, 20)    dir=up    flip=off 
+   Scope8           Scope                pos=(190, 25)    dir=up    flip=off 
+   Constant         Constant             pos=(25, 55)     dir=right flip=off Value=12, DataType=10
+   R3               Reference            pos=(1050, 445)  dir=down  flip=on  
+   Step             Step                 pos=(1115, 565)  dir=left  flip=off Time=30, Before=10, After=20, DataType=10
+   Step1            Step                 pos=(115, 165)   dir=left  flip=off Time=1, Before=10, After=20, DataType=10
+   R1               Resistor             pos=(1290, 380)  dir=up    flip=off R=1e-3
+   C6               Capacitor            pos=(1290, 440)  dir=down  flip=on  C=1000e-6, v_init=0
+-- 连线
+   Wire   FETD2:2 -> FETD3:1  points=[[865, 385]]
+   Wire   FETD2:2 -> L2:1  points=[[865, 385]]
+   Wire   R3:2 -> FETD3:2  points=[[1050, 505], [985, 505], [955, 505], [930, 505], [865, 505]]
+   Wire   R3:2 -> C3:2  points=[[1050, 505], [985, 505], [955, 505], [930, 505]]
+   Wire   R3:2 -> C4:2  points=[[1050, 505], [985, 505], [955, 505]]
+   Wire   R3:2 -> C5:2  points=[[1050, 505], [985, 505]]
+   Wire   R3:2 -> V_dc1:2  points=[[1050, 505], [1105, 505], [1135, 505]]
+   Wire   R3:2 -> C6:2  points=[[1050, 505], [1105, 505], [1135, 505], [1290, 505]]
+   Wire   R3:2 -> Vm2:2  points=[[1050, 505], [1105, 505]]
+   Signal From3:1 -> Fcn1:1  points=[[740, 425]]
+   Signal From3:1 -> FETD2:3  points=[[740, 425], [740, 340]]
+   Wire   R3:1 -> Am2:2  points=[[1050, 385]]
+   Wire   R3:1 -> Vm2:1  points=[[1050, 385], [1105, 385]]
+   Wire   L2:2 -> Am2:1  points=[[930, 385], [955, 385], [985, 385]]
+   Wire   L2:2 -> C5:1  points=[[930, 385], [955, 385], [985, 385]]
+   Wire   L2:2 -> C4:1  points=[[930, 385], [955, 385]]
+   Wire   L2:2 -> C3:1  points=[[930, 385]]
+   Signal Vm2:3 -> Goto3:1  points=[[1145, 445], [1180, 445]]
+   Signal Vm2:3 -> Scope7:2  points=[[1145, 445], [1180, 445], [1180, 315]]
+   Signal Vm2:3 -> Scope4:1  points=[[1145, 445], [1145, 485]]
+   Signal Fcn1:2 -> FETD3:3  points=[]
+   Signal Triangular Wave1:1 -> Relational\nOperator1:2  points=[[445, 215], [515, 215], [515, 135]]
+   Signal Triangular Wave1:1 -> Scope2:1  points=[[445, 215], [445, 250]]
+   Signal From1:1 -> Sum1:3  points=[[70, 110], [70, 90]]
+   Signal Relational\nOperator1:3 -> Scope1:1  points=[[650, 130]]
+   Signal Relational\nOperator1:3 -> Goto:1  points=[[650, 130], [650, 65]]
+   Signal Am2:3 -> Scope6:1  points=[[1015, 305], [1015, 210]]
+   Signal Am2:3 -> Goto4:1  points=[[1015, 305], [1015, 210]]
+   Signal Am2:3 -> Scope7:1  points=[[1015, 305]]
+   Signal Sum2:1 -> Discrete PID\nController1:1  points=[[380, 90]]
+   Signal Sum2:1 -> Scope3:1  points=[[380, 90], [380, 20]]
+   Signal From:1 -> Sum2:3  points=[[305, 125], [305, 95]]
+   Signal Sum1:1 -> Discrete PID\nController:1  points=[[145, 85]]
+   Signal Sum1:1 -> Scope8:1  points=[[145, 85], [145, 25]]
+   Signal Step:1 -> R3:3  points=[[1085, 565], [1085, 455]]
+   Signal Discrete PID\nController1:2 -> Relational\nOperator1:1  points=[[515, 90], [515, 125]]
+   Signal Discrete PID\nController:2 -> Sum2:2  points=[]
+   Signal Step1:1 -> Sum1:2  points=[[55, 165], [55, 80]]
+   Wire   R1:2 -> C6:1  points=[]
+   Wire   FETD2:1 -> V_dc1:1  points=[[865, 295], [1135, 295]]
+   Wire   FETD2:1 -> R1:1  points=[[865, 295], [1135, 295], [1290, 295]]
+-- 电气网络
+    1: C3:2, C4:2, C5:2, C6:2, FETD3:2, R3:2, V_dc1:2, Vm2:2
+    2: Am2:1, C3:1, C4:1, C5:1, L2:2
+    3: Am2:2, R3:1, Vm2:1
+    4: FETD2:1, R1:1, V_dc1:1
+    5: FETD2:2, FETD3:1, L2:1
+    6: C6:1, R1:2
+-- 端子证据
+   Goto             Goto                 Goto(Goto)：可用端子 1（同类型元件 Goto 在已有连线里出现过端子 [1]）
+   From1            From                 From1(From)：可用端子 1（同类型元件 From 在已有连线里出现过端子 [1]）
+   Sum1             Sum                  Sum1(Sum)：可用端子 1, 2, 3（同类型元件 Sum 在已有连线里出现过端子 [1, 2, 3]）
+   Discrete PID\nController Reference            Discrete PID\nController(Reference)：可用端子 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12（元件自带 12 个 Terminal 子块（子系统端口 1..12）；同类型元件 Reference 在已有连线里出现过端子 [1, 2, 3]）
+   FETD2            MosfetWithDiode      FETD2(MosfetWithDiode)：可用端子 1, 2, 3（同类型元件 MosfetWithDiode 在已有连线里出现过端子 [1, 2, 3]）
+   FETD3            MosfetWithDiode      FETD3(MosfetWithDiode)：可用端子 1, 2, 3（同类型元件 MosfetWithDiode 在已有连线里出现过端子 [1, 2, 3]）
+   L2               Inductor             L2(Inductor)：可用端子 1, 2（同类型元件 Inductor 在已有连线里出现过端子 [1, 2]）
+   Fcn1             Function             Fcn1(Function)：可用端子 1, 2（同类型元件 Function 在已有连线里出现过端子 [1, 2]）
+   From3            From                 From3(From)：可用端子 1（同类型元件 From 在已有连线里出现过端子 [1]）
+   Scope4           Scope                Scope4(Scope)：可用端子 1, 2（同类型元件 Scope 在已有连线里出现过端子 [1, 2]）
+   Goto3            Goto                 Goto3(Goto)：可用端子 1（同类型元件 Goto 在已有连线里出现过端子 [1]）
+   Scope6           Scope                Scope6(Scope)：可用端子 1, 2（同类型元件 Scope 在已有连线里出现过端子 [1, 2]）
+   Goto4            Goto                 Goto4(Goto)：可用端子 1（同类型元件 Goto 在已有连线里出现过端子 [1]）
+   V_dc1            DCVoltageSource      V_dc1(DCVoltageSource)：可用端子 1, 2（同类型元件 DCVoltageSource 在已有连线里出现过端子 [1, 2]）
+   Am2              Ammeter              Am2(Ammeter)：可用端子 1, 2, 3（同类型元件 Ammeter 在已有连线里出现过端子 [1, 2, 3]）
+   Vm2              Voltmeter            Vm2(Voltmeter)：可用端子 1, 2, 3（同类型元件 Voltmeter 在已有连线里出现过端子 [1, 2, 3]）
+   C3               Capacitor            C3(Capacitor)：可用端子 1, 2（同类型元件 Capacitor 在已有连线里出现过端子 [1, 2]）
+   C4               Capacitor            C4(Capacitor)：可用端子 1, 2（同类型元件 Capacitor 在已有连线里出现过端子 [1, 2]）
+   C5               Capacitor            C5(Capacitor)：可用端子 1, 2（同类型元件 Capacitor 在已有连线里出现过端子 [1, 2]）
+   Triangular Wave1 TriangleGenerator    Triangular Wave1(TriangleGenerator)：可用端子 1（同类型元件 TriangleGenerator 在已有连线里出现过端子 [1]）
+   Relational\nOperator1 RelationalOperator   Relational\nOperator1(RelationalOperator)：可用端子 1, 2, 3（同类型元件 RelationalOperator 在已有连线里出现过端子 [1, 2, 3]）
+   Scope1           Scope                Scope1(Scope)：可用端子 1, 2（同类型元件 Scope 在已有连线里出现过端子 [1, 2]）
+   Scope2           Scope                Scope2(Scope)：可用端子 1, 2（同类型元件 Scope 在已有连线里出现过端子 [1, 2]）
+   From             From                 From(From)：可用端子 1（同类型元件 From 在已有连线里出现过端子 [1]）
+   Sum2             Sum                  Sum2(Sum)：可用端子 1, 2, 3（同类型元件 Sum 在已有连线里出现过端子 [1, 2, 3]）
+   Discrete PID\nController1 Reference            Discrete PID\nController1(Reference)：可用端子 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12（元件自带 12 个 Terminal 子块（子系统端口 1..12）；同类型元件 Reference 在已有连线里出现过端子 [1, 2, 3]）
+   Scope7           Scope                Scope7(Scope)：可用端子 1, 2（同类型元件 Scope 在已有连线里出现过端子 [1, 2]）
+   Scope3           Scope                Scope3(Scope)：可用端子 1, 2（同类型元件 Scope 在已有连线里出现过端子 [1, 2]）
+   Scope8           Scope                Scope8(Scope)：可用端子 1, 2（同类型元件 Scope 在已有连线里出现过端子 [1, 2]）
+   Constant         Constant             Constant(Constant)：可用端子 未知（模型里查不到该类型的端子证据）
+   R3               Reference            R3(Reference)：可用端子 1, 2, 3（元件自带 3 个 Terminal 子块（子系统端口 1..3）；同类型元件 Reference 在已有连线里出现过端子 [1, 2, 3]）
+   Step             Step                 Step(Step)：可用端子 1（同类型元件 Step 在已有连线里出现过端子 [1]）
+   Step1            Step                 Step1(Step)：可用端子 1（同类型元件 Step 在已有连线里出现过端子 [1]）
+   R1               Resistor             R1(Resistor)：可用端子 1, 2（同类型元件 Resistor 在已有连线里出现过端子 [1, 2]）
+   C6               Capacitor            C6(Capacitor)：可用端子 1, 2（同类型元件 Capacitor 在已有连线里出现过端子 [1, 2]）

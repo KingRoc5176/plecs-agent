@@ -1,0 +1,683 @@
+
+import json
+import os
+import tempfile
+import uuid
+import xmlrpc.client
+from datetime import datetime
+
+from mcp.server.fastmcp import FastMCP
+
+# ==================================================
+# 1. MCP 服务初始化
+# ==================================================
+
+mcp = FastMCP("PLECS Agent")
+
+PLECS_RPC_URL = "http://localhost:1080"
+
+proxy = xmlrpc.client.ServerProxy(
+    PLECS_RPC_URL,
+    allow_none=True
+)
+
+# ==================================================
+# 1.1 仿真数据持久化
+# ==================================================
+
+RESULTS_DIR = r"D:\PLECS\PLECS_AGENT\results"
+
+LATEST_SIMULATION_JSON = os.path.join(
+    RESULTS_DIR,
+    "latest_simulation.json"
+)
+
+# 历史归档目录：每次成功仿真独立保存一份，不覆盖已有文件
+RUNS_DIR = os.path.join(RESULTS_DIR, "runs")
+
+# run_id 冲突时的重新生成上限
+RUN_ID_MAX_ATTEMPTS = 5
+
+
+def _build_payload(
+    simulation: dict,
+    run_id: str | None = None
+) -> dict:
+    """
+    将内存中的 latest_simulation 转换为可持久化的字典。
+    保留 analyze_waveform 依赖的 model_name / time / values 三个字段。
+    run_id 由调用方生成，latest 与历史归档使用同一个值。
+    """
+
+    time_data = list(simulation.get("time", []) or [])
+    values_data = [
+        list(channel) for channel in simulation.get("values", []) or []
+    ]
+
+    return {
+        "run_id": run_id,
+        "model_name": simulation.get("model_name"),
+        "time": time_data,
+        "values": values_data,
+        "max_step_s": simulation.get("max_step_s"),
+        "channel_count": len(values_data),
+        "sample_count": len(time_data),
+        "time_start_s": time_data[0] if time_data else None,
+        "time_end_s": time_data[-1] if time_data else None,
+        "time_span_s": (
+            time_data[-1] - time_data[0] if time_data else None
+        ),
+        "saved_at": datetime.now().isoformat(timespec="seconds")
+    }
+
+
+def _serialize_payload(payload: dict) -> str:
+    """
+    将 payload 序列化为 JSON 文本。
+    只序列化一次，latest 与历史归档写入同一段文本，
+    保证两份文件内容完全一致。
+    """
+
+    return json.dumps(payload, ensure_ascii=False)
+
+
+def _atomic_write_text(text: str, target_path: str) -> str:
+    """
+    通用原子写：先写同目录临时文件，写入成功后再用 os.replace 替换正式文件，
+    避免程序中断产生不完整的正式文件。
+    返回正式文件的绝对路径；失败时抛出异常，由调用方处理。
+    """
+
+    target_dir = os.path.dirname(target_path) or "."
+
+    os.makedirs(target_dir, exist_ok=True)
+
+    fd, tmp_path = tempfile.mkstemp(
+        dir=target_dir,
+        prefix="." + os.path.basename(target_path) + "_",
+        suffix=".tmp"
+    )
+
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(text)
+            handle.flush()
+            os.fsync(handle.fileno())
+
+        os.replace(tmp_path, target_path)
+
+    except Exception:
+        try:
+            os.remove(tmp_path)
+        except OSError:
+            pass
+        raise
+
+    return target_path
+
+
+def _new_run_id() -> str:
+    """
+    生成运行标识：秒级时间戳 + uuid4 前 6 位。
+    即使同一秒内连续仿真，也不会产生重名。
+    """
+
+    stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+
+    return f"run_{stamp}_{uuid.uuid4().hex[:6]}"
+
+
+def save_latest_simulation(
+    simulation: dict,
+    run_id: str | None = None
+) -> str:
+    """
+    原子化覆盖保存 latest_simulation.json（保持原有兼容行为）。
+    返回正式文件的绝对路径；失败时抛出异常，由调用方处理。
+    """
+
+    payload = _build_payload(simulation, run_id)
+    text = _serialize_payload(payload)
+
+    return _atomic_write_text(text, LATEST_SIMULATION_JSON)
+
+
+def _reserve_run_id() -> tuple[str, str]:
+    """
+    生成一个在历史目录中尚未使用的 run_id。
+    返回 (run_id, 历史文件路径)；若与已有文件冲突则重新生成并重试。
+    """
+
+    os.makedirs(RUNS_DIR, exist_ok=True)
+
+    for _ in range(RUN_ID_MAX_ATTEMPTS):
+
+        run_id = _new_run_id()
+        archive_path = os.path.join(RUNS_DIR, run_id + ".json")
+
+        if not os.path.exists(archive_path):
+            return run_id, archive_path
+
+    raise RuntimeError(
+        f"连续 {RUN_ID_MAX_ATTEMPTS} 次生成的 run_id 均已存在"
+    )
+
+
+def save_simulation_archive(archive_path: str, text: str) -> str:
+    """
+    原子化保存一份历史归档。
+    历史文件不允许覆盖：目标已存在时抛出 FileExistsError，
+    由调用方重新生成 run_id。返回历史文件的绝对路径。
+    """
+
+    if os.path.exists(archive_path):
+        raise FileExistsError(
+            f"历史文件已存在，拒绝覆盖：{archive_path}"
+        )
+
+    return _atomic_write_text(text, archive_path)
+
+
+def persist_simulation(simulation: dict) -> dict:
+    """
+    持久化一次仿真结果：先覆盖更新 latest_simulation.json，
+    再在历史目录写一份独立归档。
+
+    两份文件使用同一个 run_id 与同一段序列化文本，
+    但分别独立原子写入、分别捕获异常，互不阻塞。
+    本函数不向外抛出异常，结果通过返回字典报告。
+    """
+
+    outcome = {
+        "run_id": None,
+        "latest_path": LATEST_SIMULATION_JSON,
+        "latest_error": None,
+        "archive_path": None,
+        "archive_error": None
+    }
+
+    # 先确定 run_id 与归档路径，保证两份文件使用同一个标识
+    reserve_error = None
+
+    try:
+        run_id, archive_path = _reserve_run_id()
+
+    except Exception as exc:
+        reserve_error = f"{type(exc).__name__}: {exc}"
+        run_id = _new_run_id()
+        archive_path = os.path.join(RUNS_DIR, run_id + ".json")
+
+    outcome["run_id"] = run_id
+    outcome["archive_path"] = archive_path
+
+    # 同一份 payload、同一段文本
+    payload = _build_payload(simulation, run_id)
+    text = _serialize_payload(payload)
+
+    # 1) latest：覆盖更新，保持 M13 的既有行为
+    try:
+        outcome["latest_path"] = _atomic_write_text(
+            text,
+            LATEST_SIMULATION_JSON
+        )
+
+    except Exception as exc:
+        outcome["latest_error"] = f"{type(exc).__name__}: {exc}"
+
+    # 2) 历史归档：独立捕获，失败不影响 latest
+    if reserve_error is not None:
+        outcome["archive_error"] = reserve_error
+
+    else:
+        try:
+            save_simulation_archive(archive_path, text)
+
+        except Exception as exc:
+            outcome["archive_error"] = f"{type(exc).__name__}: {exc}"
+
+    return outcome
+
+
+def load_latest_simulation() -> dict | None:
+    """
+    MCP Server 启动时恢复最近一次仿真数据。
+    文件不存在或读取失败时返回 None 并打印警告，绝不抛出异常，
+    确保不会导致 MCP Server 启动失败。
+    """
+
+    print(f"[PLECS Agent] 检查仿真数据文件：{LATEST_SIMULATION_JSON}")
+
+    if not os.path.isfile(LATEST_SIMULATION_JSON):
+        print(
+            "[PLECS Agent] 警告：未找到历史仿真数据文件，"
+            "latest_simulation 为空，请先调用 simulate_model。"
+        )
+        return None
+
+    try:
+        with open(LATEST_SIMULATION_JSON, "r", encoding="utf-8") as handle:
+            payload = json.load(handle)
+
+        time_data = payload.get("time")
+        values_data = payload.get("values")
+
+        if not isinstance(time_data, list) or not time_data:
+            raise ValueError("字段 time 缺失、不是列表或为空")
+
+        if not isinstance(values_data, list) or not values_data:
+            raise ValueError("字段 values 缺失、不是列表或为空")
+
+        time_data = [float(value) for value in time_data]
+        values_data = [list(channel) for channel in values_data]
+
+        for index, channel in enumerate(values_data):
+            if len(channel) != len(time_data):
+                raise ValueError(
+                    f"通道 {index + 1} 有 {len(channel)} 个点，"
+                    f"与时间序列 {len(time_data)} 个点不一致"
+                )
+
+        simulation = {
+            "model_name": payload.get("model_name", "unknown"),
+            "time": time_data,
+            "values": values_data,
+            "max_step_s": payload.get("max_step_s")
+        }
+
+        print(
+            "[PLECS Agent] 已恢复仿真数据："
+            f"模型 {simulation['model_name']}，"
+            f"采样点数 {len(time_data)}，"
+            f"通道数 {len(values_data)}，"
+            f"保存时间 {payload.get('saved_at')}"
+        )
+
+        return simulation
+
+    except Exception as exc:
+        print(
+            "[PLECS Agent] 警告：读取仿真数据文件失败："
+            f"{type(exc).__name__}: {exc}；"
+            "将忽略该文件，latest_simulation 保持为空。"
+        )
+        return None
+
+
+# 保存最近一次仿真的原始数据
+# 启动时若存在持久化文件则自动恢复，读取失败不会影响服务启动
+latest_simulation = load_latest_simulation()
+
+
+# ==================================================
+# 2. 读取元件参数
+# ==================================================
+
+@mcp.tool()
+def get_component(component_path: str) -> str:
+    """
+    读取 PLECS 模型中指定元件的参数。
+    示例：双向DCDC/R1
+    """
+    try:
+        result = proxy.plecs.get(component_path)
+        return str(result)
+
+    except Exception as exc:
+        return f"读取失败：{type(exc).__name__}: {exc}"
+
+
+# ==================================================
+# 3. 执行仿真并保存原始波形
+# ==================================================
+
+@mcp.tool()
+def simulate_model(
+    model_name: str,
+    max_step_s: float | None = None
+) -> str:
+    """
+    运行指定 PLECS 模型，并在 MCP Server 内保存原始波形。
+    示例：双向DCDC
+
+    max_step_s：可选的最大求解步长（单位：秒）。
+                为 None 时按模型自身的仿真参数运行；
+                给出数值时通过 XML-RPC 的 SolverOpts -> MaxStep 覆盖，
+                用于获取更密集的输出采样数据。
+    """
+    global latest_simulation
+
+    # ------------------------------
+    # max_step_s 合法性检查
+    # ------------------------------
+
+    if max_step_s is not None:
+
+        try:
+            max_step_s = float(max_step_s)
+
+        except (TypeError, ValueError):
+            return (
+                f"max_step_s 参数无效：{max_step_s!r}，"
+                "要求为大于 0 的数值（单位：秒）。"
+            )
+
+        if not (max_step_s > 0) or max_step_s == float("inf"):
+            return (
+                f"max_step_s 参数无效：{max_step_s!r}，"
+                "要求为大于 0 的有限数值（单位：秒）。"
+            )
+
+    try:
+        if max_step_s is None:
+            result = proxy.plecs.simulate(model_name)
+            max_step_desc = "未指定（使用模型自身的仿真参数）"
+        else:
+            opts = {
+                "SolverOpts": {
+                    "MaxStep": max_step_s
+                }
+            }
+            result = proxy.plecs.simulate(model_name, opts)
+            max_step_desc = (
+                f"{max_step_s:.3e} s"
+                "（本次通过 SolverOpts.MaxStep 覆盖）"
+            )
+
+        time_data = list(result.get("Time", []))
+        values_data = [
+            list(channel) for channel in result.get("Values", [])
+        ]
+
+        if not time_data:
+            latest_simulation = None
+            return (
+                f"模型 {model_name} 已执行仿真，"
+                "但没有获取到波形数据。"
+                "请检查模型是否配置了顶层 Outport。"
+            )
+
+        if any(len(channel) != len(time_data)
+               for channel in values_data):
+            latest_simulation = None
+            return "仿真数据异常：时间序列与输出通道长度不一致。"
+
+        latest_simulation = {
+            "model_name": model_name,
+            "time": time_data,
+            "values": values_data,
+            "max_step_s": max_step_s
+        }
+
+        # 持久化本次仿真数据：latest 覆盖更新 + 历史独立归档
+        # 两份文件分别独立捕获异常，均不影响分析流程与返回结果
+        persist_result = persist_simulation(latest_simulation)
+
+        if persist_result["latest_error"]:
+            save_desc = f"保存失败：{persist_result['latest_error']}"
+        else:
+            save_desc = f"已保存至 {persist_result['latest_path']}"
+
+        if persist_result["archive_error"]:
+            archive_desc = (
+                f"保存失败：{persist_result['archive_error']}"
+            )
+        else:
+            archive_desc = (
+                f"{persist_result['run_id']} → "
+                f"{persist_result['archive_path']}"
+            )
+
+        sample_count = len(time_data)
+        channel_count = len(values_data)
+
+        channel_info = []
+
+        for i, channel in enumerate(values_data):
+            if channel:
+                channel_info.append(
+                    f"通道 {i + 1}："
+                    f"最小值={min(channel):.6f}，"
+                    f"最大值={max(channel):.6f}"
+                )
+
+        return (
+            f"模型：{model_name}\n"
+            f"仿真状态：完成\n"
+            f"MaxStep：{max_step_desc}\n"
+            f"仿真起始时间：{time_data[0]:.6f} s\n"
+            f"仿真结束时间：{time_data[-1]:.6f} s\n"
+            f"采样点数：{sample_count}\n"
+            f"输出通道数：{channel_count}\n"
+            + "\n".join(channel_info)
+            + f"\n数据文件：{save_desc}"
+            + f"\n历史文件：{archive_desc}"
+            + "\n原始波形已保存在 MCP Server 内存中。"
+        )
+
+    except Exception as exc:
+        latest_simulation = None
+        return f"仿真失败：{type(exc).__name__}: {exc}"
+
+
+# ==================================================
+# 4. 波形自动分析
+# ==================================================
+
+@mcp.tool()
+def analyze_waveform(
+    channel_index: int = 0,
+    steady_window_s: float = 0.002,
+    switching_frequency_hz: float = 20000.0
+) -> str:
+    """
+    分析最近一次仿真的指定输出通道。
+
+    channel_index：通道索引，从0开始。
+    steady_window_s：稳态分析窗口，默认最后2ms。
+    switching_frequency_hz：开关频率，默认20kHz。
+
+    计算全程最大值、最小值、峰峰值；
+    计算稳态算术平均值、时间加权平均值、时间加权 RMS、
+    最大值、最小值、峰峰值；
+    按开关周期计算每周期纹波。
+    """
+
+    global latest_simulation
+
+    try:
+        if latest_simulation is None:
+            return "没有可分析的仿真数据，请先调用 simulate_model。"
+
+        time_data = latest_simulation["time"]
+        values_data = latest_simulation["values"]
+
+        if not time_data:
+            return "时间数组为空，无法分析。"
+
+        if len(time_data) < 2:
+            return "时间数组长度不足（少于 2 个采样点），无法分析。"
+
+        if channel_index < 0 or channel_index >= len(values_data):
+            return (
+                f"通道索引无效。"
+                f"当前共有 {len(values_data)} 个输出通道，"
+                f"有效索引为 0～{len(values_data) - 1}。"
+            )
+
+        if steady_window_s <= 0:
+            return "稳态分析窗口必须大于0。"
+
+        if switching_frequency_hz <= 0:
+            return "开关频率必须大于0。"
+
+        channel = values_data[channel_index]
+
+        if not channel:
+            return "指定通道没有有效数据。"
+
+        if len(channel) != len(time_data):
+            return (
+                f"数据长度不一致：时间序列 {len(time_data)} 个点，"
+                f"通道 {channel_index + 1} 有 {len(channel)} 个点。"
+            )
+
+        # ------------------------------
+        # 全程指标
+        # ------------------------------
+
+        full_min = min(channel)
+        full_max = max(channel)
+        full_pp = full_max - full_min
+
+        # ------------------------------
+        # 稳态窗口
+        # ------------------------------
+
+        end_time = time_data[-1]
+        start_time = end_time - steady_window_s
+
+        steady_data = [
+            (t, v)
+            for t, v in zip(time_data, channel)
+            if t >= start_time
+        ]
+
+        if len(steady_data) < 2:
+            return "稳态窗口内有效采样点不足，无法分析。"
+
+        steady_time = [t for t, v in steady_data]
+        steady_values = [v for t, v in steady_data]
+
+        steady_min = min(steady_values)
+        steady_max = max(steady_values)
+        steady_mean = sum(steady_values) / len(steady_values)
+        steady_pp = steady_max - steady_min
+
+        # ------------------------------
+        # 时间加权平均值与时间加权 RMS
+        # 采用梯形积分，使用实际 Time 数组，
+        # 不假设采样间隔相等
+        # ------------------------------
+
+        steady_t_start = steady_time[0]
+        steady_t_end = steady_time[-1]
+        steady_duration = steady_t_end - steady_t_start
+
+        if steady_duration <= 0:
+            return (
+                "稳态窗口时间跨度为0（时间数组未递增），"
+                "无法进行时间加权计算。"
+            )
+
+        integral_value = 0.0
+        integral_square = 0.0
+
+        for i in range(len(steady_time) - 1):
+
+            dt = steady_time[i + 1] - steady_time[i]
+
+            if dt <= 0:
+                continue
+
+            integral_value += (
+                (steady_values[i] + steady_values[i + 1]) / 2.0 * dt
+            )
+
+            integral_square += (
+                (steady_values[i] ** 2 + steady_values[i + 1] ** 2)
+                / 2.0 * dt
+            )
+
+        steady_mean_weighted = integral_value / steady_duration
+
+        rms_square = integral_square / steady_duration
+
+        if rms_square < 0:
+            return "时间加权 RMS 计算出现负值，数据异常。"
+
+        steady_rms_weighted = rms_square ** 0.5
+
+        # ------------------------------
+        # 按开关周期计算纹波
+        # ------------------------------
+
+        period = 1.0 / switching_frequency_hz
+        cycle_count = int(round(steady_window_s * switching_frequency_hz))
+
+        if cycle_count <= 0:
+            return "分析窗口内不足一个开关周期。"
+
+        cycle_values = [[] for _ in range(cycle_count)]
+
+        for t, v in steady_data:
+            index = int((t - start_time) / period)
+
+            if index < 0:
+                continue
+
+            if index >= cycle_count:
+                index = cycle_count - 1
+
+            cycle_values[index].append(v)
+
+        cycle_ripples = []
+
+        for values in cycle_values:
+            if len(values) >= 2:
+                cycle_ripples.append(max(values) - min(values))
+
+        if cycle_ripples:
+            ripple_mean = sum(cycle_ripples) / len(cycle_ripples)
+            ripple_max = max(cycle_ripples)
+            ripple_min = min(cycle_ripples)
+        else:
+            ripple_mean = 0
+            ripple_max = 0
+            ripple_min = 0
+
+        # ------------------------------
+        # 生成报告
+        # ------------------------------
+
+        return (
+            f"模型：{latest_simulation['model_name']}\n"
+            f"分析通道：{channel_index + 1}\n"
+            f"\n【全程分析】\n"
+            f"最大值：{full_max:.6f}\n"
+            f"最小值：{full_min:.6f}\n"
+            f"峰峰值：{full_pp:.6f}\n"
+            f"\n【稳态分析】\n"
+            f"分析区间：{start_time:.6f} s ～ {end_time:.6f} s\n"
+            f"采样点数：{len(steady_data)}\n"
+            f"平均值（采样点算术平均）：{steady_mean:.6f}\n"
+            f"时间加权平均值（梯形积分）：{steady_mean_weighted:.6f}\n"
+            f"时间加权 RMS（梯形积分）：{steady_rms_weighted:.6f}\n"
+            f"最大值：{steady_max:.6f}\n"
+            f"最小值：{steady_min:.6f}\n"
+            f"峰峰值：{steady_pp:.6f}\n"
+            f"\n【周期纹波分析】\n"
+            f"开关频率：{switching_frequency_hz:.2f} Hz\n"
+            f"开关周期：{period * 1e6:.3f} us\n"
+            f"计划周期数：{cycle_count}\n"
+            f"有效周期数：{len(cycle_ripples)}\n"
+            f"平均周期纹波：{ripple_mean:.6f}\n"
+            f"最大周期纹波：{ripple_max:.6f}\n"
+            f"最小周期纹波：{ripple_min:.6f}\n"
+            f"\n注意：PLECS采用自适应步长，"
+            "周期纹波是当前采样点的最大值减最小值，"
+            "可能漏掉周期内实际峰值。"
+            "算术平均按采样点等权计算；"
+            "时间加权平均值与时间加权 RMS 按梯形积分、"
+            "基于实际 Time 数组计算，不假设采样间隔相等。"
+        )
+
+    except Exception as exc:
+        return f"波形分析失败：{type(exc).__name__}: {exc}"
+
+
+# ==================================================
+# 5. 启动 MCP Server
+# ==================================================
+
+if __name__ == "__main__":
+    mcp.run(transport="stdio")

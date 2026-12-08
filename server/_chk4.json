@@ -1,0 +1,78 @@
+{
+  "id": "req_597",
+  "ok": true,
+  "result": {
+    "passed": false,
+    "summary": {
+      "floatingPins": 0,
+      "componentsWithFloating": 0,
+      "geomNetMismatches": 0,
+      "netMarkerMismatches": 0,
+      "multiNetWires": 0,
+      "wireContacts": 0,
+      "wireCrossings": 0,
+      "wireOverPins": 0,
+      "zeroLengthWires": 0,
+      "danglingWires": 0,
+      "duplicateNetMarkers": 0,
+      "titleblockOverlaps": 0,
+      "outOfSheet": 0,
+      "markerOverlaps": 0,
+      "missingPartitions": 2,
+      "redundantNetMarkers": 0,
+      "foldedNetLabels": 0,
+      "reversedNetFlags": 0,
+      "polarityConventionOutliers": 0,
+      "total": 4
+    },
+    "findings": [
+      {
+        "type": "designator-overlap",
+        "level": "warn",
+        "designator": "R_EN",
+        "primitiveId": "1b07f7f6dbfb16c2",
+        "message": "Designator overlaps body/marker/title/another designator; non-designator properties excluded",
+        "primitiveIds": [
+          "1b07f7f6dbfb16c2",
+          "f2debbdb7d0f5cff"
+        ],
+        "bbox": {
+          "minX": 340,
+          "minY": 676,
+          "maxX": 363.3404541015625,
+          "maxY": 686
+        },
+        "overlapX": 18,
+        "overlapY": 6
+      },
+      {
+        "type": "designator-wire-overlap",
+        "level": "warn",
+        "designator": "C_COMP2",
+        "primitiveId": "d088b36d58b9d856",
+        "wirePrimitiveId": "a9e071d728be685e",
+        "message": "wire crosses Designator text bbox",
+        "bbox": {
+          "minX": 190,
+          "minY": 444,
+          "maxX": 232.3016357421875,
+          "maxY": 454
+        }
+      },
+      {
+        "type": "missing-partition",
+        "level": "warn",
+        "count": 25,
+        "message": "25 个器件的页没有功能分区框 — 铁律#15:`sch zones set` → `sch zone-draw`(整纸版式 `--mode partition`);交付前必须有"
+      },
+      {
+        "type": "missing-titleblock",
+        "level": "warn",
+        "count": 3,
+        "message": "图签未填:Name(图纸标题)、Drawed(设计者)、Description(图纸说明) — 交付图必须能认领(`sch titleblock --data '{\"Name\":\"…\",\"Drawed\":\"…\"}'`)"
+      }
+    ]
+  },
+  "type": "response",
+  "version": "v1"
+}

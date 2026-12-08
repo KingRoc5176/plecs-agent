@@ -1,0 +1,32 @@
+{
+  "connections": [
+    { "pin": "U1:3",    "kind": "net_label", "net": "EN" },
+    { "pin": "U1:8",    "kind": "net_label", "net": "RON" },
+    { "pin": "U1:9",    "kind": "net_label", "net": "TOFF" },
+    { "pin": "U1:10",   "kind": "net_label", "net": "SS" },
+    { "pin": "U1:12",   "kind": "net_label", "net": "COMP" },
+    { "pin": "U1:13",   "kind": "net_label", "net": "FB" },
+    { "pin": "U1:21",   "kind": "net_label", "net": "SW" },
+    { "pin": "U1:22",   "kind": "net_label", "net": "SW" },
+    { "pin": "U1:23",   "kind": "net_label", "net": "BST" },
+    { "pin": "U1:28",   "kind": "net_label", "net": "SW" },
+    { "pin": "U1:34",   "kind": "net_label", "net": "SW" },
+    { "pin": "U1:6",    "kind": "ground",    "net": "GND" },
+    { "pin": "C_BST:1", "kind": "net_label", "net": "BST" },
+    { "pin": "C_BST:2", "kind": "net_label", "net": "SW" },
+    { "pin": "C_SS:1",  "kind": "net_label", "net": "SS" },
+    { "pin": "C_COMP:1","kind": "net_label", "net": "COMP_RC" },
+    { "pin": "C_COMP2:1","kind": "net_label","net": "COMP" },
+    { "pin": "R_COMP:1","kind": "net_label", "net": "COMP" },
+    { "pin": "R_COMP:2","kind": "net_label", "net": "COMP_RC" },
+    { "pin": "R_FB2:1", "kind": "net_label", "net": "FB" },
+    { "pin": "RV1:1",   "kind": "net_label", "net": "FB" },
+    { "pin": "RV1:2",   "kind": "net_label", "net": "FB" },
+    { "pin": "R_EN:2",  "kind": "net_label", "net": "EN" },
+    { "pin": "R_OCSET:1","kind": "net_label","net": "OCSET" },
+    { "pin": "R_RON:1", "kind": "net_label", "net": "RON" },
+    { "pin": "R_TOFF:1","kind": "net_label", "net": "TOFF" },
+    { "pin": "L1:1",    "kind": "net_label", "net": "SW" }
+  ],
+  "rules": {}
+}

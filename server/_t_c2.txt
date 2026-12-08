@@ -1,0 +1,50 @@
+﻿{
+  "schemaVersion": "1.4",
+  "projectId": "898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+  "documentId": "856991b18342f31c",
+  "components": [
+    {
+      "id": "cmp-CN1",
+      "uniqueId": "gge26",
+      "ref": "CN1",
+      "device": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "deviceUuid": "b1d228d9b3e644fea25e6c5f4376095f",
+        "name": "={Manufacturer Part}"
+      },
+      "footprint": "8bc8cc6bedc5ba27",
+      "footprintRef": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "CONN-TH_XH2.54-2P",
+        "uuid": "8bc8cc6bedc5ba27"
+      },
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "x": 680,
+          "y": 455
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "x": 680,
+          "y": 445
+        }
+      ],
+      "placement": {
+        "x": 700,
+        "y": 450,
+        "bbox": {
+          "minX": 689.5,
+          "minY": 434.5,
+          "maxX": 710.5,
+          "maxY": 465.5
+        }
+      }
+    },
+    {
+      "id": "cmp-CN2",
+      "uniqueId": "gge27",
+      "ref": "CN2",
+      "de

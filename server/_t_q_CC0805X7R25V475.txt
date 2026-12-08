@@ -1,0 +1,45 @@
+﻿{
+  "id": "req_1143",
+  "type": "response",
+  "version": "v1",
+  "windowId": "29cef377-137d-434a-939f-a3f3ffefd742",
+  "createdAt": "2026-11-16T05:25:52.7651083Z",
+  "ok": true,
+  "result": {
+    "components": [
+      {
+        "description": "",
+        "footprintName": "C0805",
+        "lcsc": "C54916811",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "manufacturer": "TORCH(火炬)",
+        "manufacturerId": "CC0805X7R25V475KN",
+        "name": "CC0805X7R25V475KN",
+        "score": 3,
+        "symbolName": "CC0805X7R25V475KN",
+        "uuid": "973cb9cedc7c4488a8ffbbbb15a057f0"
+      }
+    ],
+    "count": 1,
+    "query": "CC0805X7R25V475"
+  },
+  "context": {
+    "projectUuid": "898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "projectName": "新辅助电源板",
+    "documentUuid": "856991b18342f31c",
+    "documentType": "schematic",
+    "tabId": "856991b18342f31c@898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "pageVisibility": "hidden"
+  },
+  "mutationContext": {
+    "projectUuid": "898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "projectName": "新辅助电源板",
+    "documentUuid": "856991b18342f31c",
+    "documentType": "schematic",
+    "tabId": "856991b18342f31c@898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "pageVisibility": "hidden"
+  },
+  "mutationContextAvailable": true,
+  "seq": 1182,
+  "seqAbandoned": 0
+}

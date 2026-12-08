@@ -1,0 +1,558 @@
+"""理论 PI 整定阶段（V4.1）：从 PLECS 读真实电路参数，用公式给出初值。
+
+设计公式（第一版，穿越频率是可配置的设计参数，不写死在公式里）：
+
+    电流内环   Kp = 2*pi*fc_i*L/Vin      Ki = Kp*r/L
+    电压外环   Kp = 2*pi*fc_v*C          Ki = Kp/(R*C)
+
+符号含义：
+    L   电感量（H）              —— 从模型中 L1 的 "L" 参数读取
+    r   电感等效串联电阻（Ω）    —— 从模型中 L1 串联电阻 R2 的 "R" 参数读取
+    Vin 当前控制模式下输入侧电压  —— 真实仿真的低压侧稳态电压（或 --vin 覆盖）
+    C   被调母线电容（F）        —— 从模型中 C1 的 "C" 参数读取
+    R   负载等效电阻（Ω）        —— 从模型中 R4 的 "R" 参数读取，并用实测功率交叉校验
+
+本模块只负责「给出理论初值 + 说明参数来源 + 检查公式适用条件」，
+不负责寻找最优参数（那一步由 DeepSeek 根据真实仿真数据决定）。
+"""
+
+from __future__ import annotations
+
+import json
+import math
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from .params import ParamSet
+
+
+class TheoryError(RuntimeError):
+    """理论整定无法完成（元件参数读取失败 / 输入电压未知 / 结果不合理）。"""
+
+
+# 模型内元件名（可用 TunerSettings.theory_components 覆盖）
+DEFAULT_COMPONENTS = {
+    "inductor": "L1",            # 电感
+    "inductor_esr": "R2",        # 电感等效串联电阻
+    "cap_bus": "C1",             # 被调母线电容
+    "cap_input": "C2",           # 输入侧滤波电容（仅记录）
+    "load": "R4",                # 负载电阻（被调母线上的等效负载）
+    "load_alt": "R5",            # 备用负载（仅记录）
+    "carrier": "Triangular Wave",  # 载波，用于读取开关频率
+}
+
+# 各元件里代表“数值”的参数名（按顺序尝试）
+PARAM_KEYS = {
+    "inductor": ("L",),
+    "inductor_esr": ("R",),
+    "cap_bus": ("C",),
+    "cap_input": ("C",),
+    "load": ("R",),
+    "load_alt": ("R",),
+    "carrier": ("f", "Frequency", "freq"),
+}
+
+# 通道映射（与 V3.x/V4.0 一致，来自模型 Tag）
+CH_INDUCTOR = 0     # iL
+CH_BUS = 1          # VHV（被调母线）
+CH_INPUT = 2        # 低压侧 Vl（电流环输入侧）
+
+
+@dataclass
+class OperatingPoint:
+    """最近一次真实仿真的稳态工作点（用来取 Vin 与交叉校验负载）。"""
+
+    v_in: float
+    v_out: float
+    i_l: float
+    run_id: str | None = None
+    source: str = ""
+    r_equivalent: float | None = None
+
+
+@dataclass
+class Circuit:
+    """参与理论计算的电路参数（全部来自 PLECS 读取或真实仿真）。"""
+
+    L: float
+    r: float
+    C: float
+    R: float
+    f_sw: float
+    v_in: float
+    v_out: float | None = None
+    op: OperatingPoint | None = None
+    extras: dict = field(default_factory=dict)
+    sources: dict = field(default_factory=dict)
+    warnings: list = field(default_factory=list)
+
+    def as_dict(self) -> dict:
+        return {
+            "L_h": self.L,
+            "r_ohm": self.r,
+            "C_f": self.C,
+            "R_ohm": self.R,
+            "f_sw_hz": self.f_sw,
+            "v_in_v": self.v_in,
+            "v_out_v": self.v_out,
+            "extras": self.extras,
+            "sources": self.sources,
+            "warnings": self.warnings,
+            "operating_point": (None if self.op is None else {
+                "v_in": self.op.v_in,
+                "v_out": self.op.v_out,
+                "i_l": self.op.i_l,
+                "r_equivalent": self.op.r_equivalent,
+                "run_id": self.op.run_id,
+                "source": self.op.source,
+            }),
+        }
+
+
+def _tail_mean(samples, tail: int) -> float:
+    if not samples:
+        return 0.0
+
+    chunk = samples[-min(int(tail), len(samples)):]
+
+    return sum(chunk) / float(len(chunk))
+
+
+def read_operating_point(runs_dir, run_id: str | None = None,
+                         tail: int = 500) -> OperatingPoint | None:
+    """从真实仿真记录中取稳态工作点；没有记录时返回 None。"""
+
+    if runs_dir is None:
+        return None
+
+    root = Path(runs_dir)
+
+    if not root.is_dir():
+        return None
+
+    if run_id:
+        path = root / (run_id + ".json")
+
+        if not path.is_file():
+            raise TheoryError("指定的仿真记录不存在：%s" % path)
+
+    else:
+        files = sorted(root.glob("run_*.json"))
+
+        if not files:
+            return None
+
+        path = files[-1]
+
+    with path.open(encoding="utf-8") as handle:
+        run = json.load(handle)
+
+    values = run.get("values") or []
+
+    if len(values) <= max(CH_INDUCTOR, CH_BUS, CH_INPUT):
+        raise TheoryError("仿真记录 %s 通道数不足（%d），无法取工作点"
+                          % (path.name, len(values)))
+
+    i_l = _tail_mean(values[CH_INDUCTOR], tail)
+    v_out = _tail_mean(values[CH_BUS], tail)
+    v_in = _tail_mean(values[CH_INPUT], tail)
+
+    r_eq = None
+
+    if v_in > 0.0 and v_out > 0.0 and abs(i_l) > 1e-6:
+        r_eq = (v_out * v_out) / (v_in * abs(i_l))
+
+    return OperatingPoint(
+        v_in=v_in, v_out=v_out, i_l=i_l,
+        run_id=run.get("run_id") or path.stem,
+        source=("真实仿真 %s 末段 %d 采样稳态均值：VHV=%.3f V，Vl=%.3f V，"
+                "iL=%.3f A" % (run.get("run_id") or path.stem, tail,
+                               v_out, v_in, i_l)),
+        r_equivalent=r_eq,
+    )
+
+
+
+async def read_circuit(bridge, model_name: str, *, components: dict | None = None,
+                       vin_override: float | None = None,
+                       runs_dir=None, run_id: str | None = None,
+                       tail: int = 500) -> Circuit:
+    """通过 MCP get_component 从当前 PLECS 模型读取真实电路参数。"""
+
+    comps = dict(DEFAULT_COMPONENTS)
+
+    if components:
+        comps.update({k: v for k, v in components.items() if v})
+
+    values: dict = {}
+    sources: dict = {}
+    extras: dict = {}
+    warnings: list = []
+
+    for role, name in comps.items():
+        path = "%s/%s" % (model_name, name)
+
+        try:
+            data = await bridge.get_component(path)
+
+        except Exception as exc:                                # noqa: BLE001
+            raise TheoryError("读取元件 %s 失败：%s" % (path, exc))
+
+        key = None
+        raw = None
+
+        for candidate in PARAM_KEYS.get(role, ()):
+            if candidate in data:
+                key = candidate
+                raw = data[candidate]
+                break
+
+        if key is None:
+            raise TheoryError("元件 %s 未读到参数 %s（实际返回：%s）"
+                              % (path, "/".join(PARAM_KEYS.get(role, ())),
+                                 sorted(data)))
+
+        try:
+            number = float(raw)
+
+        except (TypeError, ValueError):
+            raise TheoryError("元件 %s 的参数 %s=%r 不是可解析的数值"
+                              % (path, key, raw))
+
+        if number <= 0.0:
+            raise TheoryError("元件 %s 的参数 %s=%g 不为正，无法参与理论计算"
+                              % (path, key, number))
+
+        values[role] = number
+        sources[role] = "%s → %s=%g" % (path, key, number)
+
+    for role in ("cap_input", "load_alt"):
+        if role in values:
+            extras[role] = values[role]
+
+    op = read_operating_point(runs_dir, run_id, tail)
+
+    if vin_override is not None:
+        v_in = float(vin_override)
+        v_in_source = "命令行 --vin=%.6g V" % v_in
+
+    elif op is not None:
+        v_in = op.v_in
+        v_in_source = ("真实仿真 %s 的低压侧(ch%d)稳态均值 %.3f V"
+                       % (op.run_id, CH_INPUT, op.v_in))
+
+    else:
+        raise TheoryError("缺少电流环输入侧电压 Vin：results/runs 里没有真实仿真"
+                          "记录，请用 --vin 指定")
+
+    if v_in <= 0.0:
+        raise TheoryError("输入侧电压 Vin=%.6g V 不为正，无法参与理论计算" % v_in)
+
+    r_load = values["load"]
+    load_source = sources["load"]
+
+    if op is not None and op.r_equivalent:
+        dev = abs(op.r_equivalent - r_load) / max(r_load, 1e-12)
+
+        if dev <= 0.2:
+            load_source += ("（与实测功率估算 R=Vout²/(Vin·|iL|)=%.2f Ω 吻合，"
+                            "偏差 %.1f%%）" % (op.r_equivalent, dev * 100.0))
+
+        else:
+            warnings.append(
+                "负载元件 %s=%.4g Ω 与实测功率估算 %.2f Ω 偏差 %.0f%%，"
+                "本轮改用实测等效电阻参与计算"
+                % (comps["load"], r_load, op.r_equivalent, dev * 100.0))
+            r_load = op.r_equivalent
+            load_source = "实测等效电阻 R=Vout²/(Vin·|iL|)=%.3f Ω" % r_load
+
+    return Circuit(
+        L=values["inductor"],
+        r=values["inductor_esr"],
+        C=values["cap_bus"],
+        R=r_load,
+        f_sw=values["carrier"],
+        v_in=v_in,
+        v_out=(op.v_out if op is not None else None),
+        op=op,
+        extras=extras,
+        sources={
+            "L": sources["inductor"],
+            "r": sources["inductor_esr"],
+            "C": sources["cap_bus"],
+            "R": load_source,
+            "f_sw": sources["carrier"],
+            "v_in": v_in_source,
+        },
+        warnings=warnings,
+    )
+
+
+def _sig(value: float, digits: int = 6) -> float:
+    """按有效数字取整，避免把超长尾数写进 PI。"""
+
+    if not math.isfinite(value) or value == 0.0:
+        return value
+
+    return float("%.*g" % (digits, value))
+
+
+@dataclass
+class Design:
+    """理论计算结果（含计算过程、来源与适用性检查）。"""
+
+    fc_i: float
+    fc_v: float
+    kp_i: float
+    ki_i: float
+    kp_v: float
+    ki_v: float
+    formulas: dict
+    steps: list
+    checks: list
+    warnings: list
+    derived: dict
+    circuit: dict
+
+    def params(self) -> ParamSet:
+        return ParamSet(self.kp_v, self.ki_v, self.kp_i, self.ki_i)
+
+    def critical_ok(self) -> bool:
+        return all(item["ok"] for item in self.checks if item.get("critical"))
+
+    def failed(self) -> list:
+        return [item for item in self.checks if not item["ok"]]
+
+    def to_dict(self) -> dict:
+        return {
+            "design_params": {
+                "voltage": {"kp": self.kp_v, "ki": self.ki_v},
+                "current": {"kp": self.kp_i, "ki": self.ki_i},
+            },
+            "crossover_hz": {"current": self.fc_i, "voltage": self.fc_v},
+            "formulas": self.formulas,
+            "steps": self.steps,
+            "checks": self.checks,
+            "warnings": self.warnings,
+            "derived": self.derived,
+            "circuit": self.circuit,
+            "critical_ok": self.critical_ok(),
+        }
+
+    def digest(self) -> dict:
+        """给 LLM 的精简版：结论 + 关键判据。"""
+
+        return {
+            "params": {"voltage": {"kp": self.kp_v, "ki": self.ki_v},
+                       "current": {"kp": self.kp_i, "ki": self.ki_i}},
+            "crossover_hz": {"current": self.fc_i, "voltage": self.fc_v},
+            "circuit": {k: self.circuit.get(k) for k in
+                        ("L_h", "r_ohm", "C_f", "R_ohm", "v_in_v", "v_out_v",
+                         "f_sw_hz")},
+            "derived": self.derived,
+            "failed_checks": [c["name"] for c in self.failed()],
+            "warnings": self.warnings,
+            "note": "理论值只是小信号设计初值，不是最优解；后续参数由真实仿真数据决定",
+        }
+
+
+
+
+def design_from_numbers(*, L: float, r: float, C: float, R: float,
+                        v_in: float, f_sw: float, fc_i: float, fc_v: float,
+                        v_out: float | None = None,
+                        i_l_measured: float | None = None,
+                        circuit: dict | None = None,
+                        warnings: list | None = None) -> Design:
+    """纯函数：由电路数值算出两组 PI 参数并做适用性检查。"""
+
+    for name, value in (("L", L), ("r", r), ("C", C), ("R", R),
+                        ("Vin", v_in), ("f_sw", f_sw), ("fc_i", fc_i),
+                        ("fc_v", fc_v)):
+        if not isinstance(value, (int, float)) or not math.isfinite(value):
+            raise TheoryError("%s 不是有限数值：%r" % (name, value))
+
+        if value <= 0.0:
+            raise TheoryError("%s=%g 不为正，理论公式不适用" % (name, value))
+
+    kp_i = 2.0 * math.pi * fc_i * L / v_in
+    ki_i = kp_i * r / L
+    kp_v = 2.0 * math.pi * fc_v * C
+    ki_v = kp_v / (R * C)
+
+    kp_i, ki_i = _sig(kp_i), _sig(ki_i)
+    kp_v, ki_v = _sig(kp_v), _sig(ki_v)
+
+    fz_i = r / (2.0 * math.pi * L)
+    fz_v = 1.0 / (2.0 * math.pi * R * C)
+
+    duty = None
+    f_rhp = None
+
+    if v_out is not None and v_out > 0.0:
+        duty = 1.0 - v_in / v_out
+
+        if 0.0 < duty < 1.0:
+            f_rhp = R * (1.0 - duty) ** 2 / (2.0 * math.pi * L)
+
+    formulas = {
+        "current": "Kp = 2*pi*fc_i*L/Vin ；Ki = Kp*r/L",
+        "voltage": "Kp = 2*pi*fc_v*C ；Ki = Kp/(R*C)",
+    }
+
+    steps = [
+        "电路参数：L=%.6g H，r=%.6g Ω，C=%.6g F，R=%.6g Ω，Vin=%.6g V，"
+        "fsw=%.6g Hz" % (L, r, C, R, v_in, f_sw),
+        "设计穿越频率：电流环 fc_i=%.6g Hz，电压环 fc_v=%.6g Hz（fc_i/fc_v=%.2f）"
+        % (fc_i, fc_v, fc_i / fc_v),
+        "电流内环：Kp = 2π×%.6g×%.6g/%.6g = %.6g" % (fc_i, L, v_in, kp_i),
+        "          Ki = Kp×r/L = %.6g×%.6g/%.6g = %.6g" % (kp_i, r, L, ki_i),
+        "电压外环：Kp = 2π×%.6g×%.6g = %.6g" % (fc_v, C, kp_v),
+        "          Ki = Kp/(R×C) = %.6g/(%.6g×%.6g) = %.6g"
+        % (kp_v, R, C, ki_v),
+    ]
+
+    derived = {
+        "current_zero_hz": _sig(fz_i),
+        "voltage_zero_hz": _sig(fz_v),
+        "duty_estimate": None if duty is None else _sig(duty),
+        "boost_rhp_zero_hz": None if f_rhp is None else _sig(f_rhp),
+        "current_bw_over_fsw": _sig(fc_i / f_sw),
+        "voltage_over_current_bw": _sig(fc_v / fc_i),
+        "current_zero_over_fc": _sig(fz_i / fc_i),
+        "voltage_zero_over_fc": _sig(fz_v / fc_v),
+        "voltage_kp_full_error_current_a": _sig(kp_v * (v_out or 0.0)),
+        "i_l_measured_a": i_l_measured,
+    }
+
+    checks = [{
+        "name": "电流环带宽远低于开关频率（fc_i ≤ fsw/10）",
+        "ok": fc_i <= f_sw / 10.0,
+        "critical": True,
+        "detail": "fc_i=%.6g Hz，fsw/10=%.6g Hz（fc_i/fsw=%.4f）"
+                  % (fc_i, f_sw / 10.0, fc_i / f_sw),
+    }, {
+        "name": "电压环带宽不高于电流环的 1/5（fc_v ≤ fc_i/5）",
+        "ok": fc_v <= fc_i / 5.0,
+        "critical": True,
+        "detail": "fc_v=%.6g Hz，fc_i/5=%.6g Hz（fc_v/fc_i=%.4f）"
+                  % (fc_v, fc_i / 5.0, fc_v / fc_i),
+    }, {
+        "name": "电流环零点远低于穿越频率（r/(2πL) ≤ fc_i/5）",
+        "ok": fz_i <= fc_i / 5.0,
+        "critical": False,
+        "detail": "fz_i=%.4g Hz，fc_i/5=%.4g Hz" % (fz_i, fc_i / 5.0),
+    }, {
+        "name": "电压环零点低于穿越频率（1/(2πRC) ≤ fc_v/2）",
+        "ok": fz_v <= fc_v / 2.0,
+        "critical": False,
+        "detail": "fz_v=%.4g Hz，fc_v/2=%.4g Hz" % (fz_v, fc_v / 2.0),
+    }]
+
+    if duty is None:
+        checks.append({
+            "name": "升压工作点与右半平面零点检查",
+            "ok": True,
+            "critical": False,
+            "detail": "缺少实测母线电压，跳过该项",
+        })
+
+    else:
+        checks.append({
+            "name": "占空比落在 (0,1) 且右半平面零点高于 2×fc_i",
+            "ok": (0.0 < duty < 1.0 and f_rhp is not None
+                   and f_rhp >= 2.0 * fc_i),
+            "critical": True,
+            "detail": "D=1-Vin/Vout=%.4f，f_RHP=R(1-D)²/(2πL)=%.4g Hz，"
+                      "2×fc_i=%.4g Hz"
+                      % (duty, f_rhp if f_rhp else float("nan"), 2.0 * fc_i),
+        })
+
+    if i_l_measured:
+        checks.append({
+            "name": "电压环满量程误差电流量级合理（≤5×实测稳态 iL）",
+            "ok": kp_v * max(v_out or 0.0, 0.0) <= 5.0 * abs(i_l_measured),
+            "critical": False,
+            "detail": "Kp_v×Vout=%.3f A，实测 |iL|=%.3f A"
+                      % (kp_v * max(v_out or 0.0, 0.0), abs(i_l_measured)),
+        })
+
+    checks.append({
+        "name": "两个 PI 参数都是有限正值",
+        "ok": all(math.isfinite(x) and x > 0.0
+                  for x in (kp_i, ki_i, kp_v, ki_v)),
+        "critical": True,
+        "detail": "Kp_i=%.6g，Ki_i=%.6g，Kp_v=%.6g，Ki_v=%.6g"
+                  % (kp_i, ki_i, kp_v, ki_v),
+    })
+
+    notes = list(warnings or [])
+    notes.append("公式基于平均模型小信号近似：未计入开关纹波、死区、导通压降"
+                 "与两环耦合，理论值只作初值")
+    notes.append("模型两个 PI 均为 up_limit=inf / low_limit=-inf / aw_method=none，"
+                 "理论值不保证饱和与抗积分饱和行为")
+
+    return Design(
+        fc_i=fc_i, fc_v=fc_v, kp_i=kp_i, ki_i=ki_i, kp_v=kp_v, ki_v=ki_v,
+        formulas=formulas, steps=steps, checks=checks, warnings=notes,
+        derived=derived, circuit=circuit or {},
+    )
+
+
+def compute_design(circuit: Circuit, fc_i: float, fc_v: float) -> Design:
+    """由读到的电路参数计算理论 PI 参数（fc_i / fc_v 是设计参数）。"""
+
+    return design_from_numbers(
+        L=circuit.L, r=circuit.r, C=circuit.C, R=circuit.R,
+        v_in=circuit.v_in, f_sw=circuit.f_sw, fc_i=fc_i, fc_v=fc_v,
+        v_out=circuit.v_out,
+        i_l_measured=(None if circuit.op is None else circuit.op.i_l),
+        circuit=circuit.as_dict(),
+        warnings=circuit.warnings,
+    )
+
+
+def render_circuit(circuit: Circuit) -> list:
+    """电路参数与来源（逐行，便于写日志/摘要）。"""
+
+    lines = [
+        "电感 L = %.6g H    来源：%s" % (circuit.L, circuit.sources.get("L")),
+        "电感等效串联电阻 r = %.6g Ω    来源：%s"
+        % (circuit.r, circuit.sources.get("r")),
+        "母线电容 C = %.6g F    来源：%s" % (circuit.C, circuit.sources.get("C")),
+        "负载等效电阻 R = %.6g Ω    来源：%s"
+        % (circuit.R, circuit.sources.get("R")),
+        "开关频率 fsw = %.6g Hz    来源：%s"
+        % (circuit.f_sw, circuit.sources.get("f_sw")),
+        "输入侧电压 Vin = %.6g V    来源：%s"
+        % (circuit.v_in, circuit.sources.get("v_in")),
+    ]
+
+    if circuit.extras:
+        lines.append("其它只读记录：%s"
+                     % "，".join("%s=%g" % (k, v)
+                                for k, v in sorted(circuit.extras.items())))
+
+    return lines
+
+
+def render_design(design: Design) -> list:
+    """计算过程 + 适用性检查（逐行）。"""
+
+    lines = ["公式（电流内环）：%s" % design.formulas["current"],
+             "公式（电压外环）：%s" % design.formulas["voltage"]]
+    lines.extend("  " + step for step in design.steps)
+    lines.append("导出量：%s"
+                 % "，".join("%s=%s" % (k, v)
+                            for k, v in sorted(design.derived.items())
+                            if v is not None))
+
+    for item in design.checks:
+        lines.append("  [%s] %s → %s"
+                     % ("通过" if item["ok"] else "不满足",
+                        item["name"], item["detail"]))
+
+    for note in design.warnings:
+        lines.append("  [注意] " + note)
+
+    return lines

@@ -1,0 +1,8 @@
+﻿sch check: 5 finding(s) — 0 floating pin(s)/0 comp, 0 geom-net mismatch(es), 0 net-marker mismatch(es), 0 multi-net wire(s), 0 wire-contact(s), 0 wire-crossing(s), 0 wire-over-pin(s), 0 zero-length wire(s), 0 dangling wire(s), 0 duplicate-net-marker(s), 0 titleblock-overlap(s), 0 out-of-sheet, 0 marker-overlap(s), 2 missing-deliverable(partition/titleblock), 0 folded-net-label(s), 0 redundant-net-marker(s), 0 reversed-net-flag(s), 0 polarity-convention outlier(s)
+  WARN   designator-overlap  C_COMP2  Designator overlaps body/marker/title/another designator; non-designator properties excluded
+  WARN   designator-overlap  C_COMP  Designator overlaps body/marker/title/another designator; non-designator properties excluded
+  WARN   designator-overlap  C_COMP  Designator overlaps body/marker/title/another designator; non-designator properties excluded
+  WARN   missing-partition  25 个器件的页没有功能分区框 — 铁律#15:`sch zones set` → `sch zone-draw`(整纸版式 `--mode partition`);交付前必须有
+  WARN   missing-titleblock  图签未填:Name(图纸标题)、Drawed(设计者)、Description(图纸说明) — 交付图必须能认领(`sch titleblock --data '{"Name":"…","Drawed":"…"}'`)
+→ missing-partition: 多器件页没画功能分区框(铁律#15) — `sch zones set`→`sch zone-draw`(整纸版式 --mode partition);若 `sch zone-plan` 报 partitionOverlap,先 `sch zone-arrange --apply` 或拆页,再画
+→ missing-titleblock: 图签必填项空着,交付图必须能认领 — `sch titleblock --data '{"Name":"…","Drawed":"…","Description":"…"}'`

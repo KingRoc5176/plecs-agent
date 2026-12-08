@@ -1,0 +1,30 @@
+复用调用方已建立的 MCP 通道：4 个工具 → get_component, set_component_parameters, simulate_model, analyze_waveform
+========================================================================
+[1] 模型重载（close → load → get）
+========================================================================
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_V"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_I"})
+  写入前（当前内存）电压环：kp=0.665 ki=6.65 kd=0.0 limit=[0.0, 10.0] aw=none
+  写入前（当前内存）电流环：kp=0.0569675 ki=2.51327 kd=0.0 limit=[-1.0, 1.0] aw=none
+  plecs.close(单相全桥整流_layout) 返回 0
+  plecs.load(D:\PLECS\PLECS_AGENT\results\TEST\单相全桥整流_layout.plecs) 返回 0
+  加载后模型根可读：Name=单相全桥整流_layout, TimeSpan=1.0, MaxStep=1e-3
+  模型根：Name=单相全桥整流_layout TimeSpan=1.0 MaxStep=1e-3 Solver=auto
+========================================================================
+[2] 写入初始参数 1/1/0 并回读确认
+========================================================================
+    [MCP] set_component_parameters({"component_path": "单相全桥整流_layout/PID_V", "parameters": {"kp": 0.665, "ki": 6.65, "kd": 0.0}})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_V"})
+  电压环 请求 kp=0.665 ki=6.65 kd=0 → 回读 kp=0.665 ki=6.65 kd=0.0（校验通过）
+    [MCP] set_component_parameters({"component_path": "单相全桥整流_layout/PID_I", "parameters": {"kp": 0.0569675, "ki": 2.51327, "kd": 0.0}})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_I"})
+  电流环 请求 kp=0.0569675 ki=2.51327 kd=0 → 回读 kp=0.0569675 ki=2.51327 kd=0.0（校验通过）
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_V"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_I"})
+  回读结果：电压环 Kp=0.665/Ki=6.65 ｜ 电流环 Kp=0.0569675/Ki=2.51327
+  起点为任务指定参数（非 1/1/0），已如实记录到 summary
+========================================================================
+[3] 静态安全检查
+========================================================================
+    [MCP] get_component({"component_path": "单相全桥整流_layout/Triangular Wave"})
+保留调用方的 MCP 通道（不由本会话关闭）

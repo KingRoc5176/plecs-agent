@@ -1,0 +1,2799 @@
+﻿{
+  "id": "req_1163",
+  "type": "response",
+  "version": "v1",
+  "windowId": "29cef377-137d-434a-939f-a3f3ffefd742",
+  "createdAt": "2026-11-16T05:27:14.0138163Z",
+  "ok": true,
+  "result": {
+    "components": [
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Drawing-Symbol_A4",
+          "uuid": "0278b90f87721f3a"
+        },
+        "componentType": "sheet",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "",
+          "uuid": "0278b90f87721f3a"
+        },
+        "mirror": false,
+        "name": "",
+        "net": "",
+        "otherProperty": {
+          "@Assembly Variant": "Basic",
+          "@Board Name": "Board1",
+          "@Create Date": "2026-11-14",
+          "@Create Time": "20:16:32",
+          "@Page Count": "1",
+          "@Page Name": "P1",
+          "@Page No": "1",
+          "@Project Name": "新辅助电源板",
+          "@Schematic Name": "Schematic1",
+          "@Update Date": "2026-11-16",
+          "@Update Time": "13:27:08",
+          "Blade Width": "10",
+          "Border": "1",
+          "Color": "",
+          "Company": "嘉立创EDA",
+          "Description": "",
+          "Drawed": "",
+          "Height": "1000",
+          "Page Size": "A4",
+          "Part Number": "",
+          "Region Start": "1",
+          "Reviewed": "",
+          "Size": "A4",
+          "Title Block": "1",
+          "Title Block Position": "3",
+          "Version": "V1.0",
+          "Width": "1170",
+          "X Region Count": "6",
+          "Y Region Count": "4"
+        },
+        "primitiveId": "0758d4bf6412b30c",
+        "rotation": 0,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Drawing-Symbol_A4",
+          "uuid": "1c76227d4511191c"
+        },
+        "x": 0,
+        "y": 0
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "PL89032",
+          "uuid": "d4fe70771d7aa06c"
+        },
+        "componentType": "part",
+        "designator": "U1",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Manufacturer Part}",
+          "uuid": "d4fe70771d7aa06c"
+        },
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "QFN-32_L5.0-W5.0-P0.50-TL-EP_PL94053",
+          "uuid": "0ad0937b912b7170"
+        },
+        "manufacturer": "POWLICON(宝砾微)",
+        "manufacturerId": "PL89032",
+        "mirror": false,
+        "name": "={Manufacturer Part}",
+        "net": "",
+        "otherProperty": {
+          "Datasheet": "https://item.szlcsc.com/datasheet/PL89032/19197651.html",
+          "Description": "功能类型:降压型;工作电压:12V~100V;输出电压:1.2V~60V;输出电流:3A;输出类型:可调;",
+          "Features": "轻载高效模式；外部补偿；内置LDO稳压器；逐波限流；可调软启动；过流保护；可调限流；打嗝限流；保护锁死",
+          "Frequency - Switching": "50kHz~500kHz",
+          "Function": "降压型",
+          "JLCPCB Part Class": "Extended Part",
+          "LCSC Part Name": "降压型 3A 12V~100V",
+          "Number of Outputs": "1",
+          "Operating Temperature": "-40℃~+125℃@(TJ)",
+          "Output Current": "3A",
+          "Output Type": "可调",
+          "Output Voltage": "1.2V~60V",
+          "PCB Layer": "Default",
+          "Quiescent Current": "400uA",
+          "Supplier Footprint": "QFN-32(5x5)",
+          "Switch tube (built-in/external)": "内置",
+          "Synchronous Rectifier": "是",
+          "Topology": "降压式",
+          "Voltage - Supply": "12V~100V"
+        },
+        "primitiveId": "477902572e08029e",
+        "rotation": 0,
+        "subPartName": "PL89032.1",
+        "supplier": "LCSC",
+        "supplierId": "C18057270",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "PL89032",
+          "uuid": "507b0dc12e84d1c4"
+        },
+        "uniqueId": "gge1",
+        "x": 490,
+        "y": 615
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Inductor,47UH/功率电感",
+          "uuid": "f0af024d227daf16"
+        },
+        "componentType": "part",
+        "designator": "L1",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Manufacturer Part}",
+          "uuid": "f0af024d227daf16"
+        },
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "IND-SMD_L7.4-W6.6",
+          "uuid": "5e8c636a5855317a"
+        },
+        "manufacturer": "",
+        "manufacturerId": "Inductor,47UH/功率电感",
+        "mirror": false,
+        "name": "={Manufacturer Part}",
+        "net": "",
+        "otherProperty": {
+          "Datasheet": "",
+          "Description": "",
+          "JLCPCB Part Class": "Extended Part",
+          "LCSC Part Name": "Inductor,47UH/功率电感",
+          "PCB Layer": "Default",
+          "Supplier Footprint": "WHC0630-47uH/2A,47uH,2A"
+        },
+        "primitiveId": "d50c86b48811d895",
+        "rotation": 0,
+        "subPartName": "INDUCTOR,47UH/功率电感.1",
+        "supplier": "LCSC",
+        "supplierId": "C9900013584",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "INDUCTOR,47UH/功率电感",
+          "uuid": "9180899fd4502cae"
+        },
+        "uniqueId": "gge2",
+        "x": 700,
+        "y": 600
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "RMC080510K1%N",
+          "uuid": "ce488cf5f82051d8"
+        },
+        "componentType": "part",
+        "designator": "R_FB2",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Value}",
+          "uuid": "ce488cf5f82051d8"
+        },
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "R0805",
+          "uuid": "b3b1ba3760e791ca"
+        },
+        "manufacturer": "Tyohm(幸亚电阻)",
+        "manufacturerId": "RMC080511K1%N",
+        "mirror": false,
+        "name": "={Value}",
+        "net": "",
+        "otherProperty": {
+          "Datasheet": "https://www.lcsc.com/product-detail/C270126.html",
+          "Description": "电阻类型:厚膜电阻;阻值:11kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;",
+          "JLCPCB Part Class": "Extended Part",
+          "LCSC Part Name": "11kΩ ±1% 125mW",
+          "Operating Temperature": "-55℃~+155℃",
+          "PCB Layer": "Default",
+          "Power(Watts)": "125mW",
+          "Supplier Footprint": "0805",
+          "Temperature Coefficient": "±100ppm/℃",
+          "Tolerance": "±1%",
+          "Type": "厚膜电阻",
+          "Value": "11kΩ",
+          "Voltage-Supply(Max)": "150V"
+        },
+        "primitiveId": "3a1f3bbbebd75c4c",
+        "rotation": 0,
+        "subPartName": "RMC080510K1%N.1",
+        "supplier": "LCSC",
+        "supplierId": "C270126",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "RMC080510K1%N",
+          "uuid": "3d0b819c1033dbc8"
+        },
+        "uniqueId": "gge9",
+        "x": 640,
+        "y": 300
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "PT15-L-V-504(500K)",
+          "uuid": "8d312f02d3a657a5"
+        },
+        "componentType": "part",
+        "designator": "RV1",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Value}",
+          "uuid": "8d312f02d3a657a5"
+        },
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "RES-ADJ-TH_PT15-L-V-504-500K",
+          "uuid": "630220d3b5106c52"
+        },
+        "manufacturer": "BOCHEN(博晨)",
+        "manufacturerId": "PT15-L-V-504(500K)",
+        "mirror": false,
+        "name": "={Value}",
+        "net": "",
+        "otherProperty": {
+          "Datasheet": "https://item.szlcsc.com/datasheet/PT15-L-V-504(500K)/5896480.html",
+          "Description": "阻值:500kΩ;精度:±20%;功率:250mW;",
+          "JLCPCB Part Class": "Extended Part",
+          "LCSC Part Name": "500kΩ ±20%",
+          "Number of Turns": "1",
+          "PCB Layer": "Default",
+          "Power(Watts)": "250mW",
+          "Supplier Footprint": "插件",
+          "Tolerance": "±20%",
+          "Value": "500kΩ"
+        },
+        "primitiveId": "e2cd33c56168845f",
+        "rotation": 0,
+        "subPartName": "PT15-L-V-504(500K).1",
+        "supplier": "LCSC",
+        "supplierId": "C5205122",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "PT15-L-V-504(500K)",
+          "uuid": "c713bdf55a5254b7"
+        },
+        "uniqueId": "gge10",
+        "x": 780,
+        "y": 300
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0805X7R100V104MN",
+          "uuid": "c42f758906e83c5e"
+        },
+        "componentType": "part",
+        "designator": "C_BST",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Value}",
+          "uuid": "c42f758906e83c5e"
+        },
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "C0805",
+          "uuid": "a7d4d120c7aa324c"
+        },
+        "manufacturer": "TORCH(火炬)",
+        "manufacturerId": "CC0805X7R100V104MN",
+        "mirror": false,
+        "name": "={Value}",
+        "net": "",
+        "otherProperty": {
+          "Datasheet": "https://item.szlcsc.com/datasheet/CC0805X7R100V104MN/56048984.html",
+          "Description": "容值:100nF;精度:±20%;额定电压:100V;温度系数:X7R;",
+          "JLCPCB Part Class": "Extended Part",
+          "LCSC Part Name": "100nF ±20% 100V",
+          "PCB Layer": "Default",
+          "Supplier Footprint": "0805",
+          "Temperature Coefficient": "X7R",
+          "Tolerance": "±20%",
+          "Value": "100nF",
+          "Voltage Rating": "100V"
+        },
+        "primitiveId": "94a960e89147a86e",
+        "rotation": 0,
+        "subPartName": "CC0805X7R100V104MN.1",
+        "supplier": "LCSC",
+        "supplierId": "C53084519",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0805X7R100V104MN",
+          "uuid": "f5ad8dc7387c4162"
+        },
+        "uniqueId": "gge11",
+        "x": 920,
+        "y": 300
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0805X7R100V104MN",
+          "uuid": "c42f758906e83c5e"
+        },
+        "componentType": "part",
+        "designator": "C_SS",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Value}",
+          "uuid": "c42f758906e83c5e"
+        },
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "C0805",
+          "uuid": "a7d4d120c7aa324c"
+        },
+        "manufacturer": "TORCH(火炬)",
+        "manufacturerId": "CC0805X7R100V104MN",
+        "mirror": false,
+        "name": "={Value}",
+        "net": "",
+        "otherProperty": {
+          "Datasheet": "https://item.szlcsc.com/datasheet/CC0805X7R100V104MN/56048984.html",
+          "Description": "容值:100nF;精度:±20%;额定电压:100V;温度系数:X7R;",
+          "JLCPCB Part Class": "Extended Part",
+          "LCSC Part Name": "100nF ±20% 100V",
+          "PCB Layer": "Default",
+          "Supplier Footprint": "0805",
+          "Temperature Coefficient": "X7R",
+          "Tolerance": "±20%",
+          "Value": "100nF",
+          "Voltage Rating": "100V"
+        },
+        "primitiveId": "c1a8056ea3a1bc70",
+        "rotation": 0,
+        "subPartName": "CC0805X7R100V104MN.1",
+        "supplier": "LCSC",
+        "supplierId": "C53084519",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0805X7R100V104MN",
+          "uuid": "f5ad8dc7387c4162"
+        },
+        "uniqueId": "gge12",
+        "x": 1060,
+        "y": 300
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "RVT10UF100V67RV0110",
+          "uuid": "6659864a33b9d9e0"
+        },
+        "componentType": "part",
+        "designator": "C_IN1",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Value}",
+          "uuid": "6659864a33b9d9e0"
+        },
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CAP-SMD_BD6.3-L6.6-W6.6-LS7.4-FD",
+          "uuid": "4d8702ad202d42c5"
+        },
+        "manufacturer": "KNSCHA(科尼盛)",
+        "manufacturerId": "RVT10UF100V67RV0110",
+        "mirror": false,
+        "name": "={Value}",
+        "net": "",
+        "otherProperty": {
+          "Datasheet": "https://item.szlcsc.com/datasheet/RVT10UF100V67RV0110/3134646.html",
+          "Description": "容值:10uF;精度:±20%;额定电压:100V;纹波电流:38mA@120Hz;等效串联电阻(ESR):-;",
+          "Diameter": "6.3mm",
+          "Equivalent Series Resistance(ESR)": "-",
+          "Height - Seated (Max)": "7.7mm",
+          "JLCPCB Part Class": "Extended Part",
+          "LCSC Part Name": "10uF ±20% 100V",
+          "Lifetime": "2000hrs@105℃",
+          "Operating Temperature": "-55℃~+105℃",
+          "PCB Layer": "Default",
+          "Polarity type": "有极性",
+          "Ripple Current": "38mA@120Hz",
+          "Supplier Footprint": "SMD,D6.3xL7.7mm",
+          "Tolerance": "±20%",
+          "Value": "10uF",
+          "Voltage Rating": "100V"
+        },
+        "primitiveId": "8dfd54ac760b6b76",
+        "rotation": 0,
+        "subPartName": "RVT10UF100V67RV0110.1",
+        "supplier": "LCSC",
+        "supplierId": "C2895274",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "RVT10UF100V67RV0110",
+          "uuid": "b72fd16718dd04c4"
+        },
+        "uniqueId": "gge13",
+        "x": 220,
+        "y": 700
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "RVT10UF100V67RV0110",
+          "uuid": "6659864a33b9d9e0"
+        },
+        "componentType": "part",
+        "designator": "C_IN2",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Value}",
+          "uuid": "6659864a33b9d9e0"
+        },
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CAP-SMD_BD6.3-L6.6-W6.6-LS7.4-FD",
+          "uuid": "4d8702ad202d42c5"
+        },
+        "manufacturer": "KNSCHA(科尼盛)",
+        "manufacturerId": "RVT10UF100V67RV0110",
+        "mirror": false,
+        "name": "={Value}",
+        "net": "",
+        "otherProperty": {
+          "Datasheet": "https://item.szlcsc.com/datasheet/RVT10UF100V67RV0110/3134646.html",
+          "Description": "容值:10uF;精度:±20%;额定电压:100V;纹波电流:38mA@120Hz;等效串联电阻(ESR):-;",
+          "Diameter": "6.3mm",
+          "Equivalent Series Resistance(ESR)": "-",
+          "Height - Seated (Max)": "7.7mm",
+          "JLCPCB Part Class": "Extended Part",
+          "LCSC Part Name": "10uF ±20% 100V",
+          "Lifetime": "2000hrs@105℃",
+          "Operating Temperature": "-55℃~+105℃",
+          "PCB Layer": "Default",
+          "Polarity type": "有极性",
+          "Ripple Current": "38mA@120Hz",
+          "Supplier Footprint": "SMD,D6.3xL7.7mm",
+          "Tolerance": "±20%",
+          "Value": "10uF",
+          "Voltage Rating": "100V"
+        },
+        "primitiveId": "3c935baaa5bb18aa",
+        "rotation": 0,
+        "subPartName": "RVT10UF100V67RV0110.1",
+        "supplier": "LCSC",
+        "supplierId": "C2895274",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "RVT10UF100V67RV0110",
+          "uuid": "b72fd16718dd04c4"
+        },
+        "uniqueId": "gge14",
+        "x": 300,
+        "y": 880
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC1210X7R100V474KN",
+          "uuid": "acb43b6df3952c1c"
+        },
+        "componentType": "part",
+        "designator": "C_IN3",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Value}",
+          "uuid": "acb43b6df3952c1c"
+        },
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "C1210",
+          "uuid": "33d028c74461fb6d"
+        },
+        "manufacturer": "TORCH(火炬)",
+        "manufacturerId": "CC1210X7R100V474KN",
+        "mirror": false,
+        "name": "={Value}",
+        "net": "",
+        "otherProperty": {
+          "Datasheet": "https://item.szlcsc.com/datasheet/CC1210X7R100V474KN/57394877.html",
+          "Description": "容值:470nF;精度:±10%;额定电压:100V;温度系数:X7R;",
+          "JLCPCB Part Class": "Extended Part",
+          "LCSC Part Name": "470nF ±10% 100V",
+          "PCB Layer": "Default",
+          "Supplier Footprint": "1210",
+          "Temperature Coefficient": "X7R",
+          "Tolerance": "±10%",
+          "Value": "470nF",
+          "Voltage Rating": "100V"
+        },
+        "primitiveId": "97923680b36de0cb",
+        "rotation": 0,
+        "subPartName": "CC1210X7R100V474KN.1",
+        "supplier": "LCSC",
+        "supplierId": "C54157496",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC1210X7R100V474KN",
+          "uuid": "da539fef64a384fa"
+        },
+        "uniqueId": "gge15",
+        "x": 200,
+        "y": 840
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "RVT10UF100V67RV0110",
+          "uuid": "6659864a33b9d9e0"
+        },
+        "componentType": "part",
+        "designator": "C_OUT1",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Value}",
+          "uuid": "6659864a33b9d9e0"
+        },
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CAP-SMD_BD6.3-L6.6-W6.6-LS7.4-FD",
+          "uuid": "4d8702ad202d42c5"
+        },
+        "manufacturer": "KNSCHA(科尼盛)",
+        "manufacturerId": "RVT10UF100V67RV0110",
+        "mirror": false,
+        "name": "={Value}",
+        "net": "",
+        "otherProperty": {
+          "Datasheet": "https://item.szlcsc.com/datasheet/RVT10UF100V67RV0110/3134646.html",
+          "Description": "容值:10uF;精度:±20%;额定电压:100V;纹波电流:38mA@120Hz;等效串联电阻(ESR):-;",
+          "Diameter": "6.3mm",
+          "Equivalent Series Resistance(ESR)": "-",
+          "Height - Seated (Max)": "7.7mm",
+          "JLCPCB Part Class": "Extended Part",
+          "LCSC Part Name": "10uF ±20% 100V",
+          "Lifetime": "2000hrs@105℃",
+          "Operating Temperature": "-55℃~+105℃",
+          "PCB Layer": "Default",
+          "Polarity type": "有极性",
+          "Ripple Current": "38mA@120Hz",
+          "Supplier Footprint": "SMD,D6.3xL7.7mm",
+          "Tolerance": "±20%",
+          "Value": "10uF",
+          "Voltage Rating": "100V"
+        },
+        "primitiveId": "e42cf88f16fd6a1e",
+        "rotation": 0,
+        "subPartName": "RVT10UF100V67RV0110.1",
+        "supplier": "LCSC",
+        "supplierId": "C2895274",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "RVT10UF100V67RV0110",
+          "uuid": "b72fd16718dd04c4"
+        },
+        "uniqueId": "gge16",
+        "x": 940,
+        "y": 620
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC1210X7R100V474KN",
+          "uuid": "acb43b6df3952c1c"
+        },
+        "componentType": "part",
+        "designator": "C_OUT2",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Value}",
+          "uuid": "acb43b6df3952c1c"
+        },
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "C1210",
+          "uuid": "33d028c74461fb6d"
+        },
+        "manufacturer": "TORCH(火炬)",
+        "manufacturerId": "CC1210X7R100V474KN",
+        "mirror": false,
+        "name": "={Value}",
+        "net": "",
+        "otherProperty": {
+          "Datasheet": "https://item.szlcsc.com/datasheet/CC1210X7R100V474KN/57394877.html",
+          "Description": "容值:470nF;精度:±10%;额定电压:100V;温度系数:X7R;",
+          "JLCPCB Part Class": "Extended Part",
+          "LCSC Part Name": "470nF ±10% 100V",
+          "PCB Layer": "Default",
+          "Supplier Footprint": "1210",
+          "Temperature Coefficient": "X7R",
+          "Tolerance": "±10%",
+          "Value": "470nF",
+          "Voltage Rating": "100V"
+        },
+        "primitiveId": "6b7323dadd89e2ea",
+        "rotation": 0,
+        "subPartName": "CC1210X7R100V474KN.1",
+        "supplier": "LCSC",
+        "supplierId": "C54157496",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC1210X7R100V474KN",
+          "uuid": "da539fef64a384fa"
+        },
+        "uniqueId": "gge17",
+        "x": 1060,
+        "y": 700
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0805X7R100V104MN",
+          "uuid": "c42f758906e83c5e"
+        },
+        "componentType": "part",
+        "designator": "C_IN4",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Value}",
+          "uuid": "c42f758906e83c5e"
+        },
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "C0805",
+          "uuid": "a7d4d120c7aa324c"
+        },
+        "manufacturer": "TORCH(火炬)",
+        "manufacturerId": "CC0805X7R100V104MN",
+        "mirror": false,
+        "name": "={Value}",
+        "net": "",
+        "otherProperty": {
+          "Datasheet": "https://item.szlcsc.com/datasheet/CC0805X7R100V104MN/56048984.html",
+          "Description": "容值:100nF;精度:±20%;额定电压:100V;温度系数:X7R;",
+          "JLCPCB Part Class": "Extended Part",
+          "LCSC Part Name": "100nF ±20% 100V",
+          "PCB Layer": "Default",
+          "Supplier Footprint": "0805",
+          "Temperature Coefficient": "X7R",
+          "Tolerance": "±20%",
+          "Value": "100nF",
+          "Voltage Rating": "100V"
+        },
+        "primitiveId": "c7b822f0f6b518fa",
+        "rotation": 0,
+        "subPartName": "CC0805X7R100V104MN.1",
+        "supplier": "LCSC",
+        "supplierId": "C53084519",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0805X7R100V104MN",
+          "uuid": "f5ad8dc7387c4162"
+        },
+        "uniqueId": "gge18",
+        "x": 260,
+        "y": 780
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0805X7R100V104MN",
+          "uuid": "c42f758906e83c5e"
+        },
+        "componentType": "part",
+        "designator": "C_COMP2",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Value}",
+          "uuid": "c42f758906e83c5e"
+        },
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "C0805",
+          "uuid": "a7d4d120c7aa324c"
+        },
+        "manufacturer": "CCTC(三环)",
+        "manufacturerId": "TCC0805COG331J500BT",
+        "mirror": false,
+        "name": "={Value}",
+        "net": "",
+        "otherProperty": {
+          "Datasheet": "https://www.lcsc.com/product-detail/C282701.html",
+          "Description": "容值:330pF;精度:±5%;额定电压:50V;温度系数:C0G;",
+          "JLCPCB Part Class": "Extended Part",
+          "LCSC Part Name": "330pF ±5% 50V",
+          "PCB Layer": "Default",
+          "Supplier Footprint": "0805",
+          "Temperature Coefficient": "C0G",
+          "Tolerance": "±5%",
+          "Value": "330pF",
+          "Voltage Rating": "50V"
+        },
+        "primitiveId": "d4a57ca1125205ef",
+        "rotation": 0,
+        "subPartName": "CC0805X7R100V104MN.1",
+        "supplier": "LCSC",
+        "supplierId": "C282701",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0805X7R100V104MN",
+          "uuid": "f5ad8dc7387c4162"
+        },
+        "uniqueId": "gge19",
+        "x": 1000,
+        "y": 760
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "RMC080530K5%N",
+          "uuid": "b304d61ce0f900d3"
+        },
+        "componentType": "part",
+        "designator": "R_FB1",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Value}",
+          "uuid": "b304d61ce0f900d3"
+        },
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "R0805",
+          "uuid": "b3b1ba3760e791ca"
+        },
+        "manufacturer": "Tyohm(幸亚电阻)",
+        "manufacturerId": "RMC080530K5%N",
+        "mirror": false,
+        "name": "={Value}",
+        "net": "",
+        "otherProperty": {
+          "Datasheet": "https://item.szlcsc.com/datasheet/RMC080530K5%2525N/305996.html",
+          "Description": "电阻类型:厚膜电阻;阻值:30kΩ;精度:±5%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;",
+          "JLCPCB Part Class": "Extended Part",
+          "LCSC Part Name": "30kΩ ±5% 125mW",
+          "Operating Temperature": "-55℃~+155℃",
+          "PCB Layer": "Default",
+          "Power(Watts)": "125mW",
+          "Supplier Footprint": "0805",
+          "Temperature Coefficient": "±100ppm/℃",
+          "Tolerance": "±5%",
+          "Type": "厚膜电阻",
+          "Value": "30kΩ",
+          "Voltage-Supply(Max)": "150V"
+        },
+        "primitiveId": "3e3d6c39abc1471a",
+        "rotation": 270,
+        "subPartName": "RMC080530K5%N.1",
+        "supplier": "LCSC",
+        "supplierId": "C325791",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "RMC080530K5%N",
+          "uuid": "f3d03d674c5b2aee"
+        },
+        "uniqueId": "gge20",
+        "x": 755,
+        "y": 865
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "RMC080530K5%N",
+          "uuid": "b304d61ce0f900d3"
+        },
+        "componentType": "part",
+        "designator": "R_EN",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Value}",
+          "uuid": "b304d61ce0f900d3"
+        },
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "R0805",
+          "uuid": "b3b1ba3760e791ca"
+        },
+        "manufacturer": "Tyohm(幸亚电阻)",
+        "manufacturerId": "RMC080530K5%N",
+        "mirror": false,
+        "name": "={Value}",
+        "net": "",
+        "otherProperty": {
+          "Datasheet": "https://item.szlcsc.com/datasheet/RMC080530K5%2525N/305996.html",
+          "Description": "电阻类型:厚膜电阻;阻值:30kΩ;精度:±5%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;",
+          "JLCPCB Part Class": "Extended Part",
+          "LCSC Part Name": "30kΩ ±5% 125mW",
+          "Operating Temperature": "-55℃~+155℃",
+          "PCB Layer": "Default",
+          "Power(Watts)": "125mW",
+          "Supplier Footprint": "0805",
+          "Temperature Coefficient": "±100ppm/℃",
+          "Tolerance": "±5%",
+          "Type": "厚膜电阻",
+          "Value": "30kΩ",
+          "Voltage-Supply(Max)": "150V"
+        },
+        "primitiveId": "f495dac859f8f85f",
+        "rotation": 90,
+        "subPartName": "RMC080530K5%N.1",
+        "supplier": "LCSC",
+        "supplierId": "C325791",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "RMC080530K5%N",
+          "uuid": "f3d03d674c5b2aee"
+        },
+        "uniqueId": "gge21",
+        "x": 815,
+        "y": 870
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "RMC080530K5%N",
+          "uuid": "b304d61ce0f900d3"
+        },
+        "componentType": "part",
+        "designator": "R_OCSET",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Value}",
+          "uuid": "b304d61ce0f900d3"
+        },
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "R0805",
+          "uuid": "b3b1ba3760e791ca"
+        },
+        "manufacturer": "Tyohm(幸亚电阻)",
+        "manufacturerId": "RMC080530K5%N",
+        "mirror": false,
+        "name": "={Value}",
+        "net": "",
+        "otherProperty": {
+          "Datasheet": "https://item.szlcsc.com/datasheet/RMC080530K5%2525N/305996.html",
+          "Description": "电阻类型:厚膜电阻;阻值:30kΩ;精度:±5%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;",
+          "JLCPCB Part Class": "Extended Part",
+          "LCSC Part Name": "30kΩ ±5% 125mW",
+          "Operating Temperature": "-55℃~+155℃",
+          "PCB Layer": "Default",
+          "Power(Watts)": "125mW",
+          "Supplier Footprint": "0805",
+          "Temperature Coefficient": "±100ppm/℃",
+          "Tolerance": "±5%",
+          "Type": "厚膜电阻",
+          "Value": "30kΩ",
+          "Voltage-Supply(Max)": "150V"
+        },
+        "primitiveId": "7eaf6ff8f366fc2c",
+        "rotation": 270,
+        "subPartName": "RMC080530K5%N.1",
+        "supplier": "LCSC",
+        "supplierId": "C325791",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "RMC080530K5%N",
+          "uuid": "f3d03d674c5b2aee"
+        },
+        "uniqueId": "gge22",
+        "x": 995,
+        "y": 880
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "RMC080530K5%N",
+          "uuid": "b304d61ce0f900d3"
+        },
+        "componentType": "part",
+        "designator": "R_RON",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Value}",
+          "uuid": "b304d61ce0f900d3"
+        },
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "R0805",
+          "uuid": "b3b1ba3760e791ca"
+        },
+        "manufacturer": "YAGEO(国巨)",
+        "manufacturerId": "RC0805FR-07270KL",
+        "mirror": false,
+        "name": "={Value}",
+        "net": "",
+        "otherProperty": {
+          "Datasheet": "https://www.lcsc.com/product-detail/C137559.html",
+          "Description": "电阻类型:厚膜电阻;阻值:270kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;",
+          "JLCPCB Part Class": "Extended Part",
+          "LCSC Part Name": "270kΩ ±1% 125mW",
+          "Operating Temperature": "-55℃~+155℃",
+          "PCB Layer": "Default",
+          "Power(Watts)": "125mW",
+          "Supplier Footprint": "0805",
+          "Temperature Coefficient": "±100ppm/℃",
+          "Tolerance": "±1%",
+          "Type": "厚膜电阻",
+          "Value": "270kΩ",
+          "Voltage-Supply(Max)": "150V"
+        },
+        "primitiveId": "aa85a1b2a9238439",
+        "rotation": 270,
+        "subPartName": "RMC080530K5%N.1",
+        "supplier": "LCSC",
+        "supplierId": "C137559",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "RMC080530K5%N",
+          "uuid": "f3d03d674c5b2aee"
+        },
+        "uniqueId": "gge23",
+        "x": 1065,
+        "y": 880
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "RMC080530K5%N",
+          "uuid": "b304d61ce0f900d3"
+        },
+        "componentType": "part",
+        "designator": "R_TOFF",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Value}",
+          "uuid": "b304d61ce0f900d3"
+        },
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "R0805",
+          "uuid": "b3b1ba3760e791ca"
+        },
+        "manufacturer": "Tyohm(幸亚电阻)",
+        "manufacturerId": "RMC080530K5%N",
+        "mirror": false,
+        "name": "={Value}",
+        "net": "",
+        "otherProperty": {
+          "Datasheet": "https://item.szlcsc.com/datasheet/RMC080530K5%2525N/305996.html",
+          "Description": "电阻类型:厚膜电阻;阻值:30kΩ;精度:±5%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;",
+          "JLCPCB Part Class": "Extended Part",
+          "LCSC Part Name": "30kΩ ±5% 125mW",
+          "Operating Temperature": "-55℃~+155℃",
+          "PCB Layer": "Default",
+          "Power(Watts)": "125mW",
+          "Supplier Footprint": "0805",
+          "Temperature Coefficient": "±100ppm/℃",
+          "Tolerance": "±5%",
+          "Type": "厚膜电阻",
+          "Value": "30kΩ",
+          "Voltage-Supply(Max)": "150V"
+        },
+        "primitiveId": "1cc0adfea327d69b",
+        "rotation": 270,
+        "subPartName": "RMC080530K5%N.1",
+        "supplier": "LCSC",
+        "supplierId": "C325791",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "RMC080530K5%N",
+          "uuid": "f3d03d674c5b2aee"
+        },
+        "uniqueId": "gge24",
+        "x": 1120,
+        "y": 880
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "RMC080530K5%N",
+          "uuid": "b304d61ce0f900d3"
+        },
+        "componentType": "part",
+        "designator": "R_COMP",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Value}",
+          "uuid": "b304d61ce0f900d3"
+        },
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "R0805",
+          "uuid": "b3b1ba3760e791ca"
+        },
+        "manufacturer": "Tyohm(幸亚电阻)",
+        "manufacturerId": "RMC080530K5%N",
+        "mirror": false,
+        "name": "={Value}",
+        "net": "",
+        "otherProperty": {
+          "Datasheet": "https://item.szlcsc.com/datasheet/RMC080530K5%2525N/305996.html",
+          "Description": "电阻类型:厚膜电阻;阻值:30kΩ;精度:±5%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;",
+          "JLCPCB Part Class": "Extended Part",
+          "LCSC Part Name": "30kΩ ±5% 125mW",
+          "Operating Temperature": "-55℃~+155℃",
+          "PCB Layer": "Default",
+          "Power(Watts)": "125mW",
+          "Supplier Footprint": "0805",
+          "Temperature Coefficient": "±100ppm/℃",
+          "Tolerance": "±5%",
+          "Type": "厚膜电阻",
+          "Value": "30kΩ",
+          "Voltage-Supply(Max)": "150V"
+        },
+        "primitiveId": "c4520799d5299ded",
+        "rotation": 90,
+        "subPartName": "RMC080530K5%N.1",
+        "supplier": "LCSC",
+        "supplierId": "C325791",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "RMC080530K5%N",
+          "uuid": "f3d03d674c5b2aee"
+        },
+        "uniqueId": "gge25",
+        "x": 620,
+        "y": 860
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "VIN",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "mirror": false,
+        "name": "VIN",
+        "net": "VIN",
+        "otherProperty": {
+          "Description": "Power-5V",
+          "Global Net Name": "VIN",
+          "Relevance": "[]"
+        },
+        "primitiveId": "97f7821091127fee",
+        "rotation": 90,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "79fbd51f23ce3741"
+        },
+        "x": 400,
+        "y": 690
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "VIN",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "mirror": false,
+        "name": "VIN",
+        "net": "VIN",
+        "otherProperty": {
+          "Description": "Power-5V",
+          "Global Net Name": "VIN",
+          "Relevance": "[]"
+        },
+        "primitiveId": "e9097d38db18011d",
+        "rotation": 90,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "79fbd51f23ce3741"
+        },
+        "x": 170,
+        "y": 700
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "VIN",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "mirror": false,
+        "name": "VIN",
+        "net": "VIN",
+        "otherProperty": {
+          "Description": "Power-5V",
+          "Global Net Name": "VIN",
+          "Relevance": "[]"
+        },
+        "primitiveId": "c902cbcee14d0250",
+        "rotation": 90,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "79fbd51f23ce3741"
+        },
+        "x": 150,
+        "y": 840
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "VIN",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "mirror": false,
+        "name": "VIN",
+        "net": "VIN",
+        "otherProperty": {
+          "Description": "Power-5V",
+          "Global Net Name": "VIN",
+          "Relevance": "[]"
+        },
+        "primitiveId": "bddf678c1f17494a",
+        "rotation": 90,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "79fbd51f23ce3741"
+        },
+        "x": 210,
+        "y": 780
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "VIN",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "mirror": false,
+        "name": "VIN",
+        "net": "VIN",
+        "otherProperty": {
+          "Description": "Power-5V",
+          "Global Net Name": "VIN",
+          "Relevance": "[]"
+        },
+        "primitiveId": "0f8551f0ed05e615",
+        "rotation": 0,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "79fbd51f23ce3741"
+        },
+        "x": 480,
+        "y": 740
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "VIN",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "mirror": false,
+        "name": "VIN",
+        "net": "VIN",
+        "otherProperty": {
+          "Description": "Power-5V",
+          "Global Net Name": "VIN",
+          "Relevance": "[]"
+        },
+        "primitiveId": "a0fa05337215adf9",
+        "rotation": 90,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "79fbd51f23ce3741"
+        },
+        "x": 370,
+        "y": 680
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "VIN",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "mirror": false,
+        "name": "VIN",
+        "net": "VIN",
+        "otherProperty": {
+          "Description": "Power-5V",
+          "Global Net Name": "VIN",
+          "Relevance": "[]"
+        },
+        "primitiveId": "358afc9f0d8eef22",
+        "rotation": 90,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "79fbd51f23ce3741"
+        },
+        "x": 370,
+        "y": 660
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "74891e95f6775345"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "GND",
+          "uuid": "74891e95f6775345"
+        },
+        "mirror": false,
+        "name": "GND",
+        "net": "GND",
+        "otherProperty": {
+          "Description": "",
+          "Global Net Name": "GND",
+          "Relevance": "[]"
+        },
+        "primitiveId": "f255dd4d9f2a12e2",
+        "rotation": 270,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "921da9d3a62c6624"
+        },
+        "x": 390,
+        "y": 650
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "74891e95f6775345"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "GND",
+          "uuid": "74891e95f6775345"
+        },
+        "mirror": false,
+        "name": "GND",
+        "net": "GND",
+        "otherProperty": {
+          "Description": "",
+          "Global Net Name": "GND",
+          "Relevance": "[]"
+        },
+        "primitiveId": "a8559820bb1ee8e6",
+        "rotation": 180,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "921da9d3a62c6624"
+        },
+        "x": 500,
+        "y": 770
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "VCC",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "mirror": false,
+        "name": "VCC",
+        "net": "VCC",
+        "otherProperty": {
+          "Description": "Power-5V",
+          "Global Net Name": "VCC",
+          "Relevance": "[]"
+        },
+        "primitiveId": "d71f49e56145de13",
+        "rotation": 270,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "79fbd51f23ce3741"
+        },
+        "x": 575,
+        "y": 560
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "74891e95f6775345"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "GND",
+          "uuid": "74891e95f6775345"
+        },
+        "mirror": false,
+        "name": "GND",
+        "net": "GND",
+        "otherProperty": {
+          "Description": "",
+          "Global Net Name": "GND",
+          "Relevance": "[]"
+        },
+        "primitiveId": "0289bc6f35d50115",
+        "rotation": 90,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "921da9d3a62c6624"
+        },
+        "x": 605,
+        "y": 570
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "74891e95f6775345"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "GND",
+          "uuid": "74891e95f6775345"
+        },
+        "mirror": false,
+        "name": "GND",
+        "net": "GND",
+        "otherProperty": {
+          "Description": "",
+          "Global Net Name": "GND",
+          "Relevance": "[]"
+        },
+        "primitiveId": "b978b3d219cc45fd",
+        "rotation": 90,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "921da9d3a62c6624"
+        },
+        "x": 605,
+        "y": 610
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "74891e95f6775345"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "GND",
+          "uuid": "74891e95f6775345"
+        },
+        "mirror": false,
+        "name": "GND",
+        "net": "GND",
+        "otherProperty": {
+          "Description": "",
+          "Global Net Name": "GND",
+          "Relevance": "[]"
+        },
+        "primitiveId": "324bea89135516e4",
+        "rotation": 90,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "921da9d3a62c6624"
+        },
+        "x": 270,
+        "y": 700
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "74891e95f6775345"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "GND",
+          "uuid": "74891e95f6775345"
+        },
+        "mirror": false,
+        "name": "GND",
+        "net": "GND",
+        "otherProperty": {
+          "Description": "",
+          "Global Net Name": "GND",
+          "Relevance": "[]"
+        },
+        "primitiveId": "85ae8028cb17dcea",
+        "rotation": 90,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "921da9d3a62c6624"
+        },
+        "x": 250,
+        "y": 840
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "74891e95f6775345"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "GND",
+          "uuid": "74891e95f6775345"
+        },
+        "mirror": false,
+        "name": "GND",
+        "net": "GND",
+        "otherProperty": {
+          "Description": "",
+          "Global Net Name": "GND",
+          "Relevance": "[]"
+        },
+        "primitiveId": "c6dcfdbaa3bf45c8",
+        "rotation": 90,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "921da9d3a62c6624"
+        },
+        "x": 310,
+        "y": 780
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "VOUT",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "mirror": false,
+        "name": "VOUT",
+        "net": "VOUT",
+        "otherProperty": {
+          "Description": "Power-5V",
+          "Global Net Name": "VOUT",
+          "Relevance": "[]"
+        },
+        "primitiveId": "2ad499ace71f8b24",
+        "rotation": 90,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "79fbd51f23ce3741"
+        },
+        "x": 890,
+        "y": 620
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "74891e95f6775345"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "GND",
+          "uuid": "74891e95f6775345"
+        },
+        "mirror": false,
+        "name": "GND",
+        "net": "GND",
+        "otherProperty": {
+          "Description": "",
+          "Global Net Name": "GND",
+          "Relevance": "[]"
+        },
+        "primitiveId": "5f3c4ef537c69097",
+        "rotation": 90,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "921da9d3a62c6624"
+        },
+        "x": 990,
+        "y": 620
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "VOUT",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "mirror": false,
+        "name": "VOUT",
+        "net": "VOUT",
+        "otherProperty": {
+          "Description": "Power-5V",
+          "Global Net Name": "VOUT",
+          "Relevance": "[]"
+        },
+        "primitiveId": "a941cfac4984015d",
+        "rotation": 90,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "79fbd51f23ce3741"
+        },
+        "x": 1010,
+        "y": 700
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "74891e95f6775345"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "GND",
+          "uuid": "74891e95f6775345"
+        },
+        "mirror": false,
+        "name": "GND",
+        "net": "GND",
+        "otherProperty": {
+          "Description": "",
+          "Global Net Name": "GND",
+          "Relevance": "[]"
+        },
+        "primitiveId": "743471ba42a009e5",
+        "rotation": 90,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "921da9d3a62c6624"
+        },
+        "x": 1110,
+        "y": 700
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "VCC",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "mirror": false,
+        "name": "VCC",
+        "net": "VCC",
+        "otherProperty": {
+          "Description": "Power-5V",
+          "Global Net Name": "VCC",
+          "Relevance": "[]"
+        },
+        "primitiveId": "f6cdf24e3e850483",
+        "rotation": 0,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "79fbd51f23ce3741"
+        },
+        "x": 895,
+        "y": 910
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "74891e95f6775345"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "GND",
+          "uuid": "74891e95f6775345"
+        },
+        "mirror": false,
+        "name": "GND",
+        "net": "GND",
+        "otherProperty": {
+          "Description": "",
+          "Global Net Name": "GND",
+          "Relevance": "[]"
+        },
+        "primitiveId": "e742adf17b59bdf0",
+        "rotation": 0,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "921da9d3a62c6624"
+        },
+        "x": 895,
+        "y": 810
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "74891e95f6775345"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "GND",
+          "uuid": "74891e95f6775345"
+        },
+        "mirror": false,
+        "name": "GND",
+        "net": "GND",
+        "otherProperty": {
+          "Description": "",
+          "Global Net Name": "GND",
+          "Relevance": "[]"
+        },
+        "primitiveId": "efe98506cf1ef4d2",
+        "rotation": 90,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "921da9d3a62c6624"
+        },
+        "x": 1050,
+        "y": 760
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "74891e95f6775345"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "GND",
+          "uuid": "74891e95f6775345"
+        },
+        "mirror": false,
+        "name": "GND",
+        "net": "GND",
+        "otherProperty": {
+          "Description": "",
+          "Global Net Name": "GND",
+          "Relevance": "[]"
+        },
+        "primitiveId": "2694b70c1473634a",
+        "rotation": 90,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "921da9d3a62c6624"
+        },
+        "x": 1110,
+        "y": 300
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "VOUT",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "mirror": false,
+        "name": "VOUT",
+        "net": "VOUT",
+        "otherProperty": {
+          "Description": "Power-5V",
+          "Global Net Name": "VOUT",
+          "Relevance": "[]"
+        },
+        "primitiveId": "ca8fda994e7a63a1",
+        "rotation": 0,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "79fbd51f23ce3741"
+        },
+        "x": 755,
+        "y": 900
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "VIN",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "mirror": false,
+        "name": "VIN",
+        "net": "VIN",
+        "otherProperty": {
+          "Description": "Power-5V",
+          "Global Net Name": "VIN",
+          "Relevance": "[]"
+        },
+        "primitiveId": "3342ee9a2718f270",
+        "rotation": 180,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "79fbd51f23ce3741"
+        },
+        "x": 815,
+        "y": 835
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "74891e95f6775345"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "GND",
+          "uuid": "74891e95f6775345"
+        },
+        "mirror": false,
+        "name": "GND",
+        "net": "GND",
+        "otherProperty": {
+          "Description": "",
+          "Global Net Name": "GND",
+          "Relevance": "[]"
+        },
+        "primitiveId": "d40fb84ca7d521e6",
+        "rotation": 0,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "921da9d3a62c6624"
+        },
+        "x": 995,
+        "y": 845
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "74891e95f6775345"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "GND",
+          "uuid": "74891e95f6775345"
+        },
+        "mirror": false,
+        "name": "GND",
+        "net": "GND",
+        "otherProperty": {
+          "Description": "",
+          "Global Net Name": "GND",
+          "Relevance": "[]"
+        },
+        "primitiveId": "d1ba2f9c0291b690",
+        "rotation": 0,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "921da9d3a62c6624"
+        },
+        "x": 1065,
+        "y": 845
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "74891e95f6775345"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "GND",
+          "uuid": "74891e95f6775345"
+        },
+        "mirror": false,
+        "name": "GND",
+        "net": "GND",
+        "otherProperty": {
+          "Description": "",
+          "Global Net Name": "GND",
+          "Relevance": "[]"
+        },
+        "primitiveId": "faaec90a5a3877e1",
+        "rotation": 0,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "921da9d3a62c6624"
+        },
+        "x": 1120,
+        "y": 845
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "74891e95f6775345"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "GND",
+          "uuid": "74891e95f6775345"
+        },
+        "mirror": false,
+        "name": "GND",
+        "net": "GND",
+        "otherProperty": {
+          "Description": "",
+          "Global Net Name": "GND",
+          "Relevance": "[]"
+        },
+        "primitiveId": "da706a4ed76bff8d",
+        "rotation": 90,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "921da9d3a62c6624"
+        },
+        "x": 690,
+        "y": 300
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "VIN",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "mirror": false,
+        "name": "VIN",
+        "net": "VIN",
+        "otherProperty": {
+          "Description": "Power-5V",
+          "Global Net Name": "VIN",
+          "Relevance": "[]"
+        },
+        "primitiveId": "afc8a34b925a7f21",
+        "rotation": 90,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "79fbd51f23ce3741"
+        },
+        "x": 250,
+        "y": 880
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "74891e95f6775345"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "GND",
+          "uuid": "74891e95f6775345"
+        },
+        "mirror": false,
+        "name": "GND",
+        "net": "GND",
+        "otherProperty": {
+          "Description": "",
+          "Global Net Name": "GND",
+          "Relevance": "[]"
+        },
+        "primitiveId": "db92506676911a6c",
+        "rotation": 90,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "921da9d3a62c6624"
+        },
+        "x": 350,
+        "y": 880
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "XH2.54-2PIN-直针",
+          "uuid": "cf628b39a9427289"
+        },
+        "componentType": "part",
+        "designator": "CN1",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Manufacturer Part}",
+          "uuid": "cf628b39a9427289"
+        },
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CONN-TH_XH2.54-2P",
+          "uuid": "8bc8cc6bedc5ba27"
+        },
+        "manufacturer": "",
+        "manufacturerId": "XH2.54-2PIN-直针",
+        "mirror": false,
+        "name": "={Manufacturer Part}",
+        "net": "",
+        "otherProperty": {
+          "Datasheet": "",
+          "Description": "",
+          "JLCPCB Part Class": "Extended Part",
+          "LCSC Part Name": "XH2.54-2PIN-直针",
+          "PCB Layer": "Default",
+          "Supplier Footprint": "XH2.54-2PIN"
+        },
+        "primitiveId": "37041a30d719db94",
+        "rotation": 0,
+        "subPartName": "XH2.54-2PIN-直针.1",
+        "supplier": "LCSC",
+        "supplierId": "C9900011425",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "XH2.54-2PIN-直针",
+          "uuid": "096f262292533c36"
+        },
+        "uniqueId": "gge26",
+        "x": 700,
+        "y": 450
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "XH2.54-2PIN-直针",
+          "uuid": "cf628b39a9427289"
+        },
+        "componentType": "part",
+        "designator": "CN2",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Manufacturer Part}",
+          "uuid": "cf628b39a9427289"
+        },
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CONN-TH_XH2.54-2P",
+          "uuid": "8bc8cc6bedc5ba27"
+        },
+        "manufacturer": "",
+        "manufacturerId": "XH2.54-2PIN-直针",
+        "mirror": false,
+        "name": "={Manufacturer Part}",
+        "net": "",
+        "otherProperty": {
+          "Datasheet": "",
+          "Description": "",
+          "JLCPCB Part Class": "Extended Part",
+          "LCSC Part Name": "XH2.54-2PIN-直针",
+          "PCB Layer": "Default",
+          "Supplier Footprint": "XH2.54-2PIN"
+        },
+        "primitiveId": "008361332878cf05",
+        "rotation": 0,
+        "subPartName": "XH2.54-2PIN-直针.1",
+        "supplier": "LCSC",
+        "supplierId": "C9900011425",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "XH2.54-2PIN-直针",
+          "uuid": "096f262292533c36"
+        },
+        "uniqueId": "gge27",
+        "x": 900,
+        "y": 450
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "VIN",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "mirror": false,
+        "name": "VIN",
+        "net": "VIN",
+        "otherProperty": {
+          "Description": "Power-5V",
+          "Global Net Name": "VIN",
+          "Relevance": "[]"
+        },
+        "primitiveId": "074976348fff0f2b",
+        "rotation": 90,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "79fbd51f23ce3741"
+        },
+        "x": 650,
+        "y": 455
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "74891e95f6775345"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "GND",
+          "uuid": "74891e95f6775345"
+        },
+        "mirror": false,
+        "name": "GND",
+        "net": "GND",
+        "otherProperty": {
+          "Description": "",
+          "Global Net Name": "GND",
+          "Relevance": "[]"
+        },
+        "primitiveId": "b3b9d1f65a563a1e",
+        "rotation": 270,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "921da9d3a62c6624"
+        },
+        "x": 620,
+        "y": 445
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "VOUT",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "mirror": false,
+        "name": "VOUT",
+        "net": "VOUT",
+        "otherProperty": {
+          "Description": "Power-5V",
+          "Global Net Name": "VOUT",
+          "Relevance": "[]"
+        },
+        "primitiveId": "48d93fb76fa4d1b9",
+        "rotation": 90,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "79fbd51f23ce3741"
+        },
+        "x": 850,
+        "y": 455
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "74891e95f6775345"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "GND",
+          "uuid": "74891e95f6775345"
+        },
+        "mirror": false,
+        "name": "GND",
+        "net": "GND",
+        "otherProperty": {
+          "Description": "",
+          "Global Net Name": "GND",
+          "Relevance": "[]"
+        },
+        "primitiveId": "c095fecc888d834a",
+        "rotation": 270,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "921da9d3a62c6624"
+        },
+        "x": 820,
+        "y": 445
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "74891e95f6775345"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "GND",
+          "uuid": "74891e95f6775345"
+        },
+        "mirror": false,
+        "name": "GND",
+        "net": "GND",
+        "otherProperty": {
+          "Description": "",
+          "Global Net Name": "GND",
+          "Relevance": "[]"
+        },
+        "primitiveId": "5833eb80d759411d",
+        "rotation": 270,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "921da9d3a62c6624"
+        },
+        "x": 335,
+        "y": 590
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "VIN",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "mirror": false,
+        "name": "VIN",
+        "net": "VIN",
+        "otherProperty": {
+          "Description": "Power-5V",
+          "Global Net Name": "VIN",
+          "Relevance": "[]"
+        },
+        "primitiveId": "8a7569b68f277cf6",
+        "rotation": 270,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "79fbd51f23ce3741"
+        },
+        "x": 630,
+        "y": 670
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "VIN",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "mirror": false,
+        "name": "VIN",
+        "net": "VIN",
+        "otherProperty": {
+          "Description": "Power-5V",
+          "Global Net Name": "VIN",
+          "Relevance": "[]"
+        },
+        "primitiveId": "1815f2d16a4be051",
+        "rotation": 270,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "79fbd51f23ce3741"
+        },
+        "x": 660,
+        "y": 680
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "VIN",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "mirror": false,
+        "name": "VIN",
+        "net": "VIN",
+        "otherProperty": {
+          "Description": "Power-5V",
+          "Global Net Name": "VIN",
+          "Relevance": "[]"
+        },
+        "primitiveId": "0f718e555c014deb",
+        "rotation": 270,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "79fbd51f23ce3741"
+        },
+        "x": 690,
+        "y": 690
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "VIN",
+          "uuid": "a35b8e5426ec63e8"
+        },
+        "mirror": false,
+        "name": "VIN",
+        "net": "VIN",
+        "otherProperty": {
+          "Description": "Power-5V",
+          "Global Net Name": "VIN",
+          "Relevance": "[]"
+        },
+        "primitiveId": "6efb508872fc9ed9",
+        "rotation": 270,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Power-5V",
+          "uuid": "79fbd51f23ce3741"
+        },
+        "x": 605,
+        "y": 660
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "74891e95f6775345"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "GND",
+          "uuid": "74891e95f6775345"
+        },
+        "mirror": false,
+        "name": "GND",
+        "net": "GND",
+        "otherProperty": {
+          "Description": "",
+          "Global Net Name": "GND",
+          "Relevance": "[]"
+        },
+        "primitiveId": "7cfe99839acafd67",
+        "rotation": 90,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "921da9d3a62c6624"
+        },
+        "x": 925,
+        "y": 760
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "BSS127S-7",
+          "uuid": "c9096d1a1042bc3b"
+        },
+        "componentType": "part",
+        "designator": "Q1",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Manufacturer Part}",
+          "uuid": "c9096d1a1042bc3b"
+        },
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "SOT-23_L2.9-W1.3-P1.90-LS2.4-BR",
+          "uuid": "29e884c05aed6914"
+        },
+        "manufacturer": "DIODES(美台)",
+        "manufacturerId": "BSS127S-7",
+        "mirror": false,
+        "name": "={Manufacturer Part}",
+        "net": "",
+        "otherProperty": {
+          "Configuration": "-",
+          "Current - Continuous Drain(Id)": "70mA",
+          "Datasheet": "https://item.szlcsc.com/datasheet/BSS127S-7/166232.html",
+          "Description": "数量:1个N沟道;漏源电压(Vdss):600V;连续漏极电流(Id):70mA;导通电阻(RDS(on)):160Ω@10V;耗散功率(Pd):1.25W;阈值电压(Vgs(th)):4.5V;",
+          "Drain to Source Voltage": "600V",
+          "Gate Charge(Qg)": "1.08nC@10V",
+          "Gate Threshold Voltage (Vgs(th))": "4.5V",
+          "Input Capacitance(Ciss)": "21.8pF",
+          "JLCPCB Part Class": "Extended Part",
+          "LCSC Part Name": "1个N沟道 耐压:600V 电流:70mA",
+          "Number": "1个N沟道",
+          "Operating Temperature": "-55℃~+150℃",
+          "Output Capacitance(Coss)": "2.2pF",
+          "PCB Layer": "Default",
+          "Pd - Power Dissipation": "1.25W",
+          "RDS(on)": "160Ω@10V",
+          "Reverse Transfer Capacitance (Crss@Vds)": "0.3pF",
+          "Supplier Footprint": "SOT-23",
+          "Type": "N沟道",
+          "Vgs": "±20V"
+        },
+        "primitiveId": "87cec6a0f44e1f20",
+        "rotation": 0,
+        "subPartName": "BSS127S-7.1",
+        "supplier": "LCSC",
+        "supplierId": "C154890",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "BSS127S-7",
+          "uuid": "24efea1addde893f"
+        },
+        "uniqueId": "gge28",
+        "x": 200,
+        "y": 270
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "MRF6432(2512)LR010FTS",
+          "uuid": "f1bb840315a31698"
+        },
+        "componentType": "part",
+        "designator": "R_SNS",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Value}",
+          "uuid": "f1bb840315a31698"
+        },
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "R2512",
+          "uuid": "426b5a4ad48ecac4"
+        },
+        "manufacturer": "SUP(美隆)",
+        "manufacturerId": "MRF6432(2512)LR010FTS",
+        "mirror": false,
+        "name": "={Value}",
+        "net": "",
+        "otherProperty": {
+          "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20170315/1489573064005.pdf",
+          "Description": "阻值:10mΩ;精度:±1%;功率:2W;温度系数:±50ppm/℃;",
+          "JLCPCB Part Class": "Extended Part",
+          "LCSC Part Name": "10mΩ ±1% 2W",
+          "PCB Layer": "Default",
+          "Power(Watts)": "2W",
+          "Supplier Footprint": "2512",
+          "Temperature Coefficient": "±50ppm/℃",
+          "Tolerance": "±1%",
+          "Value": "10mΩ"
+        },
+        "primitiveId": "75bb05abe917f6ea",
+        "rotation": 0,
+        "subPartName": "MRF6432(2512)LR010FTS.1",
+        "supplier": "LCSC",
+        "supplierId": "C76242",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "MRF6432(2512)LR010FTS",
+          "uuid": "c53f771c99dae669"
+        },
+        "uniqueId": "gge29",
+        "x": 330,
+        "y": 270
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "74891e95f6775345"
+        },
+        "componentType": "netflag",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "GND",
+          "uuid": "74891e95f6775345"
+        },
+        "mirror": false,
+        "name": "GND",
+        "net": "GND",
+        "otherProperty": {
+          "Description": "",
+          "Global Net Name": "GND",
+          "Relevance": "[]"
+        },
+        "primitiveId": "e352da34462ea1ed",
+        "rotation": 270,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Ground-GND",
+          "uuid": "921da9d3a62c6624"
+        },
+        "x": 370,
+        "y": 560
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0805X7R25V105KN",
+          "uuid": "9b8f222298b25cd4"
+        },
+        "componentType": "part",
+        "designator": "C_VCC",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Value}",
+          "uuid": "9b8f222298b25cd4"
+        },
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "C0805",
+          "uuid": "a7d4d120c7aa324c"
+        },
+        "manufacturer": "TORCH(火炬)",
+        "manufacturerId": "CC0805X7R25V475KN",
+        "mirror": false,
+        "name": "={Value}",
+        "net": "",
+        "otherProperty": {
+          "Datasheet": "https://www.lcsc.com/product-detail/C54916811.html",
+          "Description": "容值:4.7uF;精度:±10%;额定电压:25V;温度系数:X7R;",
+          "JLCPCB Part Class": "Extended Part",
+          "LCSC Part Name": "4.7uF ±10% 25V",
+          "PCB Layer": "Default",
+          "Supplier Footprint": "0805",
+          "Temperature Coefficient": "X7R",
+          "Tolerance": "±10%",
+          "Value": "4.7uF",
+          "Voltage Rating": "25V"
+        },
+        "primitiveId": "bcff12ef26931aad",
+        "rotation": 90,
+        "subPartName": "CC0805X7R25V105KN.1",
+        "supplier": "LCSC",
+        "supplierId": "C54916811",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0805X7R25V105KN",
+          "uuid": "344cb96cbb98c8c3"
+        },
+        "uniqueId": "gge6",
+        "x": 895,
+        "y": 860
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CL10B332KB8NNNC",
+          "uuid": "32b07a0736eabfee"
+        },
+        "componentType": "part",
+        "designator": "C_COMP",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Value}",
+          "uuid": "32b07a0736eabfee"
+        },
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "C0603",
+          "uuid": "74bfdb5c78db9721"
+        },
+        "manufacturer": "SAMSUNG(三星)",
+        "manufacturerId": "CL10B332KB8NNNC",
+        "mirror": false,
+        "name": "={Value}",
+        "net": "",
+        "otherProperty": {
+          "Datasheet": "https://item.szlcsc.com/datasheet/CL10B332KB8NNNC/1965.html",
+          "Description": "容值:3.3nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+          "JLCPCB Part Class": "Basic Part",
+          "LCSC Part Name": "3.3nF ±10% 50V",
+          "PCB Layer": "Default",
+          "Supplier Footprint": "0603",
+          "Temperature Coefficient": "X7R",
+          "Tolerance": "±10%",
+          "Value": "3.3nF",
+          "Voltage Rating": "50V"
+        },
+        "primitiveId": "1c2894c1245e5a82",
+        "rotation": 0,
+        "subPartName": "CL10B332KB8NNNC.1",
+        "supplier": "LCSC",
+        "supplierId": "C1613",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CL10B332KB8NNNC",
+          "uuid": "270a2799e870119b"
+        },
+        "uniqueId": "gge7",
+        "x": 875,
+        "y": 760
+      }
+    ],
+    "count": 68,
+    "wires": []
+  },
+  "context": {
+    "projectUuid": "898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "projectName": "新辅助电源板",
+    "documentUuid": "856991b18342f31c",
+    "documentType": "schematic",
+    "tabId": "856991b18342f31c@898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "pageVisibility": "visible"
+  },
+  "mutationContext": {
+    "projectUuid": "898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "projectName": "新辅助电源板",
+    "documentUuid": "856991b18342f31c",
+    "documentType": "schematic",
+    "tabId": "856991b18342f31c@898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "pageVisibility": "visible"
+  },
+  "mutationContextAvailable": true,
+  "seq": 1205,
+  "seqAbandoned": 0
+}

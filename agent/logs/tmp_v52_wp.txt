@@ -1,0 +1,5 @@
+﻿none       失败：method execution error: Unconnected terminals overlapped by other elements were found in the following schemat
+src_pos    失败：method execution error: Unconnected terminals overlapped by other elements were found in the following schemat
+mid        Points=[(245, 90)]                          仿真 OK（0 点）
+src_down   Points=[(90, 120)]                          仿真 OK（0 点）
+src_right  失败：method execution error: Unconnected terminals overlapped by other elements were found in the following schemat

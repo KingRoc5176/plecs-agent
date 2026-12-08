@@ -1,0 +1,118 @@
+﻿========================================================================
+V4.0 双闭环 PI 自主整定启动
+========================================================================
+任务 ID  : v40_safety_probe
+模型     : 双向DCDC_agent_v3_test
+模型文件 : D:/PLECS/projects/双向DCDC_agent_v3_test.plecs
+候选上限 : 20 次（基准与最终复现不计入）
+完整时长 : 1.000 s
+LLM      : deepseek-chat @ https://api.deepseek.com
+API Key  : *******************************65c9（来自 DEEPSEEK_API_KEY）
+MCP      : D:\PLECS\PLECS_AGENT\server\mcp_server.py
+上限      : 迭代 8 轮 / 工具调用 16 次 / 单工具 3 次
+python : [launcher] 启动 MCP Server：D:\PLECS\PLECS_AGENT\server\mcp_server.py（stdout 已净化）
+所在位置 行:1 字符: 78
++ ... ONUTF8='1'; python -m agent.auto_tuner --task-id v40_safety_probe --s ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([launcher] 启动 M....py（stdout 已净化）:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[PLECS Agent] 检查仿真数据文件：D:\PLECS\PLECS_AGENT\results\latest_simulation.json
+[PLECS Agent] 已恢复仿真数据：模型 双向DCDC_agent_v3_test，采样点数 159983，通道数 3，保存时间 2026-11-05T18:39:43
+[11/05/26 19:09:01] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+已连接 MCP：7 个工具 → get_component, set_component_parameters, simulate_model, analyze_waveform, list_simulation_runs, load_simulation_run, plot_waveform
+========================================================================
+[1] 模型重载（close → load → get）
+========================================================================
+    [MCP] get_component({"component_path": "双向DCDC_agent_v3_test/Continuous PID\nController1"})
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+    [MCP] get_component({"component_path": "双向DCDC_agent_v3_test/Continuous PID\nController"})
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+  写入前（当前内存）电压环：kp=1.0 ki=1.0 kd=0.0 limit=[-inf, inf] aw=none
+  写入前（当前内存）电流环：kp=1.0 ki=1.0 kd=0.0 limit=[-inf, inf] aw=none
+  plecs.close(双向DCDC_agent_v3_test) 返回 0
+  plecs.load(D:/PLECS/projects/双向DCDC_agent_v3_test.plecs) 返回 0
+  加载后模型根可读：Name=双向DCDC_agent_v3_test, TimeSpan=1, MaxStep=10e-6
+  模型根：Name=双向DCDC_agent_v3_test TimeSpan=1 MaxStep=10e-6 Solver=auto
+========================================================================
+[2] 写入初始参数 1/1/0 并回读确认
+========================================================================
+    [MCP] set_component_parameters({"component_path": "双向DCDC_agent_v3_test/Continuous PID\nController1", "parameters": {"kp": 1.0, "ki": 1.0, "kd": 0.0}})
+[11/05/26 19:09:02] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+    [MCP] get_component({"component_path": "双向DCDC_agent_v3_test/Continuous PID\nController1"})
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+  电压环 请求 kp=1 ki=1 kd=0 → 回读 kp=1.0 ki=1.0 kd=0.0（校验通过）
+    [MCP] set_component_parameters({"component_path": "双向DCDC_agent_v3_test/Continuous PID\nController", "parameters": {"kp": 1.0, "ki": 1.0, "kd": 0.0}})
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+    [MCP] get_component({"component_path": "双向DCDC_agent_v3_test/Continuous PID\nController"})
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+  电流环 请求 kp=1 ki=1 kd=0 → 回读 kp=1.0 ki=1.0 kd=0.0（校验通过）
+    [MCP] get_component({"component_path": "双向DCDC_agent_v3_test/Continuous PID\nController1"})
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+    [MCP] get_component({"component_path": "双向DCDC_agent_v3_test/Continuous PID\nController"})
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+  回读结果：电压环 Kp=1/Ki=1 ｜ 电流环 Kp=1/Ki=1
+========================================================================
+[3] 静态安全检查
+========================================================================
+    [MCP] get_component({"component_path": "双向DCDC_agent_v3_test/Triangular Wave"})
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+    [MCP] get_component({"component_path": "双向DCDC_agent_v3_test/Gain"})
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+    [MCP] get_component({"component_path": "双向DCDC_agent_v3_test/Manual Switch"})
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+    [MCP] get_component({"component_path": "双向DCDC_agent_v3_test/Sum"})
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+    [MCP] get_component({"component_path": "双向DCDC_agent_v3_test/Continuous PID\nController1"})
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+    [MCP] get_component({"component_path": "双向DCDC_agent_v3_test/Continuous PID\nController"})
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+  电压环：up_limit=inf low_limit=-inf aw_method=none
+  电流环：up_limit=inf low_limit=-inf aw_method=none
+  三角波：Min=0.0 Max=1.0 f=20000.0 → 比较器线性区（有效占空比）= [0, 1]
+  Gain K=-1.0 ；Manual Switch=on ；Sum 输入=|+-
+  反馈方向：电压环取 VHV 正误差（Vref−VHV）；电流环误差 = iRef−iL（iL 接 Sum 负极），与历史稳态 iL<0 一致
+  量级估算：初始误差≈60.0 V；电压环 Kp=1/Ki=1 ⇒ 起手输出≈60.0（稳态所需约 5.7）；电流环 Kp=1/Ki=1 ⇒ 电流误差≈60.0 A 直接映射成远超 [0,1] 的占空比指令
+  [风险] 电压环无输出限幅（up_limit=inf, low_limit=-inf），积分项可能无限累积
+  [风险] 电流环无输出限幅，占空比指令可能远离 [0,1]
+  [风险] 电压环无抗积分饱和（aw_method=none）
+  [风险] 电流环无抗积分饱和（aw_method=none）
+    [MCP] simulate_model({"model_name": "双向DCDC_agent_v3_test", "stop_time_s": 0.02})
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+    试运行 0.020s → run run_20261105_190902_29e365：|iL|峰值=41.635 A，VHV max=58.027 V，min=3.364 V，通过
+    [记录] safety → round_00.json
+    [MCP] simulate_model({"model_name": "双向DCDC_agent_v3_test", "stop_time_s": 0.05})
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+    试运行 0.050s → run run_20261105_190903_b5a6c2：|iL|峰值=41.635 A，VHV max=58.062 V，min=3.364 V，通过
+    [记录] safety → round_01.json
+    [MCP] simulate_model({"model_name": "双向DCDC_agent_v3_test", "stop_time_s": 0.1})
+[11/05/26 19:09:03] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+    试运行 0.100s → run run_20261105_190905_a42c46：|iL|峰值=41.635 A，VHV max=58.120 V，min=3.364 V，通过
+    [记录] safety → round_02.json
+========================================================================
+安全检查结果
+========================================================================
+1/1/0 参数（回读）：{"voltage": {"kp": 1.0, "ki": 1.0, "kd": 0.0}, "current": {"kp": 1.0, "ki": 1.0, "kd": 0.0}}
+安全检查通过：True
+结论：两个 PI 均无限幅、无抗积分饱和；占空比有效区间为 [0, 1]。初始 1/1/0 下 PI 输出不可约束，必须先做短时试运行验证
+运行记录：run_20261105_190902_29e365, run_20261105_190903_b5a6c2, run_20261105_190905_a42c46
+
+[日志文件] D:\PLECS\PLECS_AGENT\agent\logs\auto_tuner_v40_safety_probe.log

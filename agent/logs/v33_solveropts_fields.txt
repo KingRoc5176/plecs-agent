@@ -1,0 +1,12 @@
+﻿python :   File "<string>", line 1
+所在位置 行:1 字符: 26
++ ... LECS_AGENT; python -c "import io,re; ls=io.open(r'agent\logs\v33_scri ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (  File "<string>", line 1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    import io,re; ls=io.open(r'agent\logs\v33_scripting_full.txt',encoding='utf-8').read().splitlines(); idx=[i for i,l in enumerate(ls) if 'SolverOpts' in l]
+; print('hits',idx); [print('---'); [print(i,'|',ls[i]) for i in range(max(0,j-2), min(len(ls), j+40))] for j in idx[:3]]
+                                                                                                                                                              
+                                  ^
+SyntaxError: invalid syntax

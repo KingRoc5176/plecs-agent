@@ -1,0 +1,137 @@
+﻿python : Traceback (most recent call last):
+所在位置 行:1 字符: 26
++ ... LECS_AGENT; python -m agent.logs.v52_buck_test --skip-rpc 2>&1 | Out- ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\PLECS\PLECS_AGENT\agent\logs\v52_buck_test.py", line 758, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "D:\PLECS\PLECS_AGENT\agent\logs\v52_buck_test.py", line 723, in main
+    build, canvas_document, _ = verify_build()
+                                ~~~~~~~~~~~~^^
+  File "D:\PLECS\PLECS_AGENT\agent\logs\v52_buck_test.py", line 297, in verify_build
+    _root_name(OUTPUT) == OUTPUT_MODEL, _root_name(OUTPUT))
+    ~~~~~~~~~~^^^^^^^^
+  File "D:\PLECS\PLECS_AGENT\agent\logs\v52_buck_test.py", line 103, in _root_name
+    return base64.b64decode(text.split('"')[1]).decode("utf-8")
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\base64.py", line 85, in b64decode
+    return binascii.a2b_base64(s, strict_mode=validate)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+binascii.Error: Incorrect padding
+
+==============================================================================
+① 元件模板证据（类型 / 参数名 / 端子号都来自真实 .plecs）
+==============================================================================
+PASS  画布模型存在（PLECS 自带例子，只读）  — D:\PLECS\examples\features\vector_circuit.plecs
+元件模板库（扫描 52 个模型）：
+  Capacitor ← BOOST.plecs / C6：参数 C=1000e-6, v_init=0；端子 1, 2（同类型元件 Capacitor 在已有连线里出现过端子 [1, 2]）
+  DCVoltageSource ← vector_circuit.plecs / V_dc：参数 V=[1 2 3]；端子 1, 2（同类型元件 DCVoltageSource 在已有连线里出现过端子 [1, 2]）
+  Diode ← 单相整流.plecs / D1：参数 Vf=0.6, Ron=5e-3, thermal=, Rth=0, T_init=；端子 1, 2（同类型元件 Diode 在已有连线里出现过端子 [1, 2]）
+  Ground ← analogies_el_mech_domain.plecs / Ground：参数 无参数；端子 1（同类型元件 Ground 在已有连线里出现过端子 [1]）
+  Inductor ← BOOST.plecs / L3：参数 L=80e-6, i_init=0；端子 1, 2（同类型元件 Inductor 在已有连线里出现过端子 [1, 2]）
+  Mosfet ← test1.plecs / FET1：参数 Ron=0, s_init=0, thermal=, Rth=0, T_init=；端子 1, 2, 3（同类型元件 Mosfet 在已有连线里出现过端子 [1, 2, 3]）
+  Output ← 双向DCDC.plecs / Out1：参数 Index=1, Width=-1；端子 1（同类型元件 Output 在已有连线里出现过端子 [1]）
+  PulseGenerator ← BOOST.plecs / Pulse\nGenerator：参数 Hi=15, Lo=0, f=20e3, DutyCycle=0.9, Delay=0, DataType=10；端子 1（同类型元件 PulseGenerator 在已有连线里出现过端子 [1]）
+  Resistor ← vector_circuit.plecs / R1：参数 R=1；端子 1, 2（同类型元件 Resistor 在已有连线里出现过端子 [1, 2]）
+  Voltmeter ← BOOST.plecs / Vm3：参数 无参数；端子 1, 2, 3（同类型元件 Voltmeter 在已有连线里出现过端子 [1, 2, 3]）
+
+PASS  模板库覆盖需求的 10 个类型  — []
+PASS  Capacitor       ← BOOST.plecs                      端子 [1, 2] ⊇ [1, 2]  — 同类型元件 Capacitor 在已有连线里出现过端子 [1, 2]
+PASS  DCVoltageSource ← vector_circuit.plecs             端子 [1, 2] ⊇ [1, 2]  — 同类型元件 DCVoltageSource 在已有连线里出现过端子 [1, 2]
+PASS  Diode           ← 单相整流.plecs                       端子 [1, 2] ⊇ [1, 2]  — 同类型元件 Diode 在已有连线里出现过端子 [1, 2]
+PASS  Ground          ← analogies_el_mech_domain.plecs   端子 [1] ⊇ [1]  — 同类型元件 Ground 在已有连线里出现过端子 [1]
+PASS  Inductor        ← BOOST.plecs                      端子 [1, 2] ⊇ [1, 2]  — 同类型元件 Inductor 在已有连线里出现过端子 [1, 2]
+PASS  Mosfet          ← test1.plecs                      端子 [1, 2, 3] ⊇ [1, 2, 3]  — 同类型元件 Mosfet 在已有连线里出现过端子 [1, 2, 3]
+PASS  Output          ← 双向DCDC.plecs                     端子 [1] ⊇ [1]  — 同类型元件 Output 在已有连线里出现过端子 [1]
+PASS  PulseGenerator  ← BOOST.plecs                      端子 [1] ⊇ [1]  — 同类型元件 PulseGenerator 在已有连线里出现过端子 [1]
+PASS  Resistor        ← vector_circuit.plecs             端子 [1, 2] ⊇ [1, 2]  — 同类型元件 Resistor 在已有连线里出现过端子 [1, 2]
+PASS  Voltmeter       ← BOOST.plecs                      端子 [1, 2, 3] ⊇ [1, 2, 3]  — 同类型元件 Voltmeter 在已有连线里出现过端子 [1, 2, 3]
+PASS  每个模板都带着真实原文（不是凭空渲染的块）
+PASS  每个模板都带着真实参数表（写参数名前可校验）
+
+==============================================================================
+② 规划：元件 / 坐标 / 参数 / 连接（plan_buck，不写盘）
+==============================================================================
+BUCK 设计（10 个元件、13 条连接、原点 [100, 100]）：
+  BUCK_PWM(PulseGenerator) @(300, 100) right/off Hi=1, Lo=0, f=20000, DutyCycle=0.5, Delay=0 —— PWM 驱动信号源
+  BUCK_S1_2(Mosfet) @(300, 200) right/on Ron=0.01 —— 主开关（PWM 驱动）
+  BUCK_L1(Inductor) @(520, 200) right/on L=0.00022 —— 储能电感
+  BUCK_V_dc(DCVoltageSource) @(100, 300) down/on V=24 —— 输入直流电源
+  BUCK_D1(Diode) @(380, 400) up/on Vf=0, Ron=0.01 —— 续流二极管（阴极朝开关节点）
+  BUCK_C1(Capacitor) @(720, 400) down/on C=0.00047 —— 输出滤波电容
+  BUCK_R1(Resistor) @(840, 400) down/on R=10 —— 负载电阻
+  BUCK_Vm1(Voltmeter) @(960, 400) up/off 无参数 —— 输出电压测量
+  BUCK_GND(Ground) @(100, 500) up/off 无参数 —— 接地（输入负极参考）
+  BUCK_OUT(Output) @(1100, 400) right/off 无参数 —— 顶层输出（供仿真取波形）
+  电气连接：
+    [VIN_P] BUCK_V_dc:1 — BUCK_S1_2:1（Wire）
+    [SW] BUCK_S1_2:2 — BUCK_L1:1（Wire）
+    [SW] BUCK_S1_2:2 — BUCK_D1:2（Wire）
+    [VIN_N] BUCK_V_dc:2 — BUCK_D1:1（Wire）
+    [VIN_N] BUCK_D1:1 — BUCK_C1:2（Wire）
+    [VIN_N] BUCK_C1:2 — BUCK_R1:2（Wire）
+    [VIN_N] BUCK_R1:2 — BUCK_Vm1:2（Wire）
+    [VIN_N] BUCK_V_dc:2 — BUCK_GND:1（Wire）
+    [VOUT] BUCK_L1:2 — BUCK_C1:1（Wire）
+    [VOUT] BUCK_C1:1 — BUCK_R1:1（Wire）
+    [VOUT] BUCK_R1:1 — BUCK_Vm1:1（Wire）
+  信号连接：
+    [GATE] BUCK_PWM:1 — BUCK_S1_2:3（Signal）
+    [VOUT_SIGNAL] BUCK_Vm1:3 — BUCK_OUT:1（Signal）
+  说明：元件模板全部取自真实模型（见 templates），端子号有连线证据背书
+  说明：不使用 Points 折点：`.plecs` 不保存端子坐标，直线走线交给 PLECS 自己画，电气连接只由端子字段决定
+  说明：接地元件接在输入负极（回流母线）上
+  说明：电压表并接在输出端，信号送顶层 Output，可用于仿真取 Vout
+
+PASS  元件 10 个：输入源/开关/二极管/电感/电容/负载/PWM/地/电压表/输出  — ['PWM', 'S1', 'L1', 'V_dc', 'D1', 'C1', 'R1', 'Vm1', 'GND', 'OUT']
+PASS  连接 13 条（电气 11 + 信号 2）
+PASS  所有坐标落在模型坐标网格上（5 的整数倍）
+PASS  元件名唯一
+PASS  避开已占用名称 BUCK_S1（自动改名 BUCK_S1_2）  — BUCK_S1_2
+PASS  主功率回路的水平顺序：输入源 → 开关 → 电感 → 输出侧
+PASS  续流二极管放在开关节点下方（开关与回流母线之间）
+PASS  PWM 放在开关上方（栅极线最短）
+PASS  PWM 参数：Hi=1 Lo=0 f=20000 DutyCycle=0.5 Delay=0  — {'Hi': '1', 'Lo': '0', 'f': '20000', 'DutyCycle': '0.5', 'Delay': '0'}
+PASS  电感 220 µH / 电容 470 µF / 负载 10 Ω / 输入 24 V
+PASS  可关掉接地/测量：元件 7 个、连接 9 条（只剩主功率回路）  — ['PWM', 'S1', 'L1', 'V_dc', 'D1', 'C1', 'R1']
+
+==============================================================================
+③ build_buck 生成 results/schematics/v52_buck_test.plecs
+==============================================================================
+BUCK 已生成：v52_buck_test.plecs（模型 v52_buck_test）
+  元件 10 个、连线 13 条（电气 11 / 信号 2）
+  BUCK_PWM(PulseGenerator) @(290, 335) rotation=0 Hi=1, Lo=0, f=20000, DutyCycle=0.5, Delay=0, DataType=10
+  BUCK_S1(Mosfet) @(290, 435) rotation=0 Ron=0.01, s_init=0, thermal=, Rth=0, T_init=
+  BUCK_L1(Inductor) @(510, 435) rotation=0 L=0.00022, i_init=0
+  BUCK_V_dc(DCVoltageSource) @(90, 535) rotation=90 V=24
+  BUCK_D1(Diode) @(370, 635) rotation=270 Vf=0, Ron=0.01, thermal=, Rth=0, T_init=
+  BUCK_C1(Capacitor) @(710, 635) rotation=90 C=0.00047, v_init=0
+  BUCK_R1(Resistor) @(830, 635) rotation=90 R=10
+  BUCK_Vm1(Voltmeter) @(950, 635) rotation=270 无参数
+  BUCK_GND(Ground) @(90, 735) rotation=270 无参数
+  BUCK_OUT(Output) @(1090, 635) rotation=0 Index=1, Width=-1
+  自证：
+    [OK] 元件齐全：10 个元件全部就位
+    [OK] 类型/坐标/朝向
+    [OK] 参数值
+    [OK] 连接齐全：13 条连接（电气 11 / 信号 2）全部写入
+    [OK] 无重复端子对：每个端子对只出现一次
+    [OK] 电气网络：实际 (BUCK_C1:1, BUCK_L1:2, BUCK_R1:1, BUCK_Vm1:1)；(BUCK_C1:2, BUCK_D1:1, BUCK_GND:1, BUCK_R1:2, BUCK_V_dc:2, BUCK_Vm1:2)；(BUCK_D1:2, BUCK_L1:1, BUCK_S1:2)；(BUCK_S1:1, BUCK_V_dc:1)；期望 (BUCK_C1:1, BUCK_L1:2, BUCK_R1:1, BUCK_Vm1:1)；(BUCK_C1:2, BUCK_D1:1, BUCK_GND:1, BUCK_R1:2, BUCK_V_dc:2, BUCK_Vm1:2)；(BUCK_D1:2, BUCK_L1:1, BUCK_S1:2)；(BUCK_S1:1, BUCK_V_dc:1)
+    [OK] 原模型元件：4 个原有元件原样保留
+    [OK] 原模型连线：4 条原有连线原样保留
+    [OK] 模型设置：仿真参数与 Schematic 之外的设置行应与输入模型一致
+  说明：元件模板全部取自真实模型（见 templates），端子号有连线证据背书
+  说明：不使用 Points 折点：`.plecs` 不保存端子坐标，直线走线交给 PLECS 自己画，电气连接只由端子字段决定
+  说明：接地元件接在输入负极（回流母线）上
+  说明：电压表并接在输出端，信号送顶层 Output，可用于仿真取 Vout
+
+PASS  生成成功，9 项自证全部通过  — []
+PASS  自证项目 9 项（元件/参数/连接/网络/原内容/设置…）  — ['元件齐全', '类型/坐标/朝向', '参数值', '连接齐全', '无重复端子对', '电气网络', '原模型元件', '原模型连线', '模型设置']
+PASS  写入 10 个元件、13 条连线
+PASS  输入模型没有被写过（SHA256 不变）
+PASS  输出不是输入模型本身  — D:\PLECS\PLECS_AGENT\results\schematics\v52_buck_test.plecs

@@ -1,0 +1,31 @@
+﻿run 记录数 = 16
+run_20261104_220410_30dec9.json
+run_20261105_170259_def732.json
+run_20261105_171037_3a182b.json
+run_20261105_171222_4f0248.json
+run_20261105_171419_d3d35b.json
+run_20261105_172344_4c6766.json
+run_20261105_172416_d09430.json
+run_20261105_175231_3db709.json
+run_20261105_180417_262da2.json
+run_20261105_180605_bd72b0.json
+run_20261105_181300_eede3d.json
+run_20261105_181402_97d0e0.json
+run_20261105_181432_56cdea.json
+run_20261105_181502_542d24.json
+run_20261105_181535_25e654.json
+run_20261105_181722_2ec302.json
+--- 交付文件 ---
+v33p2_ledger.json  18024 B
+v33p2_R0_baseline.json  1635 B
+v33p2_R1_kp1.5_ki2.json  1633 B
+v33p2_R2_ki2_only.json  1636 B
+v33p2_R3_ki4_only.json  1629 B
+v33p2_R4_kp1.25_ki4.json  1635 B
+v33p2_R5_kp1.25_ki3.json  1629 B
+v33p2_result.json  19361 B
+--- 脚本 ---
+v33p2_finalize.py
+v33p2_inspect.py
+v33p2_metrics.py
+v33p2_repro.py

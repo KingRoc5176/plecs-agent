@@ -1,0 +1,7 @@
+﻿schemaVersion : "1.4"
+projectId : "898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f"
+documentId : "856991b18342f31c"
+components : array 23
+nets : array 20
+connections : array 79
+issues : array 18

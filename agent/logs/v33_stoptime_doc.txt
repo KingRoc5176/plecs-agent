@@ -1,0 +1,134 @@
+﻿##########################################################################
+PAGE: scripting.html | Simulation Scripts
+  >>> 行 578
+      CPU cores available on your computer. After completion, the commands return a
+      cell array containing the individual result structs or - in case of a runtime
+      error - a string with the error message. To avoid memory problems when
+      running a large number of parallel simulations, you can define an appropriate
+      OutputTimes
+      vector in the
+      SolverOpts
+      struct in order to reduce the number of data
+      points.
+      Additionally, you can define a callback function that is called whenever an
+      individual simulation or analysis has completed. The arguments of this callback
+      function are the index of the corresponding option set in the input cell array and
+      the result of the simulation or analysis. The return value of the callback
+      function is stored in the output cell array instead of the simulation or analysis
+      result.
+      The following code example shows how such a callback function can be used to
+      replace the simulation result with a single aggregated value (the maximum value of a
+      certain output signal).
+      % Aggregate the simulation results in a callback function.
+      function result = callback(index, result)
+
+  >>> 行 976
+      CPU cores available on your computer. After completion, the commands
+      return a list containing the individual result structs or - in case of a runtime
+      error - a string with the error message. To avoid memory problems when
+      running a large number of parallel simulations, you can define an appropriate
+      OutputTimes
+      vector in the
+      SolverOpts
+      struct in order to reduce the number of data
+      points.
+      Example Script
+      The following Python script establishes an XML-RPC connection, loads a model and
+      simulates it twice. The scope output from each simulation is preserved by holding the
+      traces in the scope.
+      import xmlrpc.client
+      proxy = xmlrpc.client.ServerProxy("http://localhost:1080")
+      proxy.plecs.load("C:/Models/BuckParamSweep.plecs")
+      proxy.plecs.scope('BuckParamSweep/Scope', 'ClearTraces')
+      opts = {'ModelVars' :  { 'varL' : 50e-6 } }
+      result = proxy.plecs.simulate("BuckParamSweep", opts)
+      proxy.plecs.scope('BuckParamSweep/Scope',
+
+  >>> 行 1009
+      optStruct
+      is a struct that may contain the fields
+      OutputFormat
+      ,
+      ModelVars
+      ,
+      SolverOpts
+      and - when starting an analysis -
+      AnalysisOpts
+      , which are
+      again structs as described below.
+      OutputFormat
+      The optional field
+      OutputFormat
+      is a string that lets you choose whether the
+      results of a simulation or analysis should be returned as a RPC struct (
+      Plain
+      ) or in
+      binary form using the MAT-file format (
+      MatFile
+
+  >>> 行 1044
+      the model initialization commands have
+      been evaluated and
+      before
+      the component parameters are evaluated as shown in the
+      figure below.
+      Execution order for Simulation Scripts (left) and RPC (right)
+      SolverOpts
+      The optional field
+      SolverOpts
+      is a struct variable that allows you to override the
+      solver settings specified in the Simulation Parameters dialog. Each field
+      name is treated as a solver parameter name; the field value is assigned to the
+      corresponding solver parameter. The following table lists the possible parameters.
+      Solver Options in Scripted Simulations
+      Parameter
+      Description
+      Solver
+      The solver to use for the simulation. Possible values are
+      auto
+      ,
+
+  >>> 行 1046
+      before
+      the component parameters are evaluated as shown in the
+      figure below.
+      Execution order for Simulation Scripts (left) and RPC (right)
+      SolverOpts
+      The optional field
+      SolverOpts
+      is a struct variable that allows you to override the
+      solver settings specified in the Simulation Parameters dialog. Each field
+      name is treated as a solver parameter name; the field value is assigned to the
+      corresponding solver parameter. The following table lists the possible parameters.
+      Solver Options in Scripted Simulations
+      Parameter
+      Description
+      Solver
+      The solver to use for the simulation. Possible values are
+      auto
+      ,
+      dopri
+      ,
+
+  >>> 行 1072
+      StartTime
+      The start time specifies the initial value of the simulation time variable
+      t
+      at the beginning of a simulation, in seconds.
+      TimeSpan
+      The simulation ends when the simulation time has advanced by the specified time span.
+      StopTime
+      This option is obsolete. It is provided to keep old scripts working. We strongly advise against using it in new code.
+      OutputTimes
+      OutputTimesOption
+      These options control the simulation times that are included in the result of a scripted simulation. See the table below.
+      InitialSystemState
+      Specifies the initial system state used for the simulation. This will override the
+      System State
+      setting in the simulation parameters.
+      The system state struct can be retrieved after the completion of a simulation or steady-state analysis using the command
+      plecs('get', '
+      mdlName
+      ', 'SystemState')
+      Timeout
+

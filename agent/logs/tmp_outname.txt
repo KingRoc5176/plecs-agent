@@ -1,0 +1,3 @@
+﻿Plecs {
+  Name          "v52_buck_test"
+  Version       "4.7"

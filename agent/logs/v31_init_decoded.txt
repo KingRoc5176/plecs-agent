@@ -1,0 +1,1 @@
+DECODE ERR Error('Invalid base64-encoded string: number of data characters (777) cannot be 1 more than a multiple of 4')

@@ -1,0 +1,44 @@
+{
+ "_meta": {
+  "purpose": "PLECS 元件符号的真实外框尺寸（symbol_size.frame_for 的最高优先级数据源）",
+  "source": "PLECS 4.7 Export schematic (Shift+Ctrl+E) -> SVG, 探针模型 results/TEST/symbol_probe.plecs",
+  "measured_at": "2026-11-12",
+  "method": "SVG viewBox 0 0 1672 1246 与模型单位 1:1；每个图元是带 transform=matrix(...) 的 <g>；标签是独立的 <text> 已排除；按包围盒间隔 <30 单链接聚类得到 26 个图形簇，正好 26 个元件，与 300 网格最近邻配准残差 <=4.0",
+  "units": "PLECS 模型单位（1 SVG 用户单位 = 1 模型单位 = 1 pt）",
+  "orientation": "未旋转（direction=right）状态下的包围盒；up/down 由 oriented_size 交换宽高",
+  "includes_lead_lines": true,
+  "cross_check": [
+   "Constant: 实测 24x20 vs 库 Frame 20x20 -> 高度完全一致，宽度 +4 正是两端端子引线",
+   "Reference: 实测 50x87 vs 库 Frame 80x50 -> 正是旋转 90 度后的 50x80，证明旋转换算正确"
+  ],
+  "coverage": "26 个 Type；未列出的 Type 仍按 components.plecs 的 Frame 或 DEFAULT_FRAME 兜底"
+ },
+ "frames": {
+  "ACVoltageSource": [44.0, 20.0],
+  "Ammeter": [44.0, 23.0],
+  "Capacitor": [24.0, 16.0],
+  "Comparator": [37.0, 30.0],
+  "Constant": [24.0, 20.0],
+  "DCVoltageSource": [44.0, 20.0],
+  "Diode": [34.0, 14.0],
+  "From": [14.0, 16.0],
+  "Gain": [37.0, 30.0],
+  "Goto": [14.0, 16.0],
+  "Ground": [16.0, 16.0],
+  "Inductor": [44.0, 7.0],
+  "LogicalOperator": [20.0, 37.0],
+  "ManualSignalSwitch": [37.0, 30.0],
+  "ManualSwitch2": [44.0, 24.0],
+  "MosfetWithDiode": [44.0, 42.0],
+  "Output": [33.0, 12.0],
+  "PlecsProbe": [44.0, 20.0],
+  "Reference": [50.0, 87.0],
+  "Resistor": [44.0, 10.0],
+  "Scope": [30.0, 33.0],
+  "Step": [34.0, 30.0],
+  "Sum": [23.0, 27.0],
+  "TriangleGenerator": [34.0, 30.0],
+  "VoltageSource": [44.0, 23.0],
+  "Voltmeter": [44.0, 23.0]
+ }
+}

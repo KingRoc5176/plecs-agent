@@ -1,0 +1,64 @@
+=== 元件（类型 + 名称） ===
+  L414   Axis                     
+  L508   Axis                     
+  L752   Axis                     
+  L873   Axis                     
+  L934   Axis                     
+  L1076  Axis                     
+  L1503  Axis                     
+  L1514  Axis                     
+  L1525  Axis                     
+
+=== 关键元件参数块 ===
+
+=== 含 PWM / Comparator / 电源 / 电池 的行 ===
+  L9     MaxStep       "10e-6"
+  L10    InitStep      "-1"
+  L11    FixedStep     "1e-3"
+  L13    ZCStepSize    "1e-9"
+  L17    SyncFixedStepTasks "2"
+  L246   Name          "Triangular Wave"
+  L307   Value         "PWM1"
+  L326   Value         "PWM1"
+  L345   Value         "PWM1N"
+  L364   Value         "PWM1N"
+  L374   Type          Ammeter
+  L452   Type          Sum
+  L453   Name          "Sum"
+  L782   SrcComponent  "Li_ion_RCModel/Li-ion\\nRC Model"
+  L783   Name          "Li-ion\nRC Model"
+  L832   Type          Ammeter
+  L963   Type          Comparator
+  L964   Name          "Comparator"
+  L972   Type          Step
+  L973   Name          "Step"
+  L1001  Type          Sum
+  L1002  Name          "Sum1"
+  L1025  Type          Constant
+  L1026  Name          "Constant"
+  L1308  Type          Gain
+  L1309  Name          "Gain"
+  L1333  Name          "Manual Switch"
+  L1346  Type          Constant
+  L1347  Name          "Constant1"
+  L1436  Type          VoltageSource
+  L1685  DstComponent  "Li-ion\nRC Model"
+  L1775  SrcComponent  "Triangular Wave"
+  L1778  DstComponent  "Comparator"
+  L1783  SrcComponent  "Comparator"
+  L1823  DstComponent  "Li-ion\nRC Model"
+  L1864  DstComponent  "Sum"
+  L1877  SrcComponent  "Sum"
+  L1896  DstComponent  "Comparator"
+  L1929  DstComponent  "Sum1"
+  L1934  SrcComponent  "Sum1"
+  L1943  DstComponent  "Gain"
+  L1948  SrcComponent  "Constant"
+  L1950  DstComponent  "Sum1"
+  L1955  SrcComponent  "Manual Switch"
+  L1958  DstComponent  "Sum"
+  L1963  SrcComponent  "Constant1"
+  L1966  DstComponent  "Manual Switch"
+  L2007  SrcComponent  "Step"
+  L2022  SrcComponent  "Gain"
+  L2026  DstComponent  "Manual Switch"

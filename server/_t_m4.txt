@@ -1,0 +1,100 @@
+﻿{
+  "id": "req_1160",
+  "type": "response",
+  "version": "v1",
+  "windowId": "29cef377-137d-434a-939f-a3f3ffefd742",
+  "createdAt": "2026-11-16T05:27:05.1984342Z",
+  "ok": true,
+  "result": {
+    "component": {
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "CC0805X7R100V104MN",
+        "uuid": "c42f758906e83c5e"
+      },
+      "componentType": "part",
+      "designator": "C_COMP2",
+      "device": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "={Value}",
+        "uuid": "c42f758906e83c5e"
+      },
+      "footprint": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "C0805",
+        "uuid": "a7d4d120c7aa324c"
+      },
+      "manufacturer": "CCTC(三环)",
+      "manufacturerId": "TCC0805COG331J500BT",
+      "mirror": false,
+      "name": "={Value}",
+      "net": "",
+      "otherProperty": {
+        "Datasheet": "https://www.lcsc.com/product-detail/C282701.html",
+        "Description": "容值:330pF;精度:±5%;额定电压:50V;温度系数:C0G;",
+        "JLCPCB Part Class": "Extended Part",
+        "LCSC Part Name": "330pF ±5% 50V",
+        "PCB Layer": "Default",
+        "Supplier Footprint": "0805",
+        "Temperature Coefficient": "C0G",
+        "Tolerance": "±5%",
+        "Value": "330pF",
+        "Voltage Rating": "50V"
+      },
+      "primitiveId": "d4a57ca1125205ef",
+      "rotation": 0,
+      "subPartName": "CC0805X7R100V104MN.1",
+      "supplier": "LCSC",
+      "supplierId": "C282701",
+      "symbol": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "CC0805X7R100V104MN",
+        "uuid": "f5ad8dc7387c4162"
+      },
+      "uniqueId": "gge19",
+      "x": 1000,
+      "y": 760
+    },
+    "geometryGuard": {
+      "baselineFindings": null,
+      "passed": true,
+      "phase": "readback",
+      "preexistingFindings": 0,
+      "readbackAttempts": 1,
+      "scope": "pin-exit-direction/wire-through-body"
+    },
+    "propertiesBefore": {
+      "Datasheet": "https://item.szlcsc.com/datasheet/CC0805X7R100V104MN/56048984.html",
+      "Description": "容值:100nF;精度:±20%;额定电压:100V;温度系数:X7R;",
+      "JLCPCB Part Class": "Extended Part",
+      "LCSC Part Name": "100nF ±20% 100V",
+      "PCB Layer": "Default",
+      "Supplier Footprint": "0805",
+      "Temperature Coefficient": "X7R",
+      "Tolerance": "±20%",
+      "Value": "100nF",
+      "Voltage Rating": "100V"
+    }
+  },
+  "context": {
+    "projectUuid": "898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "projectName": "新辅助电源板",
+    "documentUuid": "856991b18342f31c",
+    "documentType": "schematic",
+    "tabId": "856991b18342f31c@898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "pageVisibility": "visible"
+  },
+  "mutationContext": {
+    "projectUuid": "898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "projectName": "新辅助电源板",
+    "documentUuid": "856991b18342f31c",
+    "documentType": "schematic",
+    "tabId": "856991b18342f31c@898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "pageVisibility": "visible"
+  },
+  "mutationContextAvailable": true,
+  "seq": 1202,
+  "seqAbandoned": 0
+}

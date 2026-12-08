@@ -1,0 +1,150 @@
+{
+  "id": "req_727",
+  "ok": true,
+  "result": {
+    "passed": false,
+    "summary": {
+      "floatingPins": 0,
+      "componentsWithFloating": 0,
+      "geomNetMismatches": 0,
+      "netMarkerMismatches": 0,
+      "multiNetWires": 0,
+      "wireContacts": 0,
+      "wireCrossings": 0,
+      "wireOverPins": 0,
+      "zeroLengthWires": 0,
+      "danglingWires": 0,
+      "duplicateNetMarkers": 0,
+      "titleblockOverlaps": 0,
+      "outOfSheet": 2,
+      "markerOverlaps": 0,
+      "missingPartitions": 0,
+      "redundantNetMarkers": 0,
+      "foldedNetLabels": 0,
+      "reversedNetFlags": 0,
+      "polarityConventionOutliers": 0,
+      "total": 7
+    },
+    "findings": [
+      {
+        "type": "out-of-sheet",
+        "level": "warn",
+        "primitiveId": "65994c6dccb274a2",
+        "message": "sheet 的可见属性 Name 超出纸张（0..52 × -20..-10）— 打印不出来；移回图内，或不需要显示时关闭该属性的显示",
+        "bbox": {
+          "minX": 0,
+          "minY": -20,
+          "maxX": 52.5,
+          "maxY": -10
+        }
+      },
+      {
+        "type": "out-of-sheet",
+        "level": "warn",
+        "primitiveId": "c8e85930dd04f97c",
+        "message": "sheet 的可见属性 Description 超出纸张（0..168 × -10..0）— 打印不出来；移回图内，或不需要显示时关闭该属性的显示",
+        "bbox": {
+          "minX": 0,
+          "minY": -10,
+          "maxX": 167.7154541015625,
+          "maxY": 0
+        }
+      },
+      {
+        "type": "text-overlap",
+        "level": "warn",
+        "primitiveId": "978a8e6ed0890fa5",
+        "message": "text 978a8e6ed0890fa5 overlaps part 37041a30d719db94 by 21.00×15.50 raw (marker text bands are estimated)",
+        "primitiveIds": [
+          "978a8e6ed0890fa5",
+          "37041a30d719db94"
+        ],
+        "bbox": {
+          "minX": 134,
+          "minY": 900,
+          "maxX": 204.03997802734375,
+          "maxY": 920
+        }
+      },
+      {
+        "type": "text-overlap",
+        "level": "warn",
+        "primitiveId": "a1c7d7b13c1391d8",
+        "message": "text a1c7d7b13c1391d8 overlaps part d50c86b48811d895 by 33.16×5.28 raw (marker text bands are estimated)",
+        "primitiveIds": [
+          "a1c7d7b13c1391d8",
+          "d50c86b48811d895"
+        ],
+        "bbox": {
+          "minX": 744,
+          "minY": 648,
+          "maxX": 796.5299835205078,
+          "maxY": 668
+        }
+      },
+      {
+        "type": "part-out-of-frame",
+        "level": "ERROR",
+        "designator": "U1",
+        "primitiveId": "477902572e08029e",
+        "message": "component body extends outside its module frame",
+        "primitiveIds": [
+          "477902572e08029e",
+          "52c8149a43a14070"
+        ],
+        "bbox": {
+          "minX": 439.5,
+          "minY": 529.5,
+          "maxX": 535.5,
+          "maxY": 700.5
+        },
+        "keepout": {
+          "minX": 100,
+          "minY": 354,
+          "maxX": 646,
+          "maxY": 690
+        }
+      },
+      {
+        "type": "designator-overlap",
+        "level": "warn",
+        "designator": "L1",
+        "primitiveId": "c6af2019d259515f",
+        "message": "Designator overlaps body/marker/title/another designator; non-designator properties excluded",
+        "primitiveIds": [
+          "c6af2019d259515f",
+          "a1c7d7b13c1391d8"
+        ],
+        "bbox": {
+          "minX": 745,
+          "minY": 655,
+          "maxX": 754.732666015625,
+          "maxY": 665
+        },
+        "overlapX": 9.732666015625,
+        "overlapY": 10
+      },
+      {
+        "type": "designator-overlap",
+        "level": "warn",
+        "designator": "CN1",
+        "primitiveId": "f6608f3760f21d6c",
+        "message": "Designator overlaps body/marker/title/another designator; non-designator properties excluded",
+        "primitiveIds": [
+          "f6608f3760f21d6c",
+          "978a8e6ed0890fa5"
+        ],
+        "bbox": {
+          "minX": 140,
+          "minY": 915,
+          "maxX": 157.5042724609375,
+          "maxY": 925
+        },
+        "overlapX": 17.5042724609375,
+        "overlapY": 5
+      }
+    ]
+  },
+  "type": "response",
+  "version": "v1"
+}

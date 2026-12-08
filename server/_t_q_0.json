@@ -1,0 +1,46 @@
+﻿{
+  "id": "req_991",
+  "type": "response",
+  "version": "v1",
+  "windowId": "29cef377-137d-434a-939f-a3f3ffefd742",
+  "createdAt": "2026-11-16T05:17:39.2507838Z",
+  "ok": true,
+  "result": {
+    "components": [
+      {
+        "description": "鐢甸樆绫诲瀷:鍘氳啘鐢甸樆;闃诲€?270k惟;绮惧害:卤1%;鍔熺巼:125mW;宸ヤ綔鐢靛帇:150V;娓╁害绯绘暟:卤100ppm/鈩?",
+        "footprintName": "R0805",
+        "lcsc": "C17589",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "manufacturer": "UNI-ROYAL(鍘氬０)",
+        "manufacturerId": "0805W8F2703T5E",
+        "name": "0805W8F2703T5E",
+        "score": 3,
+        "symbolName": "0805W8F2703T5E",
+        "uuid": "5989bab817d74bc3a09887470c8f72e8",
+        "value": "270k惟"
+      }
+    ],
+    "count": 1,
+    "query": "0805W8F2703T5E"
+  },
+  "context": {
+    "projectUuid": "898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "projectName": "鏂拌緟鍔╃數婧愭澘",
+    "documentUuid": "856991b18342f31c",
+    "documentType": "schematic",
+    "tabId": "856991b18342f31c@898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "pageVisibility": "visible"
+  },
+  "mutationContext": {
+    "projectUuid": "898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "projectName": "鏂拌緟鍔╃數婧愭澘",
+    "documentUuid": "856991b18342f31c",
+    "documentType": "schematic",
+    "tabId": "856991b18342f31c@898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "pageVisibility": "visible"
+  },
+  "mutationContextAvailable": true,
+  "seq": 1036,
+  "seqAbandoned": 0
+}

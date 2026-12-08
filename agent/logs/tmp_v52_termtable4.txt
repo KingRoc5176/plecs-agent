@@ -1,0 +1,57 @@
+﻿鎵弿妯″瀷 71 涓?
+
+Capacitor          down   on   1  涓?(0, -35)      15/ 55 (27%)  娆?(0, -40)脳6
+Capacitor          down   on   2  涓?(0, 30)        9/ 38 (24%)  娆?(0, 15)脳5
+Capacitor          right  off  1  涓?(50, 0)        2/  2 (100%)
+Capacitor          right  off  2  涓?(-40, 0)       2/  2 (100%)
+Capacitor          right  on   2  涓?(150, 0)       2/  2 (100%)
+Capacitor          up     off  1  涓?(0, -20)       8/  9 (89%)  娆?(0, -30)脳1
+Capacitor          up     off  2  涓?(0, 20)        8/  9 (89%)  娆?(0, 30)脳1
+DCVoltageSource    down   on   1  涓?(0, -30)       8/ 21 (38%)  娆?(0, -45)脳5
+DCVoltageSource    down   on   2  涓?(0, 60)        4/ 17 (24%)  娆?(0, 25)脳3
+DCVoltageSource    up     off  1  涓?(0, -40)       4/ 20 (20%)  娆?(0, -35)脳4
+DCVoltageSource    up     off  2  涓?(0, 30)        5/ 20 (25%)  娆?(0, 40)脳4
+Diode              down   off  1  涓?(0, 30)        8/ 20 (40%)  娆?(0, 20)脳8
+Diode              down   off  2  涓?(0, -20)       8/ 20 (40%)  娆?(0, -25)脳6
+Diode              right  on   1  涓?(-45, 0)       2/  4 (50%)  娆?(-80, 0)脳2
+Diode              right  on   2  涓?(35, 0)        3/  7 (43%)  娆?(30, 0)脳2
+Diode              up     on   1  涓?(0, 20)        4/  9 (44%)  娆?(0, 60)脳2
+Diode              up     on   2  涓?(0, -20)       4/  9 (44%)  娆?(0, -30)脳2
+Inductor           down   on   1  涓?(0, -40)       1/  1 (100%)
+Inductor           down   on   2  涓?(0, 40)        1/  1 (100%)
+Inductor           left   off  1  涓?(-30, 0)       3/ 14 (21%)  娆?(-35, 0)脳3
+Inductor           left   off  2  涓?(105, 0)       3/ 13 (23%)  娆?(30, 0)脳3
+Inductor           left   on   2  涓?(-30, 0)       1/  1 (100%)
+Inductor           right  on   1  涓?(-35, 0)       2/  2 (100%)
+Inductor           up     off  1  涓?(0, -30)       2/  3 (67%)  娆?(0, -35)脳1
+Inductor           up     off  2  涓?(0, 35)        1/  3 (33%)  娆?(0, 25)脳1
+Mosfet             right  off  1  涓?(45, 0)        1/  1 (100%)
+Mosfet             right  off  2  涓?(-110, 0)      1/  1 (100%)
+Mosfet             right  off  3  涓?(0, -80)       1/  1 (100%)
+Mosfet             up     off  1  涓?(0, -40)      10/ 16 (62%)  娆?(0, -25)脳4
+Mosfet             up     off  2  涓?(0, 30)        8/ 16 (50%)  娆?(0, 40)脳7
+Output             right  off  1  涓?(-75, 0)       3/  5 (60%)  娆?(-40, 0)脳1
+PulseGenerator     right  off  1  涓?(60, 0)        7/ 17 (41%)  娆?(55, 0)脳4
+Resistor           down   off  1  涓?(0, 35)        6/ 21 (29%)  娆?(0, 40)脳6
+Resistor           down   off  2  涓?(0, -35)       3/ 11 (27%)  娆?(0, -155)脳2
+Resistor           down   on   1  涓?(0, -30)       8/ 11 (73%)  娆?(0, -25)脳2
+Resistor           down   on   2  涓?(0, 30)        4/  9 (44%)  娆?(0, 25)脳3
+Resistor           left   off  1  涓?(-20, 10)      2/  4 (50%)  娆?(-30, 0)脳1
+Resistor           left   off  2  涓?(20, 10)       2/  4 (50%)  娆?(20, 0)脳1
+Resistor           left   on   1  涓?(45, 0)        6/ 11 (55%)  娆?(35, 0)脳2
+Resistor           left   on   2  涓?(-40, 0)       4/ 10 (40%)  娆?(-45, 0)脳2
+Resistor           right  off  1  涓?(65, 0)        4/ 22 (18%)  娆?(45, 0)脳3
+Resistor           right  off  2  涓?(-30, 0)      10/ 26 (38%)  娆?(-70, 0)脳5
+Resistor           right  on   1  涓?(-20, -10)     2/  4 (50%)  娆?(-45, 0)脳1
+Resistor           right  on   2  涓?(25, 0)        2/  7 (29%)  娆?(20, -10)脳2
+Resistor           up     off  1  涓?(0, -30)       8/ 30 (27%)  娆?(0, -40)脳5
+Resistor           up     off  2  涓?(0, 45)        8/ 32 (25%)  娆?(0, 25)脳5
+Voltmeter          down   on   1  涓?(0, -140)      3/  3 (100%)
+Voltmeter          down   on   2  涓?(0, 110)       3/  3 (100%)
+Voltmeter          down   on   3  涓?(-50, 0)       3/  3 (100%)
+Voltmeter          left   off  1  涓?(-55, 0)       3/  3 (100%)
+Voltmeter          left   off  2  涓?(20, -25)      2/  3 (67%)  娆?(20, 0)脳1
+Voltmeter          left   off  3  涓?(0, -80)       3/  3 (100%)
+Voltmeter          up     off  1  涓?(0, -40)       4/ 20 (20%)  娆?(0, -30)脳3
+Voltmeter          up     off  2  涓?(0, 60)        7/ 19 (37%)  娆?(0, 40)脳3
+Voltmeter          up     off  3  涓?(35, 0)        6/ 14 (43%)  娆?(20, 0)脳2

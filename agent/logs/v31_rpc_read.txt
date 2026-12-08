@@ -1,0 +1,63 @@
+==============================================================================
+PATH: 双向DCDC/Sum
+[['Name', 'Sum'], ['Type', 'Sum'], ['CommentStatus', 'Active'], ['IconShape', 'round'], ['Inputs', '|+-'], ['DataType', 'floating point (target default)']]
+==============================================================================
+PATH: 双向DCDC/Sum1
+[['Name', 'Sum1'], ['Type', 'Sum'], ['CommentStatus', 'Active'], ['IconShape', 'round'], ['Inputs', '|+-'], ['DataType', 'floating point (target default)']]
+==============================================================================
+PATH: 双向DCDC/Logical<LF>Operator
+[['Name', 'Logical\nOperator'], ['Type', 'LogicalOperator'], ['CommentStatus', 'Active'], ['Operator', 'NOT'], ['Inputs', '2']]
+==============================================================================
+PATH: 双向DCDC/Comparator
+[['Name', 'Comparator'], ['Type', 'Comparator'], ['CommentStatus', 'Active']]
+==============================================================================
+PATH: 双向DCDC/Manual Switch
+[['Name', 'Manual Switch'], ['Type', 'ManualSignalSwitch'], ['CommentStatus', 'Active'], ['SwitchState', 'on']]
+==============================================================================
+PATH: 双向DCDC/Triangular Wave
+[['Name', 'Triangular Wave'], ['Type', 'TriangleGenerator'], ['CommentStatus', 'Active'], ['Min', '0'], ['Max', '1'], ['f', '20e3'], ['DutyCycle', '1'], ['Delay', '0']]
+==============================================================================
+PATH: 双向DCDC/Gain
+[['Name', 'Gain'], ['Type', 'Gain'], ['CommentStatus', 'Active'], ['K', '-1'], ['Multiplication', 'Element-wise (K.*u)'], ['DataType', 'floating point (target default)']]
+==============================================================================
+PATH: 双向DCDC/Step
+[['Name', 'Step'], ['Type', 'Step'], ['CommentStatus', 'Active'], ['Time', '3'], ['Before', '60'], ['After', '60'], ['DataType', 'floating point (target default)']]
+==============================================================================
+PATH: 双向DCDC/Constant
+[['Name', 'Constant'], ['Type', 'Constant'], ['CommentStatus', 'Active'], ['Value', '60'], ['DataType', 'floating point (target default)']]
+==============================================================================
+PATH: 双向DCDC/Constant1
+[['Name', 'Constant1'], ['Type', 'Constant'], ['CommentStatus', 'Active'], ['Value', '2'], ['DataType', 'floating point (target default)']]
+==============================================================================
+PATH: 双向DCDC/Out1
+[['Name', 'Out1'], ['Type', 'Output'], ['CommentStatus', 'Active'], ['Width', 'auto'], ['Port', '1']]
+==============================================================================
+PATH: 双向DCDC/S2
+[['Name', 'S2'], ['Type', 'ManualSwitch2'], ['CommentStatus', 'Active'], ['s', '1']]
+==============================================================================
+PATH: 双向DCDC/S3
+[['Name', 'S3'], ['Type', 'ManualSwitch2'], ['CommentStatus', 'Active'], ['s', '1']]
+==============================================================================
+PATH: 双向DCDC/S4
+[['Name', 'S4'], ['Type', 'ManualSwitch2'], ['CommentStatus', 'Active'], ['s', '1']]
+==============================================================================
+PATH: 双向DCDC/S5
+[['Name', 'S5'], ['Type', 'ManualSwitch2'], ['CommentStatus', 'Active'], ['s', '0']]
+==============================================================================
+PATH: 双向DCDC/Vm1
+[['Name', 'Vm1'], ['Type', 'Voltmeter'], ['CommentStatus', 'Active']]
+==============================================================================
+PATH: 双向DCDC/Vm2
+[['Name', 'Vm2'], ['Type', 'Voltmeter'], ['CommentStatus', 'Active']]
+==============================================================================
+PATH: 双向DCDC/Am1
+[['Name', 'Am1'], ['Type', 'Ammeter'], ['CommentStatus', 'Active']]
+==============================================================================
+PATH: 双向DCDC/Am2
+[['Name', 'Am2'], ['Type', 'Ammeter'], ['CommentStatus', 'Active']]
+==============================================================================
+PATH: 双向DCDC/V
+[['Name', 'V'], ['Type', 'VoltageSource'], ['CommentStatus', 'Active'], ['DiscretizationBehavior', 'First-order hold'], ['StateSpaceInlining', 'off']]
+==============================================================================
+PATH: 双向DCDC/Li-ion<LF>RC Model
+[['Name', 'Li-ion\nRC Model'], ['Type', 'Subsystem'], ['CommentStatus', 'Active'], ['pack_cap', 'pack_cap'], ['soc_init', 'SOC_init'], ['n_series', 'n_series'], ['n_parallel', 'n_parallel'], ['R_contact', '1e-3']]

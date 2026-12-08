@@ -1,0 +1,6 @@
+﻿KEYS: components,count,scope,wires,wiresAvailable
+components : array count 23
+wires : array count 79
+--- FIRST PART ---
+--- FIRST WIRE ---
+{"net":"","primitiveId":"b3eca109c43f56ad","rawEncoding":"flat-segments","rawLine":[400,690,430,690],"segmentIndex":0,"x0":400,"x1":430,"y0":690,"y1":690}

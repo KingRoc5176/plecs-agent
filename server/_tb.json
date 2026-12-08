@@ -1,0 +1,196 @@
+{
+  "id": "req_644",
+  "type": "response",
+  "version": "v1",
+  "windowId": "c847ef05-8ad2-4870-ac50-11efacb8ff07",
+  "createdAt": "2026-11-16T06:44:25.4260026Z",
+  "ok": true,
+  "result": {
+    "name": "P1",
+    "pageUuid": "856991b18342f31c",
+    "parentSchematicUuid": "7af5c74574f53a02",
+    "showTitleBlock": true,
+    "titleBlockData": {
+      "@Assembly Variant": {
+        "showTitle": null,
+        "showValue": null,
+        "value": "Basic"
+      },
+      "@Board Name": {
+        "showTitle": null,
+        "showValue": null,
+        "value": "Board1"
+      },
+      "@Create Date": {
+        "showTitle": false,
+        "showValue": false,
+        "value": "2026-11-14"
+      },
+      "@Create Time": {
+        "showTitle": null,
+        "showValue": null,
+        "value": "20:16:32"
+      },
+      "@Page Count": {
+        "showTitle": null,
+        "showValue": null,
+        "value": 1
+      },
+      "@Page Name": {
+        "showTitle": null,
+        "showValue": null,
+        "value": "P1"
+      },
+      "@Page No": {
+        "showTitle": null,
+        "showValue": null,
+        "value": 1
+      },
+      "@Project Name": {
+        "showTitle": false,
+        "showValue": false,
+        "value": "新辅助电源板"
+      },
+      "@Schematic Name": {
+        "showTitle": null,
+        "showValue": null,
+        "value": "Schematic1"
+      },
+      "@Update Date": {
+        "showTitle": false,
+        "showValue": false,
+        "value": "2026-11-16"
+      },
+      "@Update Time": {
+        "showTitle": null,
+        "showValue": null,
+        "value": "14:43:48"
+      },
+      "Blade Width": {
+        "showTitle": null,
+        "showValue": null,
+        "value": 10
+      },
+      "Border": {
+        "showTitle": null,
+        "showValue": null,
+        "value": "1"
+      },
+      "Color": {
+        "showTitle": null,
+        "showValue": null,
+        "value": ""
+      },
+      "Company": {
+        "showTitle": false,
+        "showValue": false,
+        "value": "嘉立创EDA"
+      },
+      "Description": {
+        "showTitle": null,
+        "showValue": null,
+        "value": ""
+      },
+      "Device": {
+        "showTitle": null,
+        "showValue": null,
+        "value": "Drawing-Symbol_A4"
+      },
+      "Drawed": {
+        "showTitle": false,
+        "showValue": true,
+        "value": ""
+      },
+      "Height": {
+        "showTitle": null,
+        "showValue": null,
+        "value": 1000
+      },
+      "ID": {},
+      "Name": {
+        "showTitle": null,
+        "showValue": null,
+        "value": ""
+      },
+      "Page Size": {
+        "showTitle": false,
+        "showValue": false,
+        "value": "A4"
+      },
+      "Part Number": {
+        "showTitle": false,
+        "showValue": true,
+        "value": ""
+      },
+      "Region Start": {
+        "showTitle": null,
+        "showValue": null,
+        "value": "1"
+      },
+      "Reviewed": {
+        "showTitle": false,
+        "showValue": true,
+        "value": ""
+      },
+      "Size": {
+        "showTitle": null,
+        "showValue": null,
+        "value": "A4"
+      },
+      "Symbol": {
+        "showTitle": false,
+        "showValue": false,
+        "value": "Drawing-Symbol_A4"
+      },
+      "Title Block": {
+        "showTitle": null,
+        "showValue": null,
+        "value": "1"
+      },
+      "Title Block Position": {
+        "showTitle": null,
+        "showValue": null,
+        "value": "3"
+      },
+      "Version": {
+        "showTitle": false,
+        "showValue": false,
+        "value": "V1.0"
+      },
+      "Width": {
+        "showTitle": null,
+        "showValue": null,
+        "value": 1170
+      },
+      "X Region Count": {
+        "showTitle": null,
+        "showValue": null,
+        "value": 6
+      },
+      "Y Region Count": {
+        "showTitle": null,
+        "showValue": null,
+        "value": 4
+      }
+    }
+  },
+  "context": {
+    "projectUuid": "898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "projectName": "新辅助电源板",
+    "documentUuid": "856991b18342f31c",
+    "documentType": "schematic",
+    "tabId": "856991b18342f31c@898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "pageVisibility": "hidden"
+  },
+  "mutationContext": {
+    "projectUuid": "898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "projectName": "新辅助电源板",
+    "documentUuid": "856991b18342f31c",
+    "documentType": "schematic",
+    "tabId": "856991b18342f31c@898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "pageVisibility": "hidden"
+  },
+  "mutationContextAvailable": true,
+  "seq": 2433,
+  "seqAbandoned": 0
+}

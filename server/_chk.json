@@ -1,0 +1,573 @@
+﻿{
+  "id": "req_411",
+  "ok": true,
+  "result": {
+    "passed": false,
+    "summary": {
+      "floatingPins": 0,
+      "componentsWithFloating": 0,
+      "geomNetMismatches": 0,
+      "netMarkerMismatches": 0,
+      "multiNetWires": 0,
+      "wireContacts": 0,
+      "wireCrossings": 0,
+      "wireOverPins": 0,
+      "zeroLengthWires": 0,
+      "danglingWires": 0,
+      "duplicateNetMarkers": 0,
+      "titleblockOverlaps": 0,
+      "outOfSheet": 0,
+      "markerOverlaps": 5,
+      "missingPartitions": 2,
+      "redundantNetMarkers": 0,
+      "foldedNetLabels": 0,
+      "reversedNetFlags": 0,
+      "polarityConventionOutliers": 0,
+      "total": 29
+    },
+    "findings": [
+      {
+        "type": "marker-overlap",
+        "level": "warn",
+        "primitiveId": "210ef7eb93d10fb9",
+        "markerNet": "GND",
+        "message": "GND(netflag) 与 C_BST(part) 视觉重叠 19.00×8.00 — `sch destagger` 可自动搬(默认只算不动),或换方向/offset",
+        "componentType": "netflag",
+        "primitiveIds": [
+          "210ef7eb93d10fb9",
+          "94a960e89147a86e"
+        ],
+        "bbox": {
+          "minX": 610.5,
+          "minY": 600.5,
+          "maxX": 629.5,
+          "maxY": 619.5
+        },
+        "other": {
+          "primitiveId": "94a960e89147a86e",
+          "componentType": "part",
+          "designator": "C_BST",
+          "bbox": {
+            "minX": 609.5,
+            "minY": 591.5,
+            "maxX": 630.5,
+            "maxY": 608.5
+          }
+        },
+        "overlapX": 19,
+        "overlapY": 8
+      },
+      {
+        "type": "marker-overlap",
+        "level": "warn",
+        "primitiveId": "2db3d609cee96f5a",
+        "markerNet": "VIN",
+        "message": "VIN(netflag) 与 GND(netflag) 视觉重叠 6.00×7.50 — `sch destagger` 可自动搬(默认只算不动),或换方向/offset",
+        "componentType": "netflag",
+        "primitiveIds": [
+          "2db3d609cee96f5a",
+          "ab47709ece854aba"
+        ],
+        "bbox": {
+          "minX": 94.5,
+          "minY": 899.5,
+          "maxX": 100.5,
+          "maxY": 910.5
+        },
+        "other": {
+          "primitiveId": "ab47709ece854aba",
+          "componentType": "netflag",
+          "net": "GND",
+          "bbox": {
+            "minX": 85,
+            "minY": 895,
+            "maxX": 103,
+            "maxY": 907
+          }
+        },
+        "overlapX": 6,
+        "overlapY": 7.5
+      },
+      {
+        "type": "marker-overlap",
+        "level": "warn",
+        "primitiveId": "32f067fa385da0dc",
+        "markerNet": "GND",
+        "message": "GND(netflag) 与 C_SS(part) 视觉重叠 5.50×10.50 — `sch destagger` 可自动搬(默认只算不动),或换方向/offset",
+        "componentType": "netflag",
+        "primitiveIds": [
+          "32f067fa385da0dc",
+          "c1a8056ea3a1bc70"
+        ],
+        "bbox": {
+          "minX": 405,
+          "minY": 590,
+          "maxX": 423,
+          "maxY": 602
+        },
+        "other": {
+          "primitiveId": "c1a8056ea3a1bc70",
+          "componentType": "part",
+          "designator": "C_SS",
+          "bbox": {
+            "minX": 389.5,
+            "minY": 591.5000000000001,
+            "maxX": 410.5,
+            "maxY": 608.5000000000001
+          }
+        },
+        "overlapX": 5.5,
+        "overlapY": 10.5
+      },
+      {
+        "type": "marker-overlap",
+        "level": "warn",
+        "primitiveId": "32f067fa385da0dc",
+        "markerNet": "GND",
+        "message": "GND(netflag) 与 R_COMP(part) 视觉重叠 11.00×5.00 — `sch destagger` 可自动搬(默认只算不动),或换方向/offset",
+        "componentType": "netflag",
+        "primitiveIds": [
+          "32f067fa385da0dc",
+          "c4520799d5299ded"
+        ],
+        "bbox": {
+          "minX": 384.5,
+          "minY": 579.5,
+          "maxX": 395.5,
+          "maxY": 600.5
+        },
+        "other": {
+          "primitiveId": "c4520799d5299ded",
+          "componentType": "part",
+          "designator": "R_COMP",
+          "bbox": {
+            "minX": 374.5,
+            "minY": 575.4999999999999,
+            "maxX": 395.5,
+            "maxY": 584.4999999999999
+          }
+        },
+        "overlapX": 11,
+        "overlapY": 5
+      },
+      {
+        "type": "marker-overlap",
+        "level": "warn",
+        "primitiveId": "58354bce3fee7fb8",
+        "markerNet": "GND",
+        "message": "GND(netflag) 与 VIN(netflag) 视觉重叠 3.50×7.50 — `sch destagger` 可自动搬(默认只算不动),或换方向/offset",
+        "componentType": "netflag",
+        "primitiveIds": [
+          "58354bce3fee7fb8",
+          "5d7f12def6f309fb"
+        ],
+        "bbox": {
+          "minX": 390,
+          "minY": 650,
+          "maxX": 408,
+          "maxY": 662
+        },
+        "other": {
+          "primitiveId": "5d7f12def6f309fb",
+          "componentType": "netflag",
+          "net": "VIN",
+          "bbox": {
+            "minX": 404.5,
+            "minY": 654.5,
+            "maxX": 410.5,
+            "maxY": 665.5
+          }
+        },
+        "overlapX": 3.5,
+        "overlapY": 7.5
+      },
+      {
+        "type": "designator-overlap",
+        "level": "warn",
+        "designator": "R_EN",
+        "primitiveId": "1b07f7f6dbfb16c2",
+        "message": "Designator overlaps body/marker/title/another designator; non-designator properties excluded",
+        "primitiveIds": [
+          "1b07f7f6dbfb16c2",
+          "3b0bb86545cea430"
+        ],
+        "bbox": {
+          "minX": 370,
+          "minY": 675,
+          "maxX": 393.3404541015625,
+          "maxY": 685
+        },
+        "overlapX": 13.8404541015625,
+        "overlapY": 0.5
+      },
+      {
+        "type": "designator-wire-overlap",
+        "level": "warn",
+        "designator": "C_VCC",
+        "primitiveId": "34cf55501cd96a8b",
+        "wirePrimitiveId": "3cd84b22f78e3331",
+        "message": "wire crosses Designator text bbox",
+        "bbox": {
+          "minX": 590,
+          "minY": 570,
+          "maxX": 619.659423828125,
+          "maxY": 580
+        }
+      },
+      {
+        "type": "designator-overlap",
+        "level": "warn",
+        "designator": "C_BST",
+        "primitiveId": "47e33acd7211b3ca",
+        "message": "Designator overlaps body/marker/title/another designator; non-designator properties excluded",
+        "primitiveIds": [
+          "47e33acd7211b3ca",
+          "210ef7eb93d10fb9"
+        ],
+        "bbox": {
+          "minX": 610,
+          "minY": 610,
+          "maxX": 638.2025146484375,
+          "maxY": 620
+        },
+        "overlapX": 19.5,
+        "overlapY": 10
+      },
+      {
+        "type": "designator-wire-overlap",
+        "level": "warn",
+        "designator": "C_BST",
+        "primitiveId": "47e33acd7211b3ca",
+        "wirePrimitiveId": "95257040d9571b08",
+        "message": "wire crosses Designator text bbox",
+        "bbox": {
+          "minX": 610,
+          "minY": 610,
+          "maxX": 638.2025146484375,
+          "maxY": 620
+        }
+      },
+      {
+        "type": "designator-overlap",
+        "level": "warn",
+        "designator": "R_TOFF",
+        "primitiveId": "80b816fa43a45f28",
+        "message": "Designator overlaps body/marker/title/another designator; non-designator properties excluded",
+        "primitiveIds": [
+          "80b816fa43a45f28",
+          "aa85a1b2a9238439"
+        ],
+        "bbox": {
+          "minX": 370,
+          "minY": 615,
+          "maxX": 403.8677978515625,
+          "maxY": 625
+        },
+        "overlapX": 20.5,
+        "overlapY": 9
+      },
+      {
+        "type": "designator-overlap",
+        "level": "warn",
+        "designator": "R_TOFF",
+        "primitiveId": "80b816fa43a45f28",
+        "message": "Designator overlaps body/marker/title/another designator; non-designator properties excluded",
+        "primitiveIds": [
+          "80b816fa43a45f28",
+          "9a4572b4982e5c63"
+        ],
+        "bbox": {
+          "minX": 370,
+          "minY": 615,
+          "maxX": 403.8677978515625,
+          "maxY": 625
+        },
+        "overlapX": 13.8677978515625,
+        "overlapY": 5
+      },
+      {
+        "type": "designator-wire-overlap",
+        "level": "warn",
+        "designator": "R_TOFF",
+        "primitiveId": "80b816fa43a45f28",
+        "wirePrimitiveId": "0f2e2496f24f94b7",
+        "message": "wire crosses Designator text bbox",
+        "bbox": {
+          "minX": 370,
+          "minY": 615,
+          "maxX": 403.8677978515625,
+          "maxY": 625
+        }
+      },
+      {
+        "type": "designator-overlap",
+        "level": "warn",
+        "designator": "C_SS",
+        "primitiveId": "9a4572b4982e5c63",
+        "message": "Designator overlaps body/marker/title/another designator; non-designator properties excluded",
+        "primitiveIds": [
+          "9a4572b4982e5c63",
+          "aa85a1b2a9238439"
+        ],
+        "bbox": {
+          "minX": 390,
+          "minY": 610,
+          "maxX": 412.857666015625,
+          "maxY": 620
+        },
+        "overlapX": 0.5,
+        "overlapY": 4.500000000000455
+      },
+      {
+        "type": "designator-overlap",
+        "level": "warn",
+        "designator": "C_SS",
+        "primitiveId": "9a4572b4982e5c63",
+        "message": "Designator overlaps body/marker/title/another designator; non-designator properties excluded",
+        "primitiveIds": [
+          "9a4572b4982e5c63",
+          "1cc0adfea327d69b"
+        ],
+        "bbox": {
+          "minX": 390,
+          "minY": 610,
+          "maxX": 412.857666015625,
+          "maxY": 620
+        },
+        "overlapX": 0.5,
+        "overlapY": 4.499999999999773
+      },
+      {
+        "type": "designator-wire-overlap",
+        "level": "warn",
+        "designator": "C_SS",
+        "primitiveId": "9a4572b4982e5c63",
+        "wirePrimitiveId": "0f2e2496f24f94b7",
+        "message": "wire crosses Designator text bbox",
+        "bbox": {
+          "minX": 390,
+          "minY": 610,
+          "maxX": 412.857666015625,
+          "maxY": 620
+        }
+      },
+      {
+        "type": "designator-wire-overlap",
+        "level": "warn",
+        "designator": "C_SS",
+        "primitiveId": "9a4572b4982e5c63",
+        "wirePrimitiveId": "622b1db5e4d8d2a0",
+        "message": "wire crosses Designator text bbox",
+        "bbox": {
+          "minX": 390,
+          "minY": 610,
+          "maxX": 412.857666015625,
+          "maxY": 620
+        }
+      },
+      {
+        "type": "designator-overlap",
+        "level": "warn",
+        "designator": "R_OCSET",
+        "primitiveId": "cce203c7e4e5449f",
+        "message": "Designator overlaps body/marker/title/another designator; non-designator properties excluded",
+        "primitiveIds": [
+          "cce203c7e4e5449f",
+          "58354bce3fee7fb8"
+        ],
+        "bbox": {
+          "minX": 370,
+          "minY": 635,
+          "maxX": 411.3275146484375,
+          "maxY": 645
+        },
+        "overlapX": 37.5,
+        "overlapY": 4.500000000000114
+      },
+      {
+        "type": "designator-overlap",
+        "level": "warn",
+        "designator": "R_OCSET",
+        "primitiveId": "cce203c7e4e5449f",
+        "message": "Designator overlaps body/marker/title/another designator; non-designator properties excluded",
+        "primitiveIds": [
+          "cce203c7e4e5449f",
+          "314f8149568b3635"
+        ],
+        "bbox": {
+          "minX": 370,
+          "minY": 635,
+          "maxX": 411.3275146484375,
+          "maxY": 645
+        },
+        "overlapX": 20.8275146484375,
+        "overlapY": 10
+      },
+      {
+        "type": "designator-wire-overlap",
+        "level": "warn",
+        "designator": "R_OCSET",
+        "primitiveId": "cce203c7e4e5449f",
+        "wirePrimitiveId": "67f6527c23cd442a",
+        "message": "wire crosses Designator text bbox",
+        "bbox": {
+          "minX": 370,
+          "minY": 635,
+          "maxX": 411.3275146484375,
+          "maxY": 645
+        }
+      },
+      {
+        "type": "designator-overlap",
+        "level": "warn",
+        "designator": "C_COMP2",
+        "primitiveId": "d088b36d58b9d856",
+        "message": "Designator overlaps body/marker/title/another designator; non-designator properties excluded",
+        "primitiveIds": [
+          "d088b36d58b9d856",
+          "e55c6de5c233f5f3"
+        ],
+        "bbox": {
+          "minX": 140,
+          "minY": 480,
+          "maxX": 182.3016357421875,
+          "maxY": 490
+        },
+        "overlapX": 5.3016357421875,
+        "overlapY": 2
+      },
+      {
+        "type": "designator-wire-overlap",
+        "level": "warn",
+        "designator": "C_COMP",
+        "primitiveId": "d1ec1a1469b9ba93",
+        "wirePrimitiveId": "8890e9fede7aaea2",
+        "message": "wire crosses Designator text bbox",
+        "bbox": {
+          "minX": 315,
+          "minY": 590,
+          "maxX": 352.435302734375,
+          "maxY": 600
+        }
+      },
+      {
+        "type": "designator-overlap",
+        "level": "warn",
+        "designator": "R_RON",
+        "primitiveId": "d665faddcafa850c",
+        "message": "Designator overlaps body/marker/title/another designator; non-designator properties excluded",
+        "primitiveIds": [
+          "d665faddcafa850c",
+          "7eaf6ff8f366fc2c"
+        ],
+        "bbox": {
+          "minX": 370,
+          "minY": 625,
+          "maxX": 400.6292724609375,
+          "maxY": 635
+        },
+        "overlapX": 20.5,
+        "overlapY": 8.999999999999886
+      },
+      {
+        "type": "designator-overlap",
+        "level": "warn",
+        "designator": "R_RON",
+        "primitiveId": "d665faddcafa850c",
+        "message": "Designator overlaps body/marker/title/another designator; non-designator properties excluded",
+        "primitiveIds": [
+          "d665faddcafa850c",
+          "314f8149568b3635"
+        ],
+        "bbox": {
+          "minX": 370,
+          "minY": 625,
+          "maxX": 400.6292724609375,
+          "maxY": 635
+        },
+        "overlapX": 10.1292724609375,
+        "overlapY": 5.500000000000114
+      },
+      {
+        "type": "designator-wire-overlap",
+        "level": "warn",
+        "designator": "R_RON",
+        "primitiveId": "d665faddcafa850c",
+        "wirePrimitiveId": "af1ab535c68dd8a6",
+        "message": "wire crosses Designator text bbox",
+        "bbox": {
+          "minX": 370,
+          "minY": 625,
+          "maxX": 400.6292724609375,
+          "maxY": 635
+        }
+      },
+      {
+        "type": "designator-overlap",
+        "level": "warn",
+        "designator": "R_COMP",
+        "primitiveId": "fa826a4ab042e010",
+        "message": "Designator overlaps body/marker/title/another designator; non-designator properties excluded",
+        "primitiveIds": [
+          "fa826a4ab042e010",
+          "c1a8056ea3a1bc70"
+        ],
+        "bbox": {
+          "minX": 375,
+          "minY": 585,
+          "maxX": 412.435302734375,
+          "maxY": 595
+        },
+        "overlapX": 21,
+        "overlapY": 3.4999999999998863
+      },
+      {
+        "type": "designator-overlap",
+        "level": "warn",
+        "designator": "R_COMP",
+        "primitiveId": "fa826a4ab042e010",
+        "message": "Designator overlaps body/marker/title/another designator; non-designator properties excluded",
+        "primitiveIds": [
+          "fa826a4ab042e010",
+          "32f067fa385da0dc"
+        ],
+        "bbox": {
+          "minX": 375,
+          "minY": 585,
+          "maxX": 412.435302734375,
+          "maxY": 595
+        },
+        "overlapX": 27.935302734375,
+        "overlapY": 10
+      },
+      {
+        "type": "designator-wire-overlap",
+        "level": "warn",
+        "designator": "R_COMP",
+        "primitiveId": "fa826a4ab042e010",
+        "wirePrimitiveId": "773676ff4dd4f89a",
+        "message": "wire crosses Designator text bbox",
+        "bbox": {
+          "minX": 375,
+          "minY": 585,
+          "maxX": 412.435302734375,
+          "maxY": 595
+        }
+      },
+      {
+        "type": "missing-partition",
+        "level": "warn",
+        "count": 25,
+        "message": "25 个器件的页没有功能分区框 — 铁律#15:`sch zones set` → `sch zone-draw`(整纸版式 `--mode partition`);交付前必须有"
+      },
+      {
+        "type": "missing-titleblock",
+        "level": "warn",
+        "count": 3,
+        "message": "图签未填:Name(图纸标题)、Drawed(设计者)、Description(图纸说明) — 交付图必须能认领(`sch titleblock --data '{\"Name\":\"…\",\"Drawed\":\"…\"}'`)"
+      }
+    ]
+  },
+  "type": "response",
+  "version": "v1"
+}

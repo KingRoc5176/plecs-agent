@@ -1,0 +1,46 @@
+﻿{
+  "id": "req_995",
+  "type": "response",
+  "version": "v1",
+  "windowId": "29cef377-137d-434a-939f-a3f3ffefd742",
+  "createdAt": "2026-11-16T05:17:40.6693422Z",
+  "ok": true,
+  "result": {
+    "components": [
+      {
+        "description": "瀹瑰€?4.7uF;绮惧害:卤10%;棰濆畾鐢靛帇:25V;娓╁害绯绘暟:X7R;",
+        "footprintName": "C0805",
+        "lcsc": "C98195",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "manufacturer": "SAMSUNG(涓夋槦)",
+        "manufacturerId": "CL21B475KAFNNNE",
+        "name": "CL21B475KAFNNNE",
+        "score": 3,
+        "symbolName": "CL21B475KAFNNNE",
+        "uuid": "34ebeed340c94392a4ba8280df80d59b",
+        "value": "4.7uF"
+      }
+    ],
+    "count": 1,
+    "query": "CL21B475KAFNNNE"
+  },
+  "context": {
+    "projectUuid": "898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "projectName": "鏂拌緟鍔╃數婧愭澘",
+    "documentUuid": "856991b18342f31c",
+    "documentType": "schematic",
+    "tabId": "856991b18342f31c@898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "pageVisibility": "visible"
+  },
+  "mutationContext": {
+    "projectUuid": "898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "projectName": "鏂拌緟鍔╃數婧愭澘",
+    "documentUuid": "856991b18342f31c",
+    "documentType": "schematic",
+    "tabId": "856991b18342f31c@898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "pageVisibility": "visible"
+  },
+  "mutationContextAvailable": true,
+  "seq": 1040,
+  "seqAbandoned": 0
+}

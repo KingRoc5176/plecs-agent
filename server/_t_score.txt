@@ -1,0 +1,5 @@
+﻿sch layout-score: 综合 96.2 [excellent]  (5 维:folded-labels 100 / reversed-labels 100 / proximity 100 / stub-tidiness 100 / frame-fit 64)
+  frame-fit        -12.0  designator-overlap: Designator overlaps body/marker/title/another designator; non-designator properties excluded
+  frame-fit        -12.0  designator-overlap: Designator overlaps body/marker/title/another designator; non-designator properties excluded
+  frame-fit        -12.0  designator-overlap: Designator overlaps body/marker/title/another designator; non-designator properties excluded
+sch layout-score: 综合 96.2 [excellent] — 5 维已测 / 0 维未测(skipped≠满分),68 图元

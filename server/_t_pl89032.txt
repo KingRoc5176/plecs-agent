@@ -1,0 +1,923 @@
+
+
+===== PAGE 1 =====
+PL89032 
+100V, 3A, Synchronous Buck Converter 
+ 
+ 
+  
+DS-PL89032-Rev. 1.0 
+ 
+www.powlicon.com 
+ 
+1 of 16 
+2019-07-11 © Powlicon Inc.  
+1  Features 
+ 12V to 100V wide operating input range 
+ 3A continuous output current capability 
+ Integrated 120V, 70mΩ high side and 120V, 70mΩ 
+low side power MOSFET switches 
+ Adjustable Frequency from 50kHz to 500kHz 
+Operation 
+ Precision Reference Voltage (1.2 V) 
+ Programmable Soft−Start with Pre-biased Load 
+Capability 
+ Programmable EN Off Delay Function 
+ Programmable Over-Load Protection with 0.2S 
+blank timer and Hiccup 
+ Programmable Cycle-by-Cycle Current Limiting 
+Protection 
+ Programmable Input Under-Voltage Lockout 
+Protection with Latch 
+ Programmable Input Over-Voltage Protection with 
+Latch 
+ Output Over-Voltage Protection 
+ Over-Temperature Protection 
+ QFN5*5mm-32L 
+ 
+2  Applications 
+ 48 V Non−Isolated DC−DC Converter 
+ Car applications 
+ Telecom Bus Converters 
+ General purpose 
+ USB Type-C Power Delivery 
+ Industrial DC-DC Motor Drivers 
+ 
+3  Description 
+PL89032 is a high voltage Buck Converter designed for 
+high performance synchronous Buck DC/DC applications 
+with input voltages up to 100V. 
+PL89032 integrates a high efficiency synchronous 
+step-down switching regulator, which includes a 120V, 
+70mΩ high side and a 120V, 70mΩ low side MOSFETs to 
+provide 3A continuous load current over12V to 100V wide 
+operating input voltage. 
+PL89032 switching frequency is programmable from 50 
+kHz up to 500 kHz allowing the flexibility to tune for 
+efficiency and size. The output voltage can be precisely 
+regulated using the internally 1.2 V reference voltage for 
+low voltage applications. 
+Protection features include user programmable under 
+voltage lockout, over voltage lockout and over current 
+protection. The supply current drops below 10µA in 
+shutdown mode. PL89032 is a good choice for car 
+infotainment application, telecom bus converter, etc. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+4  Typical Application Schematic 
+23098LP
+oV
+)V001-V21(NIV
+NE
+OLVO
+NIV
+SS
+PMOC
+FFOT
+TESCO
+NOR
+ffoT
+DNGP
+1SNSI
+BF
+WS
+CCV
+CCVTXE
+2SNSI
+DNGA
+TSB
+VRDN
+ 
+ 
+ Fig. 1 Application Schematic
+
+===== PAGE 2 =====
+                                                             PL89032 
+ 
+  
+DS-PL89032-Rev. 1.0 
+ 
+www.powlicon.com 
+ 
+2 of 16 
+2019-07-11 © Powlicon Inc.  
+5  Pin Configuration and Functions 
+   
+OCSET
+DVIN
+PGND
+SW
+PGND
+9 10
+7
+6
+4
+OVLO
+3
+2
+1
+DVIN
+SS
+TOFF
+8
+AGND
+RON
+5
+VIN
+11 12 13 14 15 16
+COMP
+EXTVCC
+ISNS1
+NDRV
+18
+19
+21
+VCC
+22
+23
+24
+SW
+17
+20
+PGND
+ SW
+32 31 30 29 28 27 26 25 PGND
+BST
+PGND
+35
+DVIN
+33
+SW
+34
+DVIN
+EN
+DVIN
+PGND
+FB
+ISNS2
+PGND
+NC
+DVIN
+DVIN  
+Fig. 2  QFN5*5-32L Package (Top View) 
+ 
+Pin Description Name Number 
+VIN 2 Analog Input voltage. 
+EN 3 Enable pin. 
+DVIN 1,4,29,30, 31,32,33 Power Input voltage. 
+PGND 5,20,24,25,26,2 7,35 Power Ground. This pin serves as a separate ground for the MOSFET driver and should be connected to the system’s power ground plane. 
+OVLO 6 An external voltage divider is used to set the over voltage threshold levels. 
+OCSET 7 Current limit set point. A resistor from this pin to GND will set the positive and negative current limit threshold. 
+RON 8 Connect this pin to GND by a resistor to set the switching frequency. 
+TOFF 9 
+This pin provides user programmable shutdown delay time function. 
+Connect to GND: No Delay 
+Connect to VCC: 20S 
+Floating: 10S 
+SS 10 This pin provides user programmable soft−start function. External capacitor connected 
+from this pin to ground sets the startup time of the output voltage. 
+AGND 11 Signal ground for internal reference and control circuitry. 
+COMP 12 Output of error amplifier. An external resistor and capacitor network is typically connected from this pin to ground to provide loop compensation. 
+FB 13 
+Feedback Input. FB senses the output voltage. Connect FB with a resistor divider 
+connected between the output and ground. FB is a sensitive node. Keep FB away from 
+noisy signal, such as SW and BST pin. 
+EXTVCC 14 
+External Power Input to an Internal LDO linear regulator Connected to VCC. This LDO 
+supplies VCC power from EXTVCC, bypassing the external NDRV LDO whenever 
+EXTVCC is higher than 10V. Do not exceed 30V on this pin. Do not connect EXTVCC 
+to a voltage greater than VIN. Connect to GND if not used. 
+ISNS2 15 Inductor current sense input 2. 
+ISNS1 16 Inductor current sense input 1. 
+NDRV 17 Drive Output for External Pass Device of the NDRV LDO Linear Regulator for VCC. Connect this pin to the gate of an external NMOS or NPN pass device. 
+VCC 19 This pin provides power for the internal blocks of the IC. A minimum of 4.7uFcapacitor must be connected from this pin to ground. 
+SW 21,22,28,34 Switch Node. Connect this pin to the switching node of inductor. 
+BST 23 
+This pin powers the high side driver and must be connected to a voltage higher than 
+input voltage. A minimum of 0.1uF, high frequency capacitor must be connected from 
+this pin to switch node. 
+NC 18 Not Connected. 
+
+===== PAGE 3 =====
+                                                             PL89032 
+ 
+  
+DS-PL89032-Rev. 1.0 
+ 
+www.powlicon.com 
+ 
+3 of 16 
+2019-07-11 © Powlicon Inc.  
+6 Device Marking Information 
+Part Number Order Information Package Package Qty Top Marking 
+PL89032  QFN5x5 - PL89032IQN32A 32 5000 89032 RAAYMD 
+ 
+PL89032: Part Number 
+RAABB: Lot Number. R: Year; AABB: Manufacturing Code 
+ 
+ 
+
+===== PAGE 4 =====
+                                                             PL89032 
+ 
+  
+DS-PL89032-Rev. 1.0 
+ 
+www.powlicon.com 
+ 
+4 of 16 
+2019-07-11 © Powlicon Inc.  
+7  Specifications 
+7.1  Absolute Maximum Ratings(Note1) 
+ PARAMETER MIN MAX Unit  
+Input Voltages 
+VIN to GND -0.3 100 
+V 
+VFB, VOVLO, VUVLO to GND -0.3 6 
+VTOFF to GND -0.3 12 
+VISNS1,2 to GND -0.3 65 
+VEN to GND -0.3 100 
+VEXTVCC to GND -0.3 30 
+Output Voltages 
+VVCC to GND -0.3 12 
+V 
+VRON, VOCSET, VSS, VCOMP to GND -0.3 6 
+VBST to VSW -0.3 12 
+VSW to GND -3 VIN+ 0.3 
+7.2  Handling Ratings 
+ 
+PARAMETER DEFINITION MIN         MAX UNIT 
+TST Storage Temperature Range -65         150 °C  
+TJ Junction Temperature         +150 °C  
+TL Lead Temperature         +260 °C  
+VESD 
+HBM Human body model          2 kV 
+CDM Charger device model          500 V 
+7.3  Recommended Operating Conditions (Note 2) 
+ PARAMETER MIN MAX Unit  
+Input Voltages 
+VIN to GND 12 100 
+V 
+VFB, VOVLO, VUVLO to GND -0.3 5 
+VTOFF to GND -0.3 10 
+VISNS1,2 to GND -0.3 60 
+VEN to GND -0.3 100 
+VEXTVCC to GND -0.3 30 
+Output Voltages 
+VVCC to GND -0.3 10 
+V 
+VRON, VOCSET, VSS, VCOMP to GND -0.3 5 
+VBST to VSW -0.3 10 
+VSW to GND -3 VIN+0.3 
+Temperature Operating junction temperature range, TJ -40 +125 °C  
+7.4  Thermal Information(Note 4) 
+Symbol Description QFN5x5 - 32 Unit  
+θJA Junction to ambient thermal resistance 40 °C/W 
+θJC Junction to case thermal resistance 23 
+ 
+Notes: 
+1) Exceeding these ratings may damage the device. 
+2) The device function is not guaranteed outside of the recommended operating conditions. 
+3) Measured on approximately 1” square of 1 oz copper.
+
+===== PAGE 5 =====
+                                                             PL89032 
+ 
+  
+DS-PL89032-Rev. 1.0 
+ 
+www.powlicon.com 
+ 
+5 of 16 
+2019-07-11 © Powlicon Inc.  
+7.5 Electrical Characteristics(Typical at Vin = 12V, TJ=25°C , unless otherwise noted.) 
+SYMBOL PARAMETER CONDITION MIN TYP MAX UNIT 
+VIN Input Supply Operating Voltage Range  12  100 V 
+VOUT Regulated Output Voltage Set Point  1.2  60 V 
+MOSFET 
+RDS(ON)_H High-Side Switch On-Resistance IOUT = 1A, VOUT = 5V  70  mΩ 
+RDS(ON)_L Low-Side Switch On-Resistance IOUT = 1A, VOUT = 5V  70  mΩ 
+REFERENCE VOLTAGE 
+IQ Statics Current 
+Open Loop, VFB = 1.25V, 
+No Switching, VIN=48V , 
+TJ=25℃ 
+ 400  
+uA 
+ISHUTDOWN EN Shutdown Supply Current Close Loop, VEN=0V, VIN=48V  20  
+REFERENCE VOLTAGE 
+VFB 
+Feedback Voltage   1.2  V 
+Accuracy  -1.5  +1.5 % 
+SUPPLY VOLTAGE (Vcc) 
+VCC VVCC Regulator Output Supply by NDRV LDO 9 9.5 10 V Supply by EXTVCC LDO 9.5 10 10.5 V 
+UNDERVOLTAGE LOCKOUT 
+VVCC_UVLO 
+Vcc Under Voltage Lockout 
+Voltage(Vcc increasing) -40°C  TJ 125°C   8  V 
+VVCC_ 
+UVLOH 
+Vcc Under Voltage Hysteresis   670  mV 
+VBST_UVLO VBST Under Voltage Lockout Voltage(VBST increasing) -40°C  TJ 125°C   5.6  V 
+VBST_ 
+UVLOH VBST Under Voltage Hysteresis   860  mV 
+VIN_UVLO VIN Under Voltage Lockout Voltage(VIN increasing)   6.5  V 
+VIN_UVLOH VIN Under Voltage Hysteresis   650  mV 
+VEN_UVLO EN Under Voltage Lockout Voltage(VEN increasing)   1.2  V 
+VEN_UVLOH EN Under Voltage Hysteresis   200  mV 
+OVER VOLTAGE LOCKOUT 
+REFIN_OVP Reference of VIN Over Voltage Lockout Voltage(VIN increasing)  1.176 1.2 1.224 V 
+HYSIN_OV
+P 
+Reference Hysteresis of VIN Over 
+Voltage Lockout Voltage   200  mV 
+CONTROL LOOP 
+I(Source/
+Sink) Source/Sink Current   300  uA 
+gm Trans-conductance   3  mS 
+SOFT−START 
+ISS Soft−Start Current SS = 0 V 15 20 25 uA 
+VSNS LIMIT 
+VOCSET OCSET voltage -40°C  TJ 125°C   1.2  V 
+VLIMH On Duty ISNS1-ISNS2 Limit  ROCSET = 25k Ohm, VLIMH=1.2/ROCSET*25K/10  120  mV 
+VLIML Off Duty ISNS1-ISNS2 Limit  ROCSET = 25k Ohm, VLIML=1.2/ROCSET*20K/10  96  mV 
+TOVERLOAD Over Load Protection Blank Time   200  ms 
+Frequency 
+FSW Switching Frequency Fsw=Vout/(Rh*500p) 50 200 500 kHz 
+
+===== PAGE 6 =====
+                                                             PL89032 
+ 
+  
+DS-PL89032-Rev. 1.0 
+ 
+www.powlicon.com 
+ 
+6 of 16 
+2019-07-11 © Powlicon Inc.  
+ 
+Note: 
+4) Guaranteed by design, not tested in production. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Or Fsw=1/(RL*50p) 
+TONMIN Minimum On Time   140  ns 
+TOFFMIN Minimum Off Time   400  ns 
+Toff Timer 
+TOFF Toff Time Delay 
+Toff = GND  0  s 
+Toff = Float  10  s 
+Toff = VCC  20  s 
+OUTPUT DRIVERS 
+Tdelay1 Top Gate Off to Bottom Gate On Delay   70  ns 
+Tdelay2 Bottom Gate Off to Top Gate On Delay   70  ns 
+
+===== PAGE 7 =====
+                                                             PL89032 
+ 
+  
+DS-PL89032-Rev. 1.0 
+ 
+www.powlicon.com 
+ 
+7 of 16 
+2019-07-11 © Powlicon Inc.  
+8 Typical Characteristics 
+ 
+ 
+Fig. 3  Efficiency 
+ 
+ 
+ 
+Fig. 4  Efficiency 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+CH1:SW1 CH2:Vin CH3:Vout CH4:IL 
+Vin=60V Vout=5V 
+Fig.5  Start up waveform, Iout =0A 
+ 
+ 
+ CH1:SW CH2:Vin CH3:Vout CH4:IL 
+Vin=60V Vout=5V 
+Fig.6  Shut down waveform, Iout =0A 
+ 
+ 
+ 
+ 
+CH1:SW CH2:Vin CH3:Vout CH4:IL 
+Vin=60V Vout=5V 
+Fig.7  Start up waveform, Iout =3A 
+ 
+CH1:SW CH2:Vin CH3:Vout CH4:IL 
+Vin=60V Vout=5V 
+Fig.8  Shut down waveform, Iout =3A 
+
+
+===== PAGE 8 =====
+                                                             PL89032 
+ 
+  
+DS-PL89032-Rev. 1.0 
+ 
+www.powlicon.com 
+ 
+8 of 16 
+2019-07-11 © Powlicon Inc.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+CH1:SW          CH4:IL 
+Vin=60V Vout=5V 
+Fig.9  SW waveform, Iout =3A 
+ 
+ 
+ 
+ 
+ 
+ 
+CH1:SW           CH4:IL 
+Vin=60V Vout=5V 
+Fig.10  Short Circuit waveform, Iout =3A 
+  
+CH1:SW CH2:Vin CH3:Vout CH4:IL 
+Vin=60V Vout=12V 
+Fig.11  Start up waveform, Iout =0A 
+ 
+ 
+ 
+CH1:SW CH2:Vin CH3:Vout CH4:IL 
+Vin=60V Vout=12V 
+Fig.12  Shut down waveform, Iout =0A 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+CH1:SW CH2:Vin CH3:Vout CH4:IL 
+Vin=60V Vout=12V 
+Fig.13  Start up waveform, Iout =3A 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+CH1:SW CH2:Vin CH3:Vout CH4:IL 
+Vin=60V Vout=12V 
+Fig.14  Shut down waveform, Iout =3A 
+
+
+===== PAGE 9 =====
+                                                             PL89032 
+ 
+  
+DS-PL89032-Rev. 1.0 
+ 
+www.powlicon.com 
+ 
+9 of 16 
+2019-07-11 © Powlicon Inc.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+CH1:SW            CH4:IL 
+Vin=60V Vout=12V 
+Fig.15  SW waveform, Iout =3A 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+CH1:SW            CH4:IL 
+Vin=60V Vout=12V 
+Fig.16  Short Circuit waveform, Iout =3A 
+ 
+
+
+===== PAGE 10 =====
+                                                             PL89032 
+ 
+  
+DS-PL89032-Rev. 1.0 
+ 
+www.powlicon.com 
+ 
+10 of 16 
+2019-07-11 © Powlicon Inc.  
+9 Detailed Description 
+9.1 Overview 
+PL89032 is a high voltage Buck Converter designed for high performance synchronous Buck DC/DC applications with input 
+voltages up to 100V. 
+PL89032 integrates a high efficiency synchronous step-down switching regulator, which includes a 120V, 70mΩ high side 
+and a 120V, 70mΩ low side MOSFETs to provide 3A continuous load current over 12V to 100V wide operating input 
+voltage. 
+The PL89032 adopts adaptive constant on time peak current mode control at the moderate to heavy load currents and 
+operates in the PFM mode at the light load current. With this control scheme, the PL89032 provides the excellent line and 
+load transient response with the minimal output capacitor. The external loop compensation brings the flexibility to use a 
+wider range of the inductor and output capacitor combinations. 
+The PL89032 supports the adjustable switching frequency up to 500kHz. This device implements user programmable 
+cycle-by-cycle current limit with 200ms over load timer to protect the device from thermal run away. If the overload condition  
+or short circuit protection is triggered, enter hiccup mode until the fault is removed. This device also implements user 
+programmable over voltage lockout protection and over temperature protection to ensure reliably operation. 
+9.2 Functional Block Diagram 
+0.1uF/50V
+4.7uF/25V
+5m Ohm
+47uF/25V
+ X 6
+270k
+30k
+10V
+Regulator
+PWM and Driver
+Logic
+Current
+Sense
+Amplifier
+Error
+Amplifier
+3.3nF/50V
+10k
+5V
+Regulator
+240k
+10k
+1M
+10k
+VIN Over Voltage
+Comparator
+VIN UVLO/EN ON 
+Voltage
+Comparator
+100nF/50V
+PWM
+Comparator
+Over
+Current
+Comparator
+0.2s Over 
+Load
+Timer
+Off Delay
+TimerToff
+120k
+Adaptive
+On Timer
+25k
+OVLO
+UVLO/EN
+1nF/50V
+100uF/100V0.1uF/100V
+VIN(36V-90V)
+Vo(12V,3A)
+VIN
+EXTVCC
+NDRV
+VCC
+BST
+SW
+PGND
+ISENSE1
+ISENSE2
+FB
+SSCOMPAGND
+TOFF
+OCSET
+OVLO
+EN
+RON
+ 
+Fig. 21  Functional Block Diagram 
+ 
+ 
+
+===== PAGE 11 =====
+                                                             PL89032 
+ 
+  
+DS-PL89032-Rev. 1.0 
+ 
+www.powlicon.com 
+ 
+11 of 16 
+2019-07-11 © Powlicon Inc.  
+9.3 Feature Description 
+9.3.1 Enable and OVLO 
+When the EN pin is pulled high above 1.2V, this part is enabled. When the EN pin is pulled below 1.0V, this part goes into 
+the shutdown mode and stops operation. 
+When the OVLO pin is pulled high above 1.2V, the PL89032 is disabled and it will not resume switching even if OVLO falls 
+below 1.0V unless EN is toggled. 
+9.3.2 Under-voltage Lockout 
+This controller stops switching when the input voltage drops below 5.85V or VCC is below 7.33V. It resumes operation 
+when input voltage is larger than 6.5V and VCC is larger than 8V. 
+9.3.3 Cycle-by-Cycle Current Limit and Over Load Protection 
+The PL89032 provides cycle-by-cycle current limit to protect power MOSFET during on duty and also off duty. It will 
+immediately turn off high side MOSFET once on duty current limit is triggered or prolongs the off duty until the inductor 
+current is lower than off duty current limit. Hiccup protection will be triggered if the over current condition endures 
+more than 200mS. And the switching will be resumed after 16 soft start procedures. 
+9.3.4 Programmable Switching Frequency 
+This controller features a programmable switching frequency ranging from 50kHz to 500kHz. 
+The frequency setting by RON is calculated as below: 
+    
+    
+   ( Ω)    (   )                                  (1) 
+9.3.5 Error Amplifier 
+The PL89032 has a trans-conductance amplifier and compares the feedback voltage with the internal voltage reference (or 
+the internal soft start voltage during startup phase). The trans-conductance of the error amplifier is 3 mA / V typically. The 
+loop compensation components are required to be placed between the COMP terminal and ground to balance the loop 
+stability and the transient response time. 
+9.3.6 VCC Regulators 
+The PL89032 contains two VCC regulators that provide power supply for low side gate driver and boot-strap 
+high side gate drive. One is the NDRV regulator which regulates VCC to 9.5V. The other one is the 10V low 
+dropout LDO powered by EXTVCC which is current limited to 60mA. The VCC load current should be 
+evaluated if NDRV regulator is not used. 
+9.3.7 Bootstrap Voltage (BST) 
+The PL89032 has an integrated bootstrap regulator, and requires a small ceramic capacitor between the BST pin and SW 
+pin to provide the gate drive voltage for the high-side FET. The bootstrap capacitor is charged when the BST-SW voltage is 
+below regulation. The value of this ceramic capacitor should be above 100 nF. A ceramic capacitor with an X7R or X5R 
+grade dielectric with a voltage rating of 25 V or higher is recommended because of the stable characteristics over 
+temperature and DC biased voltage. 
+
+===== PAGE 12 =====
+                                                             PL89032 
+ 
+  
+DS-PL89032-Rev. 1.0 
+ 
+www.powlicon.com 
+ 
+12 of 16 
+2019-07-11 © Powlicon Inc.  
+9.3.8 Thermal Shutdown 
+A thermal shutdown is implemented to prevent the damage due to the excessive heat and power dissipation. Typically, the 
+thermal shutdown occurs at the junction temperature exceeding 150°C. When the thermal shutdown is triggered, the device 
+stops switching and recover when the junction temperature falls below 130°C. 
+
+===== PAGE 13 =====
+                                                             PL89032 
+ 
+  
+DS-PL89032-Rev. 1.0 
+ 
+www.powlicon.com 
+ 
+13 of 16 
+2019-07-11 © Powlicon Inc.  
+10 Application and Implementation 
+10.1 Setting the switching Frequency 
+The switching frequency of the PL89032 can be programmed as equation 1. For a target switching frequency of 200 kHz, 
+The calculated value is 120 kΩ. 
+10.2 Setting the Output Current Limit 
+The cycle-by-cycle current limit of the PL89032 is configured by combination of Rocset between OCSET and AGND and 
+sense resistor Rsns in serial with inductor. The cycle-by-cycle current limit is determined as follows: 
+                          
+       
+   
+      ( Ω)     (Ω)( )                                  (2) 
+10.3 Setting the Output Voltage 
+Choose R1 and R2 to program the proper output voltage. To minimize the power consumption under light load, it is 
+desirable to choose large resistance values for both R1 and R2. A value between 10k and1M is recommended for both 
+resistors. If R1=200k is chosen, then R2 can be calculated to be: 
+         (  
+  
+  
+)                                      (3) 
+FB
+R1
+R2
+VOUT
+ 
+Fig. 22 
+10.4 Selecting the Inductor 
+1) Choose the inductance to provide the desired ripple current. It is suggested to choose the ripple current to be about 40% 
+of the maximum average input current. The inductance is calculated as: 
+  
+    
+   
+ 
+        
+                
+                          (4) 
+where     is the switching frequency and         is the maximum load current. 
+PL89032 is less sensitive to the ripple current variations. Consequently, the final choice of inductance can be slightly off the 
+calculation value without significantly impacting the performance. 
+2) The saturation current rating of an inductor must be selected to guarantee an adequate margin to the peak inductor 
+
+===== PAGE 14 =====
+                                                             PL89032 
+ 
+  
+DS-PL89032-Rev. 1.0 
+ 
+www.powlicon.com 
+ 
+14 of 16 
+2019-07-11 © Powlicon Inc.  
+current under full load conditions. 
+3) The DCR of the inductor and the core loss at the switching frequency must be low enough to achieve the desired 
+efficiency requirement. It is desirable to choose an inductor with DCR<10mohm to achieve a good over -all efficiency. 
+10.5 Selecting the Output Capacitors 
+The Output capacitor is selected to handle the output ripple noise requirements. Both steady state ripple and transient 
+requirements must be taken in to account when selecting these capacitors. For the best performance, it is recommended to 
+use X5R or better grade ceramic capacitor. 
+10.6 Selecting the Input Capacitors 
+Multilayer ceramic capacitors are an excellent choice for the input decoupling of the step-down converter as they have 
+extremely low ESR and are available in small footprints. Input capacitors should be located as close as possible to the 
+device. While a 10-μF input capacitor is sufficient for the most applications, larger values may be used to reduce input 
+current ripple. 
+Take care when using only ceramic input capacitors. When a ceramic capacitor is used at the input and the power is being 
+supplied through long wires, such as from a wall adapter, a load step at the output can induce ringing at the VIN pin. This 
+ringing can couple to the output and be mistaken as loop instability or could even damage the part. Additional "bulk" 
+capacitance (electrolytic or tantalum) in this circumstance, should be placed between CIN and the power source lead to 
+reduce ringing that can occur between the inductance of the power source leads and CIN. 
+10.7 Selecting the Bootstrap Capacitor 
+The bootstrap capacitor between the BST and SW pin supplies the gate current to charge the high-side FET device gate 
+during each cycle’s turn-on and also supplies charge for the bootstrap capacitor. The recommended value of the bootstrap 
+capacitor is 0.1μF to 1μF. CBST should be a good quality, low ESR, ceramic capacitor located at the pins of the device to 
+minimize potentially damaging voltage transients caused by trace inductance. A value of 0.1μF was selected for this design 
+example. 
+10.8 Selecting the VCC Capacitors 
+The primary purpose of the VCC capacitor is to supply the peak transient currents of the driver and bootstrap capacitor as 
+well as provide stability for the VCC regulator. The value of CVCC should be at least 10 times greater than the value of 
+CBST, and should be a good quality, low ESR, ceramic capacitor. CVCC should be placed close to the pins of the IC to 
+minimize potentially damaging voltage transients caused by the trace inductance. A value of 4.7μF was selected for this 
+design example. 
+ 
+ 
+ 
+ 
+ 
+
+===== PAGE 15 =====
+                                                             PL89032 
+ 
+  
+DS-PL89032-Rev. 1.0 
+ 
+www.powlicon.com 
+ 
+15 of 16 
+2019-07-11 © Powlicon Inc.  
+10.9 Design Example 
+The Figure 5 is the typical application schematic for 36 to 90-V input to output 12-Voutput converter.  
+NDRV
+BST
+AGND
+ISNS2
+EXTVCC
+VCC
+SW
+FB
+ISNS1
+PGND
+10K
+Toff
+RON
+OCSET
+TOFF
+COMP
+SS
+VIN
+OVLO
+EN
+22uH
+100nF/100V
+VIN(12V-100V)
+Vo
+PL89032
+1M
+10K
+240K
+100uF/100V
+120K
+25K
+10K
+100nF
+3.3nF
+270K
+30K
+1nF
+10mR
+47uF*6
+ 
+Figure 23. Application Schematic 
+               
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Fig. 24  Toplay                                                  Fig. 25  Bottomlay 
+
+
+===== PAGE 16 =====
+                                                             PL89032 
+ 
+  
+DS-PL89032-Rev. 1.0 
+ 
+www.powlicon.com 
+ 
+16 of 16 
+2019-07-11 © Powlicon Inc.  
+  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+11 Packaging Information
+IMPORTANT NOTICE 
+ 
+Powlicon Inc.assumes no responsibility for any errors which may appear in this document.Powlicon Inc. reserves the right to change 
+devices or specifications detailed herein at any time without notice. Powlicon Inc. does not assume any liability arising out of the application 
+or use of any product described herein; neither it does it convey any license under its patent rights, nor the rights of others. Powlicon Inc. 
+products are not authorized for use as critical components in life support devices or systems without written approval letter from the Chief 
+Executive Officer of Powlicon Inc.. The use of products in such applications shall assume all risks of such use and will agree to not hold 
+against Powlicon Inc. for all damages. 

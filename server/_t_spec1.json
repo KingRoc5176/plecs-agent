@@ -1,0 +1,6 @@
+{
+  "connections": [
+    { "pin": "U1:7", "kind": "net_label", "net": "OCSET", "replace": true }
+  ],
+  "rules": {}
+}

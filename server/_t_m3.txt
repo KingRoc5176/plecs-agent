@@ -1,0 +1,100 @@
+﻿{
+  "id": "req_1157",
+  "type": "response",
+  "version": "v1",
+  "windowId": "29cef377-137d-434a-939f-a3f3ffefd742",
+  "createdAt": "2026-11-16T05:27:01.1102354Z",
+  "ok": true,
+  "result": {
+    "component": {
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "CC0805X7R25V105KN",
+        "uuid": "9b8f222298b25cd4"
+      },
+      "componentType": "part",
+      "designator": "C_VCC",
+      "device": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "={Value}",
+        "uuid": "9b8f222298b25cd4"
+      },
+      "footprint": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "C0805",
+        "uuid": "a7d4d120c7aa324c"
+      },
+      "manufacturer": "TORCH(火炬)",
+      "manufacturerId": "CC0805X7R25V475KN",
+      "mirror": false,
+      "name": "={Value}",
+      "net": "",
+      "otherProperty": {
+        "Datasheet": "https://www.lcsc.com/product-detail/C54916811.html",
+        "Description": "容值:4.7uF;精度:±10%;额定电压:25V;温度系数:X7R;",
+        "JLCPCB Part Class": "Extended Part",
+        "LCSC Part Name": "4.7uF ±10% 25V",
+        "PCB Layer": "Default",
+        "Supplier Footprint": "0805",
+        "Temperature Coefficient": "X7R",
+        "Tolerance": "±10%",
+        "Value": "4.7uF",
+        "Voltage Rating": "25V"
+      },
+      "primitiveId": "bcff12ef26931aad",
+      "rotation": 90,
+      "subPartName": "CC0805X7R25V105KN.1",
+      "supplier": "LCSC",
+      "supplierId": "C54916811",
+      "symbol": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "CC0805X7R25V105KN",
+        "uuid": "344cb96cbb98c8c3"
+      },
+      "uniqueId": "gge6",
+      "x": 895,
+      "y": 860
+    },
+    "geometryGuard": {
+      "baselineFindings": null,
+      "passed": true,
+      "phase": "readback",
+      "preexistingFindings": 0,
+      "readbackAttempts": 1,
+      "scope": "pin-exit-direction/wire-through-body"
+    },
+    "propertiesBefore": {
+      "Datasheet": "https://item.szlcsc.com/datasheet/CC0805X7R25V105KN/56048928.html",
+      "Description": "容值:1uF;精度:±10%;额定电压:25V;温度系数:X7R;",
+      "JLCPCB Part Class": "Extended Part",
+      "LCSC Part Name": "1uF ±10% 25V",
+      "PCB Layer": "Default",
+      "Supplier Footprint": "0805",
+      "Temperature Coefficient": "X7R",
+      "Tolerance": "±10%",
+      "Value": "1uF",
+      "Voltage Rating": "25V"
+    }
+  },
+  "context": {
+    "projectUuid": "898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "projectName": "新辅助电源板",
+    "documentUuid": "856991b18342f31c",
+    "documentType": "schematic",
+    "tabId": "856991b18342f31c@898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "pageVisibility": "visible"
+  },
+  "mutationContext": {
+    "projectUuid": "898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "projectName": "新辅助电源板",
+    "documentUuid": "856991b18342f31c",
+    "documentType": "schematic",
+    "tabId": "856991b18342f31c@898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "pageVisibility": "visible"
+  },
+  "mutationContextAvailable": true,
+  "seq": 1198,
+  "seqAbandoned": 0
+}

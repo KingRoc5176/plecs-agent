@@ -1,0 +1,113 @@
+﻿easyeda : 鈿?1 pre-existing geometry f
+inding(s) retained as diagnostics; th
+is validates this write's changes, no
+t the whole page.
+所在位置 行:1 字符: 1
++ easyeda sch wire --points '[[755,84
+5],[755,300],[760,300]]' --project ..
+.
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpe 
+   cified: (鈿?1 pre-existin...the w  
+  hole page.:String) [], RemoteExc   
+ eption
+    + FullyQualifiedErrorId : Native 
+   CommandError
+ 
+{
+  "id": "req_604",
+  "type": "response",
+  "version": "v1",
+  "windowId": "29cef377-137d-434a-939f-a3f3ffefd742",
+  "createdAt": "2026-11-16T04:06:26.7440772Z",
+  "ok": true,
+  "result": {
+    "geometryGuard": {
+      "baselineFindings": [
+        {
+          "type": "zero-length-wire",
+          "level": "ERROR",
+          "wirePrimitiveId": "fa5dd0de833824f9",
+          "message": "wire contains a zero-length segment",
+          "at": {
+            "x": 900,
+            "y": 760
+          },
+          "segment": [
+            {
+              "x": 900,
+              "y": 760
+            },
+            {
+              "x": 899.9999999999999,
+              "y": 760
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "coverageError": "proposed wire segment 0 (755,845)鈫?755,300) is not fully present in readback (uncovered coordinate 300..845)",
+          "readId": "req_604-geometry-after",
+          "seq": 770,
+          "seqAbandoned": 0,
+          "wireSegments": 73
+        },
+        {
+          "readId": "req_604-geometry-after-2",
+          "seq": 771,
+          "seqAbandoned": 0,
+          "wireSegments": 75
+        }
+      ],
+      "passed": true,
+      "phase": "readback",
+      "preexistingFindings": 1,
+      "readbackAttempts": 2,
+      "scope": "pin-exit-direction/wire-through-body/wire-coverage/wire-contact-topology"
+    },
+    "line": [
+      [
+        755,
+        300,
+        755,
+        845
+      ],
+      [
+        760,
+        300,
+        755,
+        300
+      ]
+    ],
+    "net": "",
+    "primitiveId": "62839b9a69cec3e6"
+  },
+  "context": {
+    "projectUuid": "898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "projectName": "鏂拌緟鍔╃數婧愭澘",
+    "documentUuid": "856991b18342f31c",
+    "documentType": "schematic",
+    "tabId": "856991b18342f31c@898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "pageVisibility": "visible"
+  },
+  "mutationContext": {
+    "projectUuid": "898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "projectName": "鏂拌緟鍔╃數婧愭澘",
+    "documentUuid": "856991b18342f31c",
+    "documentType": "schematic",
+    "tabId": "856991b18342f31c@898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "pageVisibility": "visible"
+  },
+  "mutationContextAvailable": true,
+  "warnings": [
+    "1 pre-existing geometry finding(s) retained as diagnostics; this validates this write's changes, not the whole page."
+  ],
+  "seq": 769,
+  "seqAbandoned": 0
+}
+鎻愮ず: 鎵嬪伐鐢荤嚎鍙兘琚?EasyEDA 涓庡叡绾垮绾胯嚜鍔ㄥ悎骞
+舵垚澶氱綉鐭矾(sch check 涓嶆姤)銆傝窇 `easyeda s
+ch bridge-check` + `easyeda sch read`
+ 閫愮綉瀵硅处纭銆?

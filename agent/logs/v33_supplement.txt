@@ -1,0 +1,51 @@
+﻿=== 1) 文件信息 ===
+双向DCDC.plecs                                     52692 字节  mtime=2026-11-05T17:32:25  SHA256=143100C94AAA856BBA965D2976E273819E4DCBF640EE80D223D422755FDB7BDD
+双向DCDC_agent_v3_test.plecs                       53297 字节  mtime=2026-11-05T17:55:39  SHA256=CA39FAD6E364A1284F490F0C15C327325CA9F600865A47E99C8D892ED5BC065C
+原始行数 2005，副本行数 2032
+差异行数： 33
+    -  Name          base64 "5Y+M5ZCRRENEQw=="
+    +  Name          base64 "5Y+M5ZCRRENEQ19hZ2VudF92M190ZXN0"
+    +  Terminal {
+    +    Type          Output
+    +    Index         "2"
+    +  }
+    -    Location      [0, 23; 1920, 996]
+    +    Location      [0, 27; 1920, 997]
+    +    Component {
+    +      Type          Output
+    +      Name          "Out2"
+    +      Show          on
+    +      Position      [790, 485]
+    +      Direction     right
+    +      Flipped       off
+    +      LabelPosition south
+    +      Parameter {
+    +        Variable      "Index"
+    +        Value         "2"
+    +        Show          on
+    +      }
+    +      Parameter {
+    +        Variable      "Width"
+    +        Value         "-1"
+    +        Show          off
+    +      }
+    +    }
+    +      Branch {
+    +        DstComponent  "Out2"
+    +        DstTerminal   1
+    +      }
+    -DemoSignature "23zi9Fy3Tem6SCCgUYn9bX+BUuLqZxfaE+BWlyyeK/Q="
+    +DemoSignature "oTF9OF4Zm28zur9Jguqy2L/WZY629nzoeA2IXq2Vs00="
+
+=== 2) V_HV 补充事实 ===
+  [0.00, 0.05) s  平均 56.2163 V  min 3.3645  max 59.6700
+  [0.05, 0.10) s  平均 59.0402 V  min 57.9765  max 60.7460
+  [0.20, 0.30) s  平均 59.9816 V  min 59.2908  max 61.4009
+  [0.50, 0.60) s  平均 60.0249 V  min 59.3748  max 61.4195
+  [0.90, 1.00) s  平均 60.0258 V  min 59.3751  max 61.4214
+  全局最大值 61.4214 V 出现在 t=1.000000 s
+  前 50 ms 内最大值 59.6717 V（-0.55%）
+  最后 100 ms 中高于 61.2 V 的采样占比 12.51%
+  最后 100 ms 中低于 58.8 V 的采样占比 0.00%
+
+已更新： D:\PLECS\PLECS_AGENT\results\baseline\v33_baseline_1s.json

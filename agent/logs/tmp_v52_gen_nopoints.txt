@@ -1,0 +1,3 @@
+﻿鍐欏叆 TmpBuckGenNoPoints.plecs锛?84 琛岋級
+  load -> 0
+  simulate -> FAIL锛?Fault -34000: 'Simulation error: Info: The state variable TmpBuckGenNoPoints/BUCK_L1 is redundant and will be eliminated from the equation system. Its initial value (0) will be ignored.\nError: Undefined physical measurements.\n\n- The voltage across TmpBuckGenNoPoints/BUCK_Vm1 is undefined.\n\n'>

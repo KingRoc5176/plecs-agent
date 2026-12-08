@@ -1,0 +1,26 @@
+﻿== 探测 1：load 前内存值 ==
+  电流环 kp = 0.0552636  ki = 41.8663
+  电压环 kp = 0.36895  ki = 62.79999
+== 探测 2：plecs.load(正斜杠绝对路径) ==
+  返回：0
+== 探测 3：load 后内存值 ==
+  电流环 kp = 0.0552636  ki = 41.8663
+== 探测 4：模型根路径参数 ==
+  双向DCDC_agent_v3_test -> 49 项
+      ['Name', '双向DCDC_agent_v3_test']
+      ['Type', 'Subsystem']
+      ['CommentStatus', 'Active']
+      ['CircuitModel', 'ContStateSpace']
+      ['StartTime', '0.0']
+      ['TimeSpan', '1']
+      ['Timeout', '']
+      ['Solver', 'auto']
+  双向DCDC_agent_v3_test1 -> Fault: method execution error: Invalid component path: '双向DCDC_agent_v3_test1'.
+  双向DCDC_agent_v3_test_1 -> Fault: method execution error: Invalid component path: '双向DCDC_agent_v3_test_1'.
+== 探测 5：同路径副本元件的存在性 ==
+  双向DCDC_agent_v3_test1/Continuous PID
+Controller -> kp = Fault: method execution error: Invalid component path: '双向DCDC_agent_v3_test1/Continuous PID
+Controller'.
+  双向DCDC_agent_v3_test_1/Continuous PID
+Controller -> kp = Fault: method execution error: Invalid component path: '双向DCDC_agent_v3_test_1/Continuous PID
+Controller'.

@@ -1,0 +1,185 @@
+复用调用方已建立的 MCP 通道：4 个工具 → get_component, set_component_parameters, simulate_model, analyze_waveform
+========================================================================
+[1] 模型重载（close → load → get）
+========================================================================
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_V"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_I"})
+  写入前（当前内存）电压环：kp=0.665 ki=6.65 kd=0.0 limit=[0.0, 10.0] aw=none
+  写入前（当前内存）电流环：kp=0.0569675 ki=2.51327 kd=0.0 limit=[-1.0, 1.0] aw=none
+  （按参数跳过重载）
+  模型根：Name=单相全桥整流_layout TimeSpan=1.0 MaxStep=1e-3 Solver=auto
+========================================================================
+[2] 写入初始参数 1/1/0 并回读确认
+========================================================================
+    [MCP] set_component_parameters({"component_path": "单相全桥整流_layout/PID_V", "parameters": {"kp": 0.665, "ki": 6.65, "kd": 0.0}})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_V"})
+  电压环 请求 kp=0.665 ki=6.65 kd=0 → 回读 kp=0.665 ki=6.65 kd=0.0（校验通过）
+    [MCP] set_component_parameters({"component_path": "单相全桥整流_layout/PID_I", "parameters": {"kp": 0.0569675, "ki": 2.51327, "kd": 0.0}})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_I"})
+  电流环 请求 kp=0.0569675 ki=2.51327 kd=0 → 回读 kp=0.0569675 ki=2.51327 kd=0.0（校验通过）
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_V"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_I"})
+  回读结果：电压环 Kp=0.665/Ki=6.65 ｜ 电流环 Kp=0.0569675/Ki=2.51327
+  起点为任务指定参数（非 1/1/0），已如实记录到 summary
+========================================================================
+[3] 静态安全检查
+========================================================================
+    [MCP] get_component({"component_path": "单相全桥整流_layout/Triangular Wave"})
+  [结构探查] 单相全桥整流_layout/Triangular Wave 不可读（BridgeError: 单相全桥整流_layout/Triangular Wave 的 get_component 输出无法解析：'读取失败：Fault: <Fault -32500: "method execution error: Invalid compon），该项检查跳过
+    [MCP] get_component({"component_path": "单相全桥整流_layout/Gain"})
+  [结构探查] 单相全桥整流_layout/Gain 不可读（BridgeError: 单相全桥整流_layout/Gain 的 get_component 输出无法解析：'读取失败：Fault: <Fault -32500: "method execution error: Invalid component path: \），该项检查跳过
+    [MCP] get_component({"component_path": "单相全桥整流_layout/Manual Switch"})
+  [结构探查] 单相全桥整流_layout/Manual Switch 不可读（BridgeError: 单相全桥整流_layout/Manual Switch 的 get_component 输出无法解析：'读取失败：Fault: <Fault -32500: "method execution error: Invalid componen），该项检查跳过
+    [MCP] get_component({"component_path": "单相全桥整流_layout/Sum"})
+  [结构探查] 单相全桥整流_layout/Sum 不可读（BridgeError: 单相全桥整流_layout/Sum 的 get_component 输出无法解析：'读取失败：Fault: <Fault -32500: "method execution error: Invalid component path: \'），该项检查跳过
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_V"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_I"})
+  电压环：up_limit=10.0 low_limit=0.0 aw_method=none
+  电流环：up_limit=1.0 low_limit=-1.0 aw_method=none
+  三角波：Min=- Max=- f=- → 比较器线性区（有效占空比）= [-, -]
+  Gain K=- ；Manual Switch=- ；Sum 输入=-
+  量级估算：初始误差≈60.0 V；电压环 Kp=0.665/Ki=6.65 ⇒ 起手输出≈39.9（稳态所需约 5.7）；电流环 Kp=0.05697/Ki=2.513 ⇒ 电流误差≈60.0 A 直接映射成远超 未探查到 的占空比指令
+  [风险] 电压环无抗积分饱和（aw_method=none）
+  [风险] 电流环无抗积分饱和（aw_method=none）
+  [风险] 未探查到载波元件（单相全桥整流_layout/Triangular Wave）：比较器有效占空比区间无法确认，限幅是否足够只能靠短时试运行兜住
+========================================================================
+[4] 指定起始参数 分阶段试运行（0.02s → 0.05s → 0.1s）
+========================================================================
+    [MCP] simulate_model({"model_name": "单相全桥整流_layout", "stop_time_s": 0.02})
+    通道语义：电流通道按语义修正：ch0 → ch2；母线电压通道按来源名推断：ch1 → ch0（来源 vm_dc）；低压侧通道按来源名推断：ch2 → ch1（来源 vm_ac）
+    仿真耗时 0.75 s（窗口 0.020s，8211 点，来源 memory）
+    试运行 0.020s → run run_20261110_204222_bca596：|iL|峰值=35.039 A，VHV max=52.748 V，min=0.000 V，尾段均值=22.688 V，通过
+      [说明] 末段低通波动 V_pp=42.7059 V / i_pp=40.2776 A，但母线尚在启动瞬态（尾段均值 22.6878 V 未进入 ±2% 带），不判为振荡；仍按硬限（|iL|、母线电压、低压侧）判安全
+      [说明] 低压侧通道呈交流特征（min=-33.94 V, max=33.94 V），DC 下限 -5.0 V 不适用，改判幅值上限 50.0 V
+    [记录] safety → round_00.json
+    [MCP] simulate_model({"model_name": "单相全桥整流_layout", "stop_time_s": 0.05})
+    仿真耗时 1.18 s（窗口 0.050s，17603 点，来源 memory）
+    试运行 0.050s → run run_20261110_204223_0b17e7：|iL|峰值=35.039 A，VHV max=52.748 V，min=0.000 V，尾段均值=24.292 V，通过
+      [说明] 末段低通波动 V_pp=43.2953 V / i_pp=67.5739 A，但母线尚在启动瞬态（尾段均值 24.2923 V 未进入 ±2% 带），不判为振荡；仍按硬限（|iL|、母线电压、低压侧）判安全
+      [说明] 低压侧通道呈交流特征（min=-33.94 V, max=33.94 V），DC 下限 -5.0 V 不适用，改判幅值上限 50.0 V
+    [记录] safety → round_01.json
+    [MCP] simulate_model({"model_name": "单相全桥整流_layout", "stop_time_s": 0.1})
+    仿真耗时 2.02 s（窗口 0.100s，33399 点，来源 memory）
+    试运行 0.100s → run run_20261110_204225_416559：|iL|峰值=35.039 A，VHV max=52.748 V，min=0.000 V，尾段均值=22.752 V，通过
+      [说明] 末段低通波动 V_pp=43.2176 V / i_pp=67.5664 A，但母线尚在启动瞬态（尾段均值 22.7522 V 未进入 ±2% 带），不判为振荡；仍按硬限（|iL|、母线电压、低压侧）判安全
+      [说明] 低压侧通道呈交流特征（min=-33.94 V, max=33.94 V），DC 下限 -5.0 V 不适用，改判幅值上限 50.0 V
+    [记录] safety → round_02.json
+  分阶段试运行全部通过，执行基准仿真 0.100s（短窗口口径，与候选一致；完整口径由复核与 finalize 给出）
+    [MCP] simulate_model({"model_name": "单相全桥整流_layout", "stop_time_s": 0.1, "persist": "full"})
+    仿真耗时 2.00 s（窗口 0.100s，33399 点，来源 memory）
+    [基准] run run_20261110_204227_fbdb8e：|iL|峰值=35.039 A，调节时间=100.025 ms，超调=-13.3124%，稳态误差=-62.07964%，V纹波(20k)=16.3662 V，可行=否
+      违反：存在持续振荡（末段低通 V_pp=43.2176 V, i_pp=67.5664 A, 翻转=10）
+      违反：稳态误差 -62.080% > 1.0%
+      违反：在仿真窗口 0.100 s 内未稳定在 ±2% 带内
+    [MCP] analyze_waveform({"channel_index": 2, "steady_window_s": 0.002})
+    [MCP] analyze_waveform({"channel_index": 0, "steady_window_s": 0.002})
+    [MCP] analyze_waveform({"channel_index": 1, "steady_window_s": 0.002})
+    [记录] baseline → round_03.json
+    → 新的历史最优：电压环 Kp=0.665/Ki=6.65 ｜ 电流环 Kp=0.0569675/Ki=2.51327（rank=(1, 1710.821, 100025.0, 35.038676)）
+========================================================================
+[5] 自主整定主循环（候选上限 1 次）
+========================================================================
+
+  第 1 轮候选决策（mode=tune）
+    Agent 提案（来源=agent）：电压环 Kp=0.4655/Ki=3.325 ｜ 电流环 Kp=0.113935/Ki=0.502654
+      分析：基线（round3）唯一一次真实测量：v_mean=22.75 V 对 60 V 参考，ss_err=-62.08%，overshoot=-13.31%（即母线根本没升上去），尾段低通 V_pp=43.22 V、i_pp=67.57 A、翻转=10，判为持续振荡；i_peak=35.04 A，i_tail_mean=-3.80 A（尾段电感电流均值为负）。历史记忆三次尝试（电压 1.33/2.66、2.0/0.665、0.3325/0.665 配电流 0.113935/0.251327）ss_err 全部停在 -62.0%~-62.1%，V_pp 仍 43 V、翻转 20，说明单纯改电压环 Kp/Ki 完全无法把母线推离 22 V 附近，问题不在外环增益，而在内环：电流环输出被 ±1 限幅钳住且 aw_method=none，Ki=2.513 在启动饱和期快速累积 windup，退出时反向冲击，使 iL 尾段均值为负（-3.80 A），母线被持续拉低。因此本轮把唯一一次候选预算用于内环：大幅降电流 Ki 切断积分累积，同时适度提电流 Kp 让 iL 在低 Ki 下仍能快速跟随参考、缩短贴限幅时间；电压环只做温和调整（Kp 略降、Ki 略降）以减小外环输出（即电流参考）幅值，避免把内环再次推入深饱和。
+      策略：电流环为主：Ki 2.51327→0.502654（×0.2，边界 [0.251327,12.56635] 内），把积分累积速率降到 1/5，抑制 ±1 限幅下的 windup 与退出饱和时的反向冲击（对应 i_tail_mean=-3.80 A 的负电流拖低母线）；Kp 0.0569675→0.113935（×2.0），在低 Ki 下维持内环带宽与退出饱和速度，符合知识条目「无限幅时降 Ki 减小积分累积、提 Kp 加快退出饱和」。电压环为辅：Kp 0.665→0.4655（×0.7）、Ki 6.65→3.325（×0.5），Ki/Kp 由 10 降到 7.14，减小外环积分主导带来的电流参考过冲与 windup，但不做历史已证明无效的大幅外环改动。该组合（0.4655/3.325 + 0.113935/0.502654）不在 tried_params 中，也与 prior_experiments 的任一组合不同（历史内环 Ki 要么 2.51327 要么 0.251327，本轮取中间 0.502654 并配 Kp×2）。
+      预期：内环先退出饱和、iL 尾段均值由负转正并跟随参考，母线从 22.75 V 向 60 V 抬升，ss_err 由 -62% 明显收窄；尾段 V_pp/i_pp 与翻转次数下降，振荡判据有望解除；i_peak 可能因 Kp 提高而略升（基线 35.04 A），若出现电流尖峰过大下一轮优先回调电流 Kp。
+      约束：全部通过
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_V"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_I"})
+    [MCP] set_component_parameters({"component_path": "单相全桥整流_layout/PID_V", "parameters": {"kp": 0.4655, "ki": 3.325, "kd": 0.0}})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_V"})
+    [MCP] set_component_parameters({"component_path": "单相全桥整流_layout/PID_I", "parameters": {"kp": 0.113935, "ki": 0.502654, "kd": 0.0}})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_I"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_V"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_I"})
+    写入 电压环 Kp=0.4655/Ki=3.325 ｜ 电流环 Kp=0.113935/Ki=0.502654 → 回读 电压环 Kp=0.4655/Ki=3.325 ｜ 电流环 Kp=0.113935/Ki=0.502654（一致）
+    [MCP] simulate_model({"model_name": "单相全桥整流_layout", "stop_time_s": 0.1, "persist": "none"})
+    仿真耗时 1.73 s（窗口 0.100s，32226 点，来源 memory）
+    [第 1 轮] run run_20261110_204236_03fa69：|iL|峰值=29.842 A，调节时间=100.025 ms，超调=-12.5635%，稳态误差=-62.11233%，V纹波(20k)=13.5642 V，可行=否
+      违反：存在持续振荡（末段低通 V_pp=42.4157 V, i_pp=54.3986 A, 翻转=10）
+      违反：稳态误差 -62.112% > 1.0%
+      违反：在仿真窗口 0.100 s 内未稳定在 ±2% 带内
+      [说明] 末段低通波动 V_pp=42.4157 V / i_pp=54.3986 A，但母线尚在启动瞬态（尾段均值 22.7326 V 未进入 ±2% 带），不判为振荡；仍按硬限（|iL|、母线电压、低压侧）判安全
+    [MCP] analyze_waveform({"channel_index": 2, "steady_window_s": 0.002})
+    [MCP] analyze_waveform({"channel_index": 0, "steady_window_s": 0.002})
+    [MCP] analyze_waveform({"channel_index": 1, "steady_window_s": 0.002})
+    [记录] candidate → round_04.json
+    本轮未优于历史最优 → 回退
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_V"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_I"})
+    [MCP] set_component_parameters({"component_path": "单相全桥整流_layout/PID_V", "parameters": {"kp": 0.665, "ki": 6.65, "kd": 0.0}})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_V"})
+    [MCP] set_component_parameters({"component_path": "单相全桥整流_layout/PID_I", "parameters": {"kp": 0.0569675, "ki": 2.51327, "kd": 0.0}})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_I"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_V"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_I"})
+    写入 电压环 Kp=0.665/Ki=6.65 ｜ 电流环 Kp=0.0569675/Ki=2.51327 → 回读 电压环 Kp=0.665/Ki=6.65 ｜ 电流环 Kp=0.0569675/Ki=2.51327（一致）
+    已回退到历史最优：电压环 Kp=0.665/Ki=6.65 ｜ 电流环 Kp=0.0569675/Ki=2.51327
+========================================================================
+[5b] 短窗口粗筛 → 完整 0.300s 窗口复核前 1 名
+========================================================================
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_V"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_I"})
+    [MCP] set_component_parameters({"component_path": "单相全桥整流_layout/PID_V", "parameters": {"kp": 0.4655, "ki": 3.325, "kd": 0.0}})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_V"})
+    [MCP] set_component_parameters({"component_path": "单相全桥整流_layout/PID_I", "parameters": {"kp": 0.113935, "ki": 0.502654, "kd": 0.0}})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_I"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_V"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_I"})
+    写入 电压环 Kp=0.4655/Ki=3.325 ｜ 电流环 Kp=0.113935/Ki=0.502654 → 回读 电压环 Kp=0.4655/Ki=3.325 ｜ 电流环 Kp=0.113935/Ki=0.502654（一致）
+  复核 1/1：电压环 Kp=0.4655/Ki=3.325 ｜ 电流环 Kp=0.113935/Ki=0.502654（短窗口 rank=(1, 1711.148, 100025.0, 29.842216)）
+    [MCP] simulate_model({"model_name": "单相全桥整流_layout", "stop_time_s": 0.3, "persist": "full"})
+    仿真耗时 5.00 s（窗口 0.300s，87772 点，来源 memory）
+    [复核1] run run_20261110_204242_5307f7：|iL|峰值=29.842 A，调节时间=300.025 ms，超调=-12.5635%，稳态误差=-62.10779%，V纹波(20k)=13.5399 V，可行=否
+      违反：存在持续振荡（末段低通 V_pp=42.3738 V, i_pp=54.4004 A, 翻转=20）
+      违反：稳态误差 -62.108% > 1.0%
+      违反：在仿真窗口 0.300 s 内未稳定在 ±2% 带内
+    [MCP] analyze_waveform({"channel_index": 2, "steady_window_s": 0.002})
+    [MCP] analyze_waveform({"channel_index": 0, "steady_window_s": 0.002})
+    [MCP] analyze_waveform({"channel_index": 1, "steady_window_s": 0.002})
+    [记录] verify → round_05.json
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_V"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_I"})
+    [MCP] set_component_parameters({"component_path": "单相全桥整流_layout/PID_V", "parameters": {"kp": 0.665, "ki": 6.65, "kd": 0.0}})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_V"})
+    [MCP] set_component_parameters({"component_path": "单相全桥整流_layout/PID_I", "parameters": {"kp": 0.0569675, "ki": 2.51327, "kd": 0.0}})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_I"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_V"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_I"})
+    写入 电压环 Kp=0.665/Ki=6.65 ｜ 电流环 Kp=0.0569675/Ki=2.51327 → 回读 电压环 Kp=0.665/Ki=6.65 ｜ 电流环 Kp=0.0569675/Ki=2.51327（一致）
+  短窗口排序与完整窗口一致（复核未改变历史最优）
+========================================================================
+[6] 收尾：写入历史最优参数 → 回读 → 完整复现
+========================================================================
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_V"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_I"})
+    [MCP] set_component_parameters({"component_path": "单相全桥整流_layout/PID_V", "parameters": {"kp": 0.665, "ki": 6.65, "kd": 0.0}})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_V"})
+    [MCP] set_component_parameters({"component_path": "单相全桥整流_layout/PID_I", "parameters": {"kp": 0.0569675, "ki": 2.51327, "kd": 0.0}})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_I"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_V"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_I"})
+    写入 电压环 Kp=0.665/Ki=6.65 ｜ 电流环 Kp=0.0569675/Ki=2.51327 → 回读 电压环 Kp=0.665/Ki=6.65 ｜ 电流环 Kp=0.0569675/Ki=2.51327（一致）
+  最终参数（回读确认）：电压环 Kp=0.665/Ki=6.65 ｜ 电流环 Kp=0.0569675/Ki=2.51327
+    [MCP] simulate_model({"model_name": "单相全桥整流_layout", "stop_time_s": 0.3, "persist": "full"})
+    仿真耗时 5.42 s（窗口 0.300s，96401 点，来源 memory）
+    [最终复现] run run_20261110_204248_b7e3a9：|iL|峰值=35.039 A，调节时间=300.025 ms，超调=-13.3124%，稳态误差=-62.07745%，V纹波(20k)=16.3447 V，可行=否
+      违反：存在持续振荡（末段低通 V_pp=42.9713 V, i_pp=67.3509 A, 翻转=20）
+      违反：稳态误差 -62.077% > 1.0%
+      违反：在仿真窗口 0.300 s 内未稳定在 ±2% 带内
+    [MCP] analyze_waveform({"channel_index": 2, "steady_window_s": 0.002})
+    [MCP] analyze_waveform({"channel_index": 0, "steady_window_s": 0.002})
+    [MCP] analyze_waveform({"channel_index": 1, "steady_window_s": 0.002})
+    [记录] final_repro → round_06.json
+保留调用方的 MCP 通道（不由本会话关闭）
+========================================================================
+[7] 结果落盘
+========================================================================
+  summary.json → D:\PLECS\PLECS_AGENT\results\auto_tuning\v72_20261110_204221\summary.json
+  summary.md   → D:\PLECS\PLECS_AGENT\results\auto_tuning\v72_20261110_204221\summary.md
+  台账         → D:\PLECS\PLECS_AGENT\results\auto_tuning\ledger.json
+  实验记忆     → D:\PLECS\PLECS_AGENT\results\auto_tuning\experiment_memory.jsonl（重启后可读：python -m agent.optimizer.memory）
+  结论：未完全达标：存在持续振荡（末段低通 V_pp=42.9713 V, i_pp=67.3509 A, 翻转=20）；稳态误差 -62.077% > 1.0%；在仿真窗口 0.300 s 内未稳定在 ±2% 带内
+  停止原因：达到候选仿真上限 1 次

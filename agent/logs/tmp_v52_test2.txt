@@ -1,0 +1,45 @@
+﻿==============================================================================
+D:\PLECS\projects\test2.plecs 23257 bytes
+元件 24 个，类型：['ACVoltageSource', 'Ammeter', 'Capacitor', 'Constant', 'From', 'Goto', 'Inductor', 'MosfetWithDiode', 'Reference', 'RelationalOperator', 'Resistor', 'Scope', 'TriangleGenerator', 'Voltmeter']
+坐标网格： 5
+连线 13 条
+电气网络 7 个
+  FETD           MosfetWithDiode            pos=(890, 550)   dir=up    flip=off | Ron=0, s_init=0, thermal=, Rth=0, T_init=
+  FETD1          MosfetWithDiode            pos=(890, 640)   dir=up    flip=off | Ron=0, s_init=0, thermal=, Rth=0, T_init=
+  FETD2          MosfetWithDiode            pos=(1110, 550)  dir=up    flip=off | Ron=0, s_init=0, thermal=, Rth=0, T_init=
+  FETD3          MosfetWithDiode            pos=(1110, 640)  dir=up    flip=off | Ron=0, s_init=0, thermal=, Rth=0, T_init=
+  C1             Capacitor                  pos=(1000, 585)  dir=down  flip=on  | C=1000e-6, v_init=0
+  C2             Capacitor                  pos=(1215, 605)  dir=down  flip=on  | C=1000e-6, v_init=0
+  V_ac           ACVoltageSource            pos=(510, 610)   dir=down  flip=on  | V=24, w=2*pi*50, phi=0
+  L1             Inductor                   pos=(565, 575)   dir=left  flip=off | L=680e-6, i_init=0
+  L2             Inductor                   pos=(565, 645)   dir=left  flip=off | L=680e-6, i_init=0
+  C3             Capacitor                  pos=(730, 615)   dir=down  flip=on  | C=4.7e-6, v_init=0
+  C4             Capacitor                  pos=(770, 615)   dir=down  flip=on  | C=4.7e-6, v_init=0
+  C5             Capacitor                  pos=(805, 615)   dir=down  flip=on  | C=4.7e-6, v_init=0
+  Scope          Scope                      pos=(1425, 595)  dir=up    flip=off | 
+  R1             Resistor                   pos=(1290, 590)  dir=up    flip=off | R=1
+  Vm1            Voltmeter                  pos=(1345, 595)  dir=up    flip=off | 
+  Am1            Ammeter                    pos=(620, 575)   dir=left  flip=off | 
+  Vm2            Voltmeter                  pos=(670, 605)   dir=up    flip=off | 
+  Triangular Wave TriangleGenerator          pos=(270, 275)   dir=right flip=off | Min=0, Max=1, f=20e3, DutyCycle=0.5, Delay=0
+  Constant       Constant                   pos=(270, 215)   dir=right flip=off | Value=0.5, DataType=10
+  Relational\nOperator RelationalOperator         pos=(370, 245)   dir=right flip=off | Operator=6
+  Goto           Goto                       pos=(440, 245)   dir=right flip=off | Tag=PWM1, Visibility=1
+  From1          From                       pos=(455, 330)   dir=right flip=off | Tag=PWM1, Visibility=1
+  Scope1         Scope                      pos=(605, 300)   dir=up    flip=off | 
+  Turn-on Delay  Reference                  pos=(510, 330)   dir=up    flip=off | DeadTimeSource=1, T_d=1e-5, Rounding=1
+-- 端子证据（按元件类型）
+  MosfetWithDiode            FETD(MosfetWithDiode)：可用端子 1, 2（同类型元件 MosfetWithDiode 在已有连线里出现过端子 [1, 2]）
+  Capacitor                  C1(Capacitor)：可用端子 1, 2（同类型元件 Capacitor 在已有连线里出现过端子 [1, 2]）
+  ACVoltageSource            V_ac(ACVoltageSource)：可用端子 1, 2（同类型元件 ACVoltageSource 在已有连线里出现过端子 [1, 2]）
+  Inductor                   L1(Inductor)：可用端子 1, 2（同类型元件 Inductor 在已有连线里出现过端子 [1, 2]）
+  Scope                      Scope(Scope)：可用端子 1, 2（同类型元件 Scope 在已有连线里出现过端子 [1, 2]）
+  Resistor                   R1(Resistor)：可用端子 1, 2（同类型元件 Resistor 在已有连线里出现过端子 [1, 2]）
+  Voltmeter                  Vm1(Voltmeter)：可用端子 1, 2, 3（同类型元件 Voltmeter 在已有连线里出现过端子 [1, 2, 3]）
+  Ammeter                    Am1(Ammeter)：可用端子 1, 2（同类型元件 Ammeter 在已有连线里出现过端子 [1, 2]）
+  TriangleGenerator          Triangular Wave(TriangleGenerator)：可用端子 1（同类型元件 TriangleGenerator 在已有连线里出现过端子 [1]）
+  Constant                   Constant(Constant)：可用端子 1（同类型元件 Constant 在已有连线里出现过端子 [1]）
+  RelationalOperator         Relational\nOperator(RelationalOperator)：可用端子 1, 2, 3（同类型元件 RelationalOperator 在已有连线里出现过端子 [1, 2, 3]）
+  Goto                       Goto(Goto)：可用端子 1（同类型元件 Goto 在已有连线里出现过端子 [1]）
+  From                       From1(From)：可用端子 1（同类型元件 From 在已有连线里出现过端子 [1]）
+  Reference                  Turn-on Delay(Reference)：可用端子 1, 2, 3（元件自带 3 个 Terminal 子块（子系统端口 1..3）；同类型元件 Reference 在已有连线里出现过端子 [1, 2]）

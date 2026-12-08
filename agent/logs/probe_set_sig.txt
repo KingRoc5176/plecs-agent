@@ -1,0 +1,13 @@
+BEFORE: [['Name', 'R1'], ['Type', 'Resistor'], ['CommentStatus', 'Active'], ['R', '0.3']]
+
+== 候选 A: set(path, param, value) ==
+  RETURN: 0
+  AFTER : [['Name', 'R1'], ['Type', 'Resistor'], ['CommentStatus', 'Active'], ['R', '0.3']]
+
+== 候选 B: set(path/param, value) ==
+  ERROR: Fault: <Fault -32602: 'server error: invalid method parameters'>
+  AFTER : [['Name', 'R1'], ['Type', 'Resistor'], ['CommentStatus', 'Active'], ['R', '0.3']]
+
+== 候选 C: set(path, [param, value]) ==
+  ERROR: Fault: <Fault -32602: 'server error: invalid method parameters'>
+  AFTER : [['Name', 'R1'], ['Type', 'Resistor'], ['CommentStatus', 'Active'], ['R', '0.3']]

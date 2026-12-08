@@ -1,0 +1,93 @@
+{
+ "id": "req_1842",
+ "type": "response",
+ "version": "v1",
+ "windowId": "c847ef05-8ad2-4870-ac50-11efacb8ff07",
+ "createdAt": "2026-11-16T07:50:54.9949061Z",
+ "ok": true,
+ "result": {
+  "binding": {
+   "boardName": "Board1",
+   "hint": "Netlist Error is often a stale Board binding — verify the schematic UUID matches the open schematic; if not, run `easyeda board rebind --schematic <uuid> --pcb <uuid>`.",
+   "pcbName": "PCB1",
+   "pcbUuid": "ebf3576ab0e4bd63",
+   "schematicName": "Schematic1",
+   "schematicUuid": "7af5c74574f53a02"
+  },
+  "passed": false,
+  "violations": [
+   {
+    "count": 1,
+    "list": [
+     {
+      "count": 1,
+      "list": [
+       {
+        "errorObjType": "Netlist Error",
+        "errorType": "Netlist Error",
+        "explanation": {
+         "param": {},
+         "str": "PCB and schematic netlist does not match. You can click on the rule name \"Import Changes\" to view the difference."
+        },
+        "globalIndex": "err150",
+        "obj1": {
+         "suffix": "",
+         "typeName": "Schematic Netlist"
+        },
+        "obj2": {
+         "suffix": "",
+         "typeName": "PCB Netlist"
+        },
+        "objs": [
+         "err150"
+        ],
+        "parentId": "DRCTab|_|Errors|_|Netlist Error|_|Netlist Error",
+        "ruleName": "Import Changes",
+        "ruleTypeName": "Import Changes",
+        "visible": true
+       }
+      ],
+      "name": "Netlist Error",
+      "title": [
+       "Netlist Error",
+       "(1)"
+      ],
+      "visible": true
+     }
+    ],
+    "name": "Netlist Error",
+    "title": [
+     "Netlist Error",
+     "(1)"
+    ],
+    "visible": true
+   }
+  ]
+ },
+ "context": {
+  "projectUuid": "898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+  "projectName": "新辅助电源板",
+  "documentUuid": "ebf3576ab0e4bd63",
+  "documentType": "pcb",
+  "tabId": "ebf3576ab0e4bd63@898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+  "pageVisibility": "hidden"
+ },
+ "mutationContext": {
+  "projectUuid": "898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+  "projectName": "新辅助电源板",
+  "documentUuid": "ebf3576ab0e4bd63",
+  "documentType": "pcb",
+  "tabId": "ebf3576ab0e4bd63@898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+  "pageVisibility": "hidden"
+ },
+ "mutationContextAvailable": true,
+ "staleRisk": "PCB was mutated by pcb.silk.align since the last reload — pcb.drc.check (and DRC) may read stale engine state; authoritative workflows should save, run `easyeda doc reload`, then read back; if refresh fails, treat the data as unavailable",
+ "seq": 3118,
+ "seqAbandoned": 4,
+ "abandonedIds": [
+  "req_1437",
+  "req_1548",
+  "req_1731",
+  "req_1759"
+ ]
+}

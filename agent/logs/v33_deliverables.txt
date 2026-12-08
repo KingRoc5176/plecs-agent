@@ -1,0 +1,9 @@
+﻿D:\PLECS\PLECS_AGENT\results\baseline\v33_baseline_1s.json                      14141 18:05:25
+D:\PLECS\PLECS_AGENT\results\runs\run_20261105_180417_262da2.json             9207551 18:04:18
+D:\PLECS\PLECS_AGENT\results\runs\run_20261105_180605_bd72b0.json             9207531 18:06:05
+D:\PLECS\PLECS_AGENT\results\latest_simulation.json                           9207531 18:06:05
+D:\PLECS\PLECS_AGENT\results\waveforms\wave_20261105_180549_5985fb.png          22177 18:05:50
+--- hash orig ---
+143100C94AAA856BBA965D2976E273819E4DCBF640EE80D223D422755FDB7BDD
+--- hash copy ---
+CA39FAD6E364A1284F490F0C15C327325CA9F600865A47E99C8D892ED5BC065C

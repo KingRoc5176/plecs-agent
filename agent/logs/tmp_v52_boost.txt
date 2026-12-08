@@ -1,0 +1,112 @@
+﻿==============================================================================
+boost_converter_multiplier.plecs | 28 个元件 | ['Capacitor', 'DCVoltageSource', 'Diode', 'Inductor', 'Mosfet', 'PlecsProbe', 'PulseGenerator', 'Resistor', 'Scope', 'SignalDemux']
+-- 元件
+   V_dc             DCVoltageSource      pos=(625, 350)   dir=down  flip=on  V=10
+   D1               Diode                pos=(825, 305)   dir=right flip=on  Vf=0, Ron=0, thermal=, Rth=0, T_init=0
+   T1               Mosfet               pos=(780, 350)   dir=up    flip=off Ron=0, s_init=0, thermal=, Rth=0, T_init=0
+   L1               Inductor             pos=(685, 305)   dir=left  flip=off L=0.0001, i_init=0
+   R1               Resistor             pos=(1035, 350)  dir=down  flip=off R=4
+   C1               Capacitor            pos=(980, 350)   dir=down  flip=on  C=200e-6, v_init=0
+   Pulse\nGenerator PulseGenerator       pos=(705, 350)   dir=right flip=off Hi=1, Lo=0, f=5000, DutyCycle=0.3, Delay=0, DataType=10
+   C2               Capacitor            pos=(980, 275)   dir=down  flip=on  C=200e-6, v_init=0
+   D2               Diode                pos=(870, 265)   dir=down  flip=off Vf=0, Ron=0, thermal=, Rth=0, T_init=0
+   D3               Diode                pos=(950, 240)   dir=right flip=on  Vf=0, Ron=0, thermal=, Rth=0, T_init=0
+   C3               Capacitor            pos=(820, 240)   dir=right flip=off C=200e-6, v_init=0
+   Scope            Scope                pos=(740, 210)   dir=up    flip=off 
+   Probe            PlecsProbe           pos=(660, 210)   dir=right flip=off 
+   Demux            SignalDemux          pos=(700, 210)   dir=right flip=on  Width=[1 3 3]
+   V_dc1            DCVoltageSource      pos=(60, 350)    dir=down  flip=on  V=10
+   D4               Diode                pos=(260, 305)   dir=right flip=on  Vf=0, Ron=0, thermal=, Rth=0, T_init=0
+   T2               Mosfet               pos=(215, 350)   dir=up    flip=off Ron=0.01, s_init=0, thermal=, Rth=0, T_init=0
+   L2               Inductor             pos=(120, 305)   dir=left  flip=off L=0.0001, i_init=0
+   R2               Resistor             pos=(470, 350)   dir=down  flip=off R=4
+   C4               Capacitor            pos=(415, 350)   dir=down  flip=on  C=200e-6, v_init=0
+   Pulse\nGenerator1 PulseGenerator       pos=(140, 350)   dir=right flip=off Hi=1, Lo=0, f=5000, DutyCycle=0.3, Delay=0, DataType=10
+   C5               Capacitor            pos=(415, 275)   dir=down  flip=on  C=200e-6, v_init=0
+   D5               Diode                pos=(305, 265)   dir=down  flip=off Vf=0, Ron=0.01, thermal=, Rth=0, T_init=0
+   D6               Diode                pos=(385, 240)   dir=right flip=on  Vf=0, Ron=0, thermal=, Rth=0, T_init=0
+   C6               Capacitor            pos=(255, 240)   dir=right flip=off C=200e-6, v_init=0
+   Scope1           Scope                pos=(175, 210)   dir=up    flip=off 
+   Probe1           PlecsProbe           pos=(95, 210)    dir=right flip=off 
+   Demux1           SignalDemux          pos=(135, 210)   dir=right flip=on  Width=[1 3 3]
+-- 连线
+   Wire   T1:2 -> R1:1  points=[[780, 390], [980, 390], [1035, 390]]
+   Wire   T1:2 -> C1:2  points=[[780, 390], [980, 390]]
+   Wire   T1:2 -> V_dc:2  points=[[780, 390], [625, 390]]
+   Wire   V_dc:1 -> L1:1  points=[[625, 305]]
+   Wire   T1:1 -> L1:2  points=[[780, 305]]
+   Wire   T1:1 -> D1:1  points=[[780, 305]]
+   Wire   T1:1 -> C3:2  points=[[780, 305], [780, 240]]
+   Wire   D2:2 -> C3:1  points=[[870, 240]]
+   Wire   D2:2 -> D3:1  points=[[870, 240]]
+   Wire   D3:2 -> R1:2  points=[[980, 240], [1035, 240]]
+   Wire   D3:2 -> C2:1  points=[[980, 240]]
+   Wire   D1:2 -> C2:2  points=[[870, 305], [980, 305]]
+   Wire   D1:2 -> C1:1  points=[[870, 305], [980, 305]]
+   Wire   D1:2 -> D2:1  points=[[870, 305]]
+   Signal Pulse\nGenerator:1 -> T1:3  points=[]
+   Signal Demux:2 -> Scope:1  points=[]
+   Signal Demux:3 -> Scope:2  points=[]
+   Signal Demux:4 -> Scope:3  points=[]
+   Signal Probe:1 -> Demux:1  points=[]
+   Wire   T2:2 -> R2:1  points=[[215, 390], [415, 390], [470, 390]]
+   Wire   T2:2 -> C4:2  points=[[215, 390], [415, 390]]
+   Wire   T2:2 -> V_dc1:2  points=[[215, 390], [60, 390]]
+   Wire   V_dc1:1 -> L2:1  points=[[60, 305]]
+   Wire   T2:1 -> L2:2  points=[[215, 305]]
+   Wire   T2:1 -> D4:1  points=[[215, 305]]
+   Wire   T2:1 -> C6:2  points=[[215, 305], [215, 240]]
+   Wire   D5:2 -> C6:1  points=[[305, 240]]
+   Wire   D5:2 -> D6:1  points=[[305, 240]]
+   Wire   D6:2 -> R2:2  points=[[415, 240], [470, 240]]
+   Wire   D6:2 -> C5:1  points=[[415, 240]]
+   Wire   D4:2 -> C5:2  points=[[305, 305], [415, 305]]
+   Wire   D4:2 -> C4:1  points=[[305, 305], [415, 305]]
+   Wire   D4:2 -> D5:1  points=[[305, 305]]
+   Signal Pulse\nGenerator1:1 -> T2:3  points=[]
+   Signal Demux1:2 -> Scope1:1  points=[]
+   Signal Demux1:3 -> Scope1:2  points=[]
+   Signal Demux1:4 -> Scope1:3  points=[]
+   Signal Probe1:1 -> Demux1:1  points=[]
+-- 电气网络
+    1: C1:1, C2:2, D1:2, D2:1
+    2: C1:2, R1:1, T1:2, V_dc:2
+    3: C3:2, D1:1, L1:2, T1:1
+    4: C4:1, C5:2, D4:2, D5:1
+    5: C4:2, R2:1, T2:2, V_dc1:2
+    6: C6:2, D4:1, L2:2, T2:1
+    7: C2:1, D3:2, R1:2
+    8: C3:1, D2:2, D3:1
+    9: C5:1, D6:2, R2:2
+   10: C6:1, D5:2, D6:1
+   11: L1:1, V_dc:1
+   12: L2:1, V_dc1:1
+-- 端子证据
+   V_dc             DCVoltageSource      V_dc(DCVoltageSource)：可用端子 1, 2（同类型元件 DCVoltageSource 在已有连线里出现过端子 [1, 2]）
+   D1               Diode                D1(Diode)：可用端子 1, 2（同类型元件 Diode 在已有连线里出现过端子 [1, 2]）
+   T1               Mosfet               T1(Mosfet)：可用端子 1, 2, 3（同类型元件 Mosfet 在已有连线里出现过端子 [1, 2, 3]）
+   L1               Inductor             L1(Inductor)：可用端子 1, 2（同类型元件 Inductor 在已有连线里出现过端子 [1, 2]）
+   R1               Resistor             R1(Resistor)：可用端子 1, 2（同类型元件 Resistor 在已有连线里出现过端子 [1, 2]）
+   C1               Capacitor            C1(Capacitor)：可用端子 1, 2（同类型元件 Capacitor 在已有连线里出现过端子 [1, 2]）
+   Pulse\nGenerator PulseGenerator       Pulse\nGenerator(PulseGenerator)：可用端子 1（同类型元件 PulseGenerator 在已有连线里出现过端子 [1]）
+   C2               Capacitor            C2(Capacitor)：可用端子 1, 2（同类型元件 Capacitor 在已有连线里出现过端子 [1, 2]）
+   D2               Diode                D2(Diode)：可用端子 1, 2（同类型元件 Diode 在已有连线里出现过端子 [1, 2]）
+   D3               Diode                D3(Diode)：可用端子 1, 2（同类型元件 Diode 在已有连线里出现过端子 [1, 2]）
+   C3               Capacitor            C3(Capacitor)：可用端子 1, 2（同类型元件 Capacitor 在已有连线里出现过端子 [1, 2]）
+   Scope            Scope                Scope(Scope)：可用端子 1, 2, 3（同类型元件 Scope 在已有连线里出现过端子 [1, 2, 3]）
+   Probe            PlecsProbe           Probe(PlecsProbe)：可用端子 1（同类型元件 PlecsProbe 在已有连线里出现过端子 [1]）
+   Demux            SignalDemux          Demux(SignalDemux)：可用端子 1, 2, 3, 4（同类型元件 SignalDemux 在已有连线里出现过端子 [1, 2, 3, 4]）
+   V_dc1            DCVoltageSource      V_dc1(DCVoltageSource)：可用端子 1, 2（同类型元件 DCVoltageSource 在已有连线里出现过端子 [1, 2]）
+   D4               Diode                D4(Diode)：可用端子 1, 2（同类型元件 Diode 在已有连线里出现过端子 [1, 2]）
+   T2               Mosfet               T2(Mosfet)：可用端子 1, 2, 3（同类型元件 Mosfet 在已有连线里出现过端子 [1, 2, 3]）
+   L2               Inductor             L2(Inductor)：可用端子 1, 2（同类型元件 Inductor 在已有连线里出现过端子 [1, 2]）
+   R2               Resistor             R2(Resistor)：可用端子 1, 2（同类型元件 Resistor 在已有连线里出现过端子 [1, 2]）
+   C4               Capacitor            C4(Capacitor)：可用端子 1, 2（同类型元件 Capacitor 在已有连线里出现过端子 [1, 2]）
+   Pulse\nGenerator1 PulseGenerator       Pulse\nGenerator1(PulseGenerator)：可用端子 1（同类型元件 PulseGenerator 在已有连线里出现过端子 [1]）
+   C5               Capacitor            C5(Capacitor)：可用端子 1, 2（同类型元件 Capacitor 在已有连线里出现过端子 [1, 2]）
+   D5               Diode                D5(Diode)：可用端子 1, 2（同类型元件 Diode 在已有连线里出现过端子 [1, 2]）
+   D6               Diode                D6(Diode)：可用端子 1, 2（同类型元件 Diode 在已有连线里出现过端子 [1, 2]）
+   C6               Capacitor            C6(Capacitor)：可用端子 1, 2（同类型元件 Capacitor 在已有连线里出现过端子 [1, 2]）
+   Scope1           Scope                Scope1(Scope)：可用端子 1, 2, 3（同类型元件 Scope 在已有连线里出现过端子 [1, 2, 3]）
+   Probe1           PlecsProbe           Probe1(PlecsProbe)：可用端子 1（同类型元件 PlecsProbe 在已有连线里出现过端子 [1]）
+   Demux1           SignalDemux          Demux1(SignalDemux)：可用端子 1, 2, 3, 4（同类型元件 SignalDemux 在已有连线里出现过端子 [1, 2, 3, 4]）

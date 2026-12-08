@@ -1,0 +1,15 @@
+{
+  "manufacturer": "TORCH(火炬)",
+  "manufacturerId": "CC0805X7R25V475KN",
+  "supplier": "LCSC",
+  "supplierId": "C54916811",
+  "customAttributes": {
+    "Value": "4.7uF",
+    "LCSC Part Name": "4.7uF ±10% 25V",
+    "Description": "容值:4.7uF;精度:±10%;额定电压:25V;温度系数:X7R;",
+    "Tolerance": "±10%",
+    "Voltage Rating": "25V",
+    "Temperature Coefficient": "X7R",
+    "Datasheet": "https://www.lcsc.com/product-detail/C54916811.html"
+  }
+}

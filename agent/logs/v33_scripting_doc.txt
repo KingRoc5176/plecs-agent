@@ -1,0 +1,751 @@
+﻿候选页面: [('cscript.html', 'C-Script'), ('cscripts.html', 'C-Scripts'), ('scripting.html', 'Simulation Scripts'), ('diff_kind_simulation_script.png', 'diff_kind_simulation_script.png'), ('SimulationScriptDlg.png', 'SimulationScriptDlg.png'), ('cscript-181.svg', 'cscript-181.svg'), ('simulation_script-135.svg', 'simulation_script-135.svg')]
+########################################################################
+PAGE: cscript.html | C-Script | 行数 149
+C-Script
+PLECS 4.7 Documentation
+C-Script
+Purpose
+Execute custom C code
+Library
+Control / Functions & Tables
+Description
+The C-Script block allows for custom functionality to be implemented in the C
+programming language. For a detailed description of C-Scripts see chapter
+C-Scripts
+.
+The C-Script dialog consists of two tabbed panes that are described
+below.
+Setup
+Number of inputs, outputs
+A positive integer or a vector of positive integers. If
+you enter a scalar, the block will have one input or output terminal, and the
+scalar value determines the signal width. If you enter a vector, the number of
+elements determines the number of input or output terminals, and the elements
+in the vector determine the signal width of the corresponding terminal. The first
+input or output terminal is marked with a dot.
+For dynamic sizing set the width of one or more input terminals to
+-1
+; the
+width will then be determined at simulation start depending on the number of
+elements in the signal that is connected to the input port. All occurrences of
+-1
+in the input and output widths and any other data vector will be expanded to
+the same width.
+Number of cont. states, disc. states, zero-crossings
+A  positive  or  zero  integer
+specifying the sizes of the different data vectors (i.e. continuous and discrete
+state variables, and zero-crossing signals) that the C-Script registers with the
+solver.
+Sample time
+A scalar or an
+matrix specifying the block sample time(s).
+The table below lists the valid parameter values for the different sample time
+types. For a detailed description of the sample time types see
+Sample Time
+.
+Type
+Value
+Continuous
+[0, 0]
+or
+0
+Semi-Continuous
+[0, -1]
+Discrete-Periodic
+[
+T
+p
+,
+T
+o
+]
+or
+T
+p
+T
+p
+: Sample period,
+T
+p
+> 0
+T
+o
+: Sample offset, 0 ≤
+T
+o
+<
+T
+p
+Discrete-Variable
+[-2, 0]
+or
+-2
+Direct feedthrough
+A vector of zeros and ones specifying the direct feedthrough
+flags for the input signals. An input signal has direct feedthrough if you need to
+access the current input signal value during the output function call. This has
+an influence on the block sorting order and the occurrence of algebraic loops
+(see
+Block Sorting
+).
+If the C-Script block has one input terminal, a flag in the vector is applied to
+the corresponding element of the input signal vector; if the block has multiple
+input  terminals,  a  flag  is  applied  to  the  whole  signal  of  the  corresponding
+terminal. You can also specify a single scalar, which applies to all signals of all
+input terminals.
+Language standard
+The language standard used by the compiler. Possible values
+are
+C90
+,
+C99
+and
+C11
+. The default is
+C99
+.
+Enable GNU extensions
+If  this  box  is  checked,  the  compiler  enables  GNU  C
+language features not found in ISO standard C. These extensions are disabled by
+default. For backward compatibility, the extensions are enabled in models saved
+with PLECS 4.0 or older in C-Script blocks using the C99 language standard.
+Enable runtime checks
+If this box is checked, protective code is added to guard
+against access violations when working with block data (i.e. signal values, states,
+zero-crossing signals etc.). The C-Script function calls are also wrapped with
+protective code to prevent you from violating solver policies such as accessing
+input signals in the output function without enabling direct feedthrough.
+It is strongly recommended to leave the runtime checks enabled.
+Parameters
+A comma-separated list of expressions that are passed as external
+parameters  into  the  C  functions.  The  expressions  can  reference  workspace
+variables and must evaluate to scalars, vectors, matrices, 3d-arrays or strings.
+Code
+The
+Code
+pane consists of a combobox for selecting a particular code section and a
+text editor that lets you edit the currently selected code section. For details on the
+individual sections see
+C-Script Functions
+. The different macros that you need to use
+in order to access block data such as input/output signals and states are listed in
+C-Script Macros
+.
+If you have made changes to the C code, it will be compiled when you click on
+Apply
+or
+OK
+. Any errors or warnings that occur during compilation are listed in a
+diagnostic window. Small badges next to the line numbers indicate the problematic
+code lines. If you move the mouse cursor near such a badge, a tooltip with the
+diagnostics for that line will appear.
+A "Find" dialog for finding and optionally replacing certain text is available from
+the context menu or by pressing Ctrl-F. The dialog has an option to search the
+current code section only ("This section") or all code sections of the C-Script ("All
+sections").
+Probe Signals
+Input
+The
+th input signal.
+Output
+The
+th output signal.
+########################################################################
+PAGE: cscripts.html | C-Scripts | 行数 994
+C-Scripts
+PLECS 4.7 Documentation
+C-Scripts
+How C-Scripts Work
+C-Script Examples
+C-Script Macros
+C-Scripts provide a powerful and comfortable mechanism for implementing
+custom control blocks in the C programming language. They enable you to
+interact with the solver engine on a level very similar to that of built-in
+blocks.
+Typical applications where C-Scripts are useful include:
+Implementing complex non-linear and/or piecewise functions. These would
+otherwise need to be modeled with complex block diagrams that are hard
+to read and maintain.
+Implementing  modulators  or  pulse  generators  that  require  exact  but
+flexible time step control.
+Incorporating external C code, e.g. for a DSP controller, into a simulation
+model.
+There is no need to manually compile any code or even to install a compiler. A
+built-in compiler translates your C code on-the-fly to native machine code and links
+it dynamically into PLECS.
+A detailed description of how C-Scripts work is given in the following section. For
+a quick start you can also have a look at the C-Script examples further
+below.
+How C-Scripts Work
+Since C-Scripts interact so closely with the solver engine, a good understanding of
+how a dynamic system solver works is advantageous. This is described in detail in the
+chapter
+How PLECS Works
+.
+C-Script Functions
+A C-Script block, like any other control block, can be described as a mathematical
+(sub-)system having a set of inputs
+, outputs
+and state variables
+,
+that
+are related to each other by a set of equations:
+A C-Script block has an individual code section for each of these functions and
+two additional sections for code to be executed at the start and termination of a
+simulation. The C code that you enter in these sections is automatically wrapped into
+C functions; the actual function interface is hidden to allow for future extensions.
+You can access block variables such as inputs, outputs and states by means of
+special macros that are described further below. The solver calls these C
+functions as required during the different stages of a simulation (see
+Model
+Execution
+).
+Start Function
+The start function is called at the beginning of a simulation. If the C-Script has
+continuous or discrete state variables, they should be initialized here using the
+macros
+ContState(i)
+and
+DiscState(i)
+.
+Output Function
+The output function is called during major and minor time steps in order to update
+the output signals of the block. The block inputs and outputs and the current time
+can be accessed with the macros
+InputSignal(i, j)
+,
+OutputSignal(i, j)
+and
+CurrentTime
+.
+If you need to access any input signal during the output function call, you must
+check the
+Input has direct feedthrough
+box on the
+Setup
+pane of the C-Script
+dialog. This flag influences the block execution order and the occurrence of algebraic
+loops (see
+Block Sorting
+).
+In general, output signals should be
+continuous and smooth
+during minor time
+steps;
+discontinuities or sharp bends
+should only occur during major time
+steps. Whether or not the call is made for a major time step can be inquired
+with the
+IsMajorStep
+macro. For details see
+"Modeling Discontinuities"
+below.
+Note
+It is not safe to make any assumptions about the progression of time
+between calls to the output function. The output function may be called
+multiple times during the same major time step, and the time may jump back
+and forth between function calls during minor time steps. Code that should
+execute exactly
+once
+per major time step should be placed in the
+update
+function
+.
+Update Function
+If the block has discrete state variables, the update function is called once during a
+major time step after the output functions of all blocks have been processed. During
+this call, the discrete state variables should be updated using the
+DiscState
+macro.
+Derivative Function
+If the block has continuous state variables, the derivative function is called during the
+integration loop
+of the solver. During this call, the continuous state derivatives should
+be updated using the
+ContDeriv
+macro.
+Derivatives should be
+continuous and smooth
+during minor time steps;
+discontinuities or sharp bends
+should only occur during major time steps. For details
+see
+"Modeling Discontinuities"
+below.
+Terminate Function
+The terminate function is called at the end of a simulation - regardless of whether
+the simulation stop time has been reached, the simulation has been stopped
+interactively, or an error has occurred. Use this function to free any resources that
+you may have allocated during the start function (e.g. file handles, memory
+etc.).
+Store Custom State Function
+This function is called at the end of a simulation before the terminate function. Use
+this function to store any custom values which are needed to restore the state of the
+C-Script. Continuous and discrete states are automatically stored. Use the macros
+WriteCustomStateDouble
+,
+WriteCustomStateInt
+and
+WriteCustomStateData
+to
+serialize your data.
+Restore Custom State Function
+This function is called after the start function and before the first call of the output
+function. The continuous and discrete states have already been restored at this point.
+Use this function to initialize your block with a previously stored custom
+state. Use the macros
+ReadCustomStateDouble
+,
+ReadCustomStateInt
+and
+ReadCustomStateData
+to deserialize your data and
+SetErrorMessage
+to report any
+issues to the user during restoring.
+Code Declarations
+This code section is used for global declarations and definitions (that is, global in the
+scope of the C-Script block). This is the place to include standard library headers
+(e.g.
+math.h
+or
+stdio.h
+) and to define macros, static variables and helper functions
+that you want to use in the C-Script functions.
+You can also include external source files. The directory containing the model file
+is automatically added to the included search path, so you can specify the source file
+path relative to the model file.
+Modeling Discontinuities
+If 
+########################################################################
+PAGE: scripting.html | Simulation Scripts | 行数 1557
+Simulation Scripts
+PLECS 4.7 Documentation
+Simulation Scripts
+Simulation Scripts in PLECS Standalone
+RPC Interface
+in PLECS Standalone
+Scripted Simulation and Analysis Options
+Command
+Line Interface in PLECS Blockset
+Running simulations from a script allows you to perform automated tasks such as
+examining the effect of varying parameters or post-processing the simulation results
+to extract relevant information.
+PLECS Standalone offers two different scripting methods:
+Simulation scripts written in Octave can be executed directly in PLECS
+Standalone.  This  is  described  in  section
+Simulation  Scripts  in  PLECS
+Standalone
+.
+PLECS offers an RPC interface that allows any other program that can
+send XML-RPC or JSON-RPC requests to control PLECS. Many scripting
+languages support XML-RPC or JSON-RPC out of the box, for example
+Python or Ruby. Other scripting language extensions for XML-RPC or
+JSON-RPC support are available for free on the internet. This is described
+in section
+RPC Interface in PLECS Standalone
+.
+In PLECS Blockset, scripts are written and executed in the MATLAB
+environment. Simulink offers a scripting interface to modify parameters and run
+simulations from a script. A detailed description of the Simulink scripting options is
+out of the scope of this manual, please refer to the documentation for Simulink
+instead. PLECS Blockset offers additional commands to control the parameters of
+PLECS Circuits. They are described in section
+Command Line Interface in PLECS
+Blockset
+.
+Simulation Scripts in PLECS Standalone
+Simulation scripts are managed in the Simulation Scripts dialog shown below. To
+open the dialog, select
+Simulation scripts...
+from the
+Simulation
+menu of the
+schematic editor.
+The left hand side of the dialog window shows a list of the scripts that are
+currently configured for the model. To add a new script, click the button marked
++
+below the list. To remove the currently selected script, click on the button marked
+-
+.
+You can reorder the scripts by clicking and dragging an entry up and down in the
+list.
+The right hand side of the dialog window shows the script in an editor window.
+Each script must have a unique
+Description
+.
+The button
+Run
+/
+Stop
+starts the currently selected script or aborts the script
+that is currently running.
+To make changes to the script without running it, press the
+Accept
+button. The
+Revert
+button takes back any changes that have been made after the
+Accept
+or
+Run
+button was pressed.
+PLECS Standalone uses GNU Octave to execute simulation scripts. The Octave
+language is very similar to MATLAB. A full syntax description of the Octave
+scripting language is available in the
+Octave documentation
+.
+Any console output generated by Octave will appear in the
+Octave Console
+window, which you can open by choosing
+Show Console
+from the
+Window
+menu.
+Overview of PLECS Scripting Extensions
+In addition to generic Octave commands you can use the following commands to
+control PLECS from within a simulation script.
+Clearing the Octave Console
+The command
+plecs('clc')
+clears the console window. Note that the native Octave commands
+clc
+and
+home
+do not
+have any effect on the console window.
+Reading and Setting Component Parameters
+The command
+plecs('get',
+'
+componentPath
+')
+plecs('get',
+'
+componentPath
+',
+'
+parameter
+')
+returns the value of
+parameter
+of the PLECS component indicated by the
+componentPath
+as
+a string. If
+parameter
+is omitted, a struct array with all available parameters is
+returned.
+plecs('set',
+'
+componentPath
+',
+'
+parameter
+',
+'
+value
+')
+sets the value of
+parameter
+of the PLECS component indicated by the
+componentPath
+to
+value
+.
+The special parameter
+'CurrentComponent'
+can be used to query the path of the
+current component as defined above. The component path has to be an empty
+string:
+plecs('get',
+'',
+'CurrentComponent')
+The special parameter
+'CurrentCircuit'
+can be used to query the name of the
+model that is currently executed. It cannot be queried interactively from the console.
+The component path has to be an empty string:
+plecs('get',
+'',
+'CurrentCircuit')
+This command is useful for constructing a component path that does not depend on the
+model name.
+A leading dot (
+.
+) in the component path is substituted with the current
+component or model as described in
+Path Substitution
+.
+Handling of Errors and Warnings in Initialization Commands
+During the execution of model or mask initialization commands, error messages
+issued with the Octave command
+error
+are caught by PLECS and shown in the
+Diagnostics window. To show a warning message in the Diagnostics window, use the
+command
+plecs('warning', '
+warning message
+')
+Note that the native Octave command
+warning
+will only print the warning message to
+the Octave console.
+Handling of Traces in Scopes
+plecs('scope',
+'
+scopePath
+',
+'HoldTrace')
+plecs('scope',
+'
+scopePath
+',
+'HoldTrace',
+'
+traceName
+')
+saves the values of the last simulation to a new trace in the scope indicated by the
+scopePath
+. If given and unique,
+traceName
+is used as the name for the new trace,
+otherwise a default name is assigned. In both cases the method returns the name
+given to the trace.
+plecs('scope',
+'
+scopePath
+',
+'RemoveTrace',
+'
+traceName
+')
+removes the trace named
+traceName
+from the scope indicated by the
+scopePath
+.
+plecs('scope',
+'
+scopePath
+',
+'ClearTraces')
+clears all traces in the scope indicated by the
+scopePath
+.
+plecs('scope',
+'
+scopePath
+',
+'SaveTraces',
+'
+ﬁleName
+')
+saves the trace data of the scope at
+scopePath
+to the file
+ﬁleName
+for later reference. If
+ﬁleName
+is not an absolute path, it is interpreted relative to the model file that
+contains the scope.
+plecs('scope',
+'
+scopePath
+',
+'LoadTraces',
+'
+ﬁleName
+')
+loads the trace data from the file
+ﬁleName
+into the scope at
+scopePath
+. If
+ﬁleName
+is not
+an absolute path, it is interpreted relative to the model file that contains the
+scope.
+The
+scopePath
+is the path to the scope within the model including the model
+name, e.g.
+'DTC/Mechanical'
+. To access Bode plots from the
+########################################################################
+PAGE: diff_kind_simulation_script.png | diff_kind_simulation_script.png | 行数 15
+�PNG
+
+   
+IHDR         (-S   sRGB��,   	pHYs  
+  
+ ��  )PLTE   wxxwxxwxxwxxwxxvww������������vwwuvv��������ު��������stt�����鶶�TTTooo000���rss������JJJ���������pqq���\\\ABB���������������������opp������YYY
+SSS���������mnn�����������Ơ��+++eeekll���������mnn???���ijj���XXXccc���sss���ghh��ˮ��{{{]]]iii������eff������^__�����ݹ��^__XYYXYYXYYXYYYZZƁ��   ctRNS J���:����������������������������������������������������������������������������������������P���>�I   �IDATx�c`� �L�p��
+`c�N.n� /������
+�����KHJI���
+dd��������d�ʢ**�j��Z�:��@=9}}C#cS33s=���%�����������P����\\���
+��
+�Ξ^�>ƾ����@?
+�������P.?�@X��������
+DFE�BL,P .>�0= {@#
+ǽp    IEND�B`�
+########################################################################
+PAGE: SimulationScriptDlg.png | SimulationScriptDlg.png | 行数 331
+�PNG
+
+   
+IHDR  "  *   �m��   	pHYs  
+  
+��~�   	vpAg  �  � �pfa  S�IDATx��}\�U��?S�����j̠����� :C��Cj5c+Rd���K�La��i��I�Θ��Di�:��
+0B���e���6�?�y�{��a��/_���>�:�9��\�:�s8��A�H�|�W &N��ۚAC�-[� �sq����և ����m� ��̯�/����~��p8�/ 8�/w���0��,��%�_XF�8V�U{j��cO
+V}�3�]
+�oN��k�������Z�T�ӭc�Z��0��T�uv�u�7�
+5ش�����!���?��2��]0~'o� �� ��� b��l��#��Ɗ�RiHf� �p�����
+~���
+�c��U�����GF7oqj�wnW]����Z� U��w� S�|�pZ@K�4����ř�\�1�x��޶9o^q�d�d��e�o}�$A��v_�fuJ,.
+[��_jzs�m4TM�;��qC�����ɓ��-���+���������û��p�_.�S[�j�J8�6_
+�#k�}!� �����A9K9��+��8637�t��7ߔ2o�#���7��~��O����Řsf�GдXx��G���Ԕ�����$�i�4sG���'r�z�d �
+���������I����'�z����bp$7k�Q�aÞ�0�UKY�ݲ�K�' �@��_�P���yu�D�x����)Od)�G~Wvoq'D+:6MD{wK�(����%G�
+B���ٸ/��\��l�t���);�>�
+ؚ3u�����u/ט�O\U3X �bu�3� �
+��,
+/l���u�)N�އ�����v�8=�k��� -~�?
+ �}�؆�;�7��ݗ�
+{q��1�/�>V=+�Z���Ё5p
+��K��x�ͳ�
+y�Ps����� w�*	6�I��u�ة�?M4J�
+���5 p���	s�_ztmA�{ߊH(�H(H��:� ��tF�fu �P'�ו�>��z>.7,��i��w�ݺ/i�]�犙OԛϏ����_\���,u�l����Z�{�J���`c�м�0 hkX�l�=˶ݳl�{�"()a�1���v�x�Ѫk@��h�YYR�%p��UQh�|
+��
+
+//�/\;~�:p�N��
+��;nÝ�Qc�͗-�wN��(���y����c�䤌Bഷ	�P~(��	w�a��g�o�g�y���}��3�F��p�	����-1Y���~����~���fN��
+p�-�0�N���_~���Ư��z��������= | ��`����  a�
+E�=  ����p��/]4�V��k灻 �
+���~ �|�)�X��q�|�n�e���e���k-�Y���W-���Ȝ��^(�� �y��cw
+�;u
+
+�-v�����Q��
+;�N���ka3�w�|,�K�}d���@ ��BC���湴|{8z$p�٧� �ate��g�a13�}��u�Ѝ�
+SW��ϵ
+�u�L���t�M
+���������7�%=�0�K ��t�`BX���zElj�#���^�[��r�����_q:�Y}���5e����ۉ��݇ōso�L�.:�a
+ �G�}8q�9G	�?������d
+c���ػ
+V\Z����ԯ�~�;歷j?�;u���g��4�,��ך �e��
+����=���0�u��|56禵p �,ϛz����}�Z/��0����f
+�L{x �'
+�B �Fq�у�
+nt���r�!cX-ӄP�ù=�ۋ�=���;'��؉ ��4��C���+/�4�{8^  ��	�H�2{
+t��8w}�߅��B�;�N �]kF�߾�GFujk���M�Ȩ�#�y�h��:�;ES��ҵ|{@�0r�
+�s���km��"��X����� �~���������{��#����gN����V��
+���y�������| ����&���=zv����O��x���UOu��ji3h��_.�OXe|����
+C�R>��ۓK��+[u�DG�/ޚ���������
+�,m͝]��l h?�W�E��ރ�����k����x��إ�W v��_��w����-�|k�a�3+�"	 :>�P�=��;K�W���_�6ũ�p*
+�z�����˟1���=w����Q-h���W�E�_8;e��)WۿeW��+Gb�$����O�f/�-	�禛.����U�����o�c�H|w��B�����p,����"�yk�3 �减
+<>��7N�.]��
+�� ��������N�ۋAX`�83i�Q56L�r�#O��3'�����}����97�b
+��|���s�������1L7��9�ֽ�o>II�i��=�� �Y�'�4��֙�u��~ڝn���:s����P[[�l6�l�Ʉ8�f�4�
+�$��q8�
+�v}n
+�L�A�`��.2N�ۤ�Nm�l��&!��4p ���ŏM?�$��'66��h�L� �.�;.�
+9%A���f������!b�����7CAx23A�!3CAx23A�!3CAx23A�!3CAx23A�!3CAx23A�!3CAx�vh��ÇM�69y��C�N�9��o.P[[��2�:�җ�����F'���[_Λ����vI}���P���4}
+ے�*��A�ؠ��
+�9�q��Y����v���s2 J�����Ȣ����ݨ
+�(i���g������@sI��#7$��1S�����t��R�� V�J����K�I��
+�_���Jγ�[���0Y��Ky �%����=g���#g	�� ��깷�r�h��ٖ�W��.
+�7����� �{���ܽ�q��H���`����g�l���,��O�;�5y��fL6ư
+��FYEv|מd�����]+��:�B,�T�4����>/1UU�T7	���]ʂ ����̽�
+��U�	cl�9�c5q���q����+X;B�6���MU���Lk�AA(\$��%�\���M+�W�"l�ʡ�t��8FAK$�>
+9kE�u�"Q!��ܻ=R:Ð_s���ջFx�z����Mjw�0,� �撊��KLE~�*5�^b**+�g�8
+e�����
+��4 ܳA�8{K�O
+��O�ݛ�'���������dW��M�
+�
+DH6
+/����+ޛ۠ʵ/�Ik��F�e�
+8�4Z�X
+��]
+��ji4��a��9^F��#�ȣ��:����$��,D� ��Q��r�WyE��Ǟ]�m�B��
+�2��gf���x7h3Ff�
+���a�;�.�t��?=�/2^��z���n�$z�Cwoj��j��
+��ř�
+/���:L�
+b�y
+�w��̿�2�
+��k�	�KuBۯ,q�B42��A}�f&(z�f� ������ `e��I� �ś׳�j|U�*  ��F�TϬ�#Ff?�/\$(�������8��/!��U�9i���a�UX?�z
+Z�	���nA����f�!M��%:�� ��1�f��z�6�{ID�!o���c��}43tL$A�
+}13C��{� �����|�ѭ��/
+��}0���4�:׌�g�
+�,P}�IL
+G��U@�@��0��� sܴ6c�0�!���i��Q}�
+�:��*����1�S��Z!H:�ķS��2�
+a���S��(�U�8�˨F�
+����h��T����W`��OP}��)
+�e �4��Y�b��:$�l���ȷ�i�7Ca��
+��j�v �����y3A���KglM� r����*&ӏK_r�d�q ���賰����A�A�,�[�ˤY�z�
+5��'��D��٨���=}c�5\{QZO��X^�W����AwI�� ����f�/�7+Q��1ig�sŴ��1��Ƥ�
+�"
+XFCL7�ua�i�@_����(�;�,w
+���	�y�����-^P��$q���h=���e���:/�u�m
+ ���,���ŝ��:7��B
+a��c�P��Q�[�����	��ް�`����陾Ț��)v'a��{6�����&��SW���K'M�)��3!S7.{���͍_��!���	��0
+��� p>k����=
+ ����⹰����mc� ��L��mF�'��T#r�׍W
++o�
+`�΍]+�KpJy[=��n�(LڹѾ����asy�洳 �tY�+\+���'�Ӛ��X�ޞ J}�9�d{�M
+p/mdsy�h�_Ǵ���L�c�����f+!����:7�ޝ�q��m%b�n[	�ox�
+g� 澒�Y>���?Lz��u���}�q/.?�@U�^f�Vy^���O'}��xN�.?�9r�N}dC���ɺ�O�.e�b:&�
+��Bf+�'}���r^��e�j��Q~�+Ol����΍]+�&�_^6��|�K���ɞ{wI��`r/�ʼ+v���۹���40���
+K�])���'gmM�Vc���' v�u�����S���D�gU�o��ZC�eh����E���A8	y3�øl�����:��]R��� �T�Z�{�A�ѡ	h=�a㕯�n�l�[ڽV���W2A��������ݎ���n��
+ �K�7s;�O��X�~v(λKy��[�8~���3~�Υg�3Z^��L羲L�x�%��ŌXj������:��X$�C��ⷽ�4����xa�y�O`�/�����
+Hl�ֈ�w�
+3Ol���?��6������_�oL��W&�W�LDL2r��w[�w5 �>�q�S��'w;.edO���t��	���r�㌮l6�K��|҄P�Ur-#{X��=l���O���>`g�o
+9;Ahwhu���6Sj��d��9#[�l�_y��}�O�� &>�W_�,]�� �$��D�&��
+����u.N쐞TLw�r���3���. ����)ݶr��ٸ�-kl�'�U|�� ܈d]���RHO*f?��f�s�-�x[� ��7�� Bf� �� df� Bf���X��r�\��
+ھIPJ8
+�Di�n��Y4�Q�L�i,�����E����c�̢�2Y�{@fu7��X��ɳNʽ�?�5vTj)9��r� N�d�:��#�&�df|펧%j�Z���qy��FIX��F���t�K��˨���
+�GY�)��������]XK�ɧY~��/�v��[fuw�w�h;b�'uT�Gx_`�:�*����-r�_�2�oMa� ��Ã-�23�ẃk��s�)�e�a�O8
+�D)�6s �w
+S
+�̓C�v��$��=���z�Z���'��M% �O3i�=��͝�����Z`�Dl2]kMa�X�o��h,���Cf�W���rW�٪LX��FA���*QE�Z�T
+�@#�A���t:D���eh��Ⱉ��:�4
+��B��t:�T%�oi��H%U3:��"�o�2��6�(�R
+��
+��a��Ɲ
+[JN>��ڎmG�G�]�rc^�GKI�GI1Z�@;� �b���-*Ӈ�
+oW���&w�̞�
+~aֲ�_��}Ѵe���m��EgZ�
+8��
+Zy
+{ [-����W���>���j{UǪ�U�֠�#�ж��
+��`�Dl2]lMa���I��� ��n�ٱ�����w��X���B�Ĺ
+Bk�Sz����+���`YnW�>���Zn�!�䶖���z|
+��Ú�2�gr�qEp(Z43�=�Gn��&��1
+ �DR
+�
+�,Uj)�W6��
+�q�;U��X
+����7�{���}	`�j.�������f��
+�>?��rL��Ea���ى�˨3:2r�;f������Џs�
+1ZE� ���/l|O�����YK�P�b���=����:������4tΌ�
+L7oA��~t���"[af�պ�a���UW���\�d�)J	'Z�1�',�1��.�M��
+,�m��O�f����a�ŉ�
+���J��H�n��50�w��E�e�|��f�ջ�6*�- ж`U��2�ג3UgW%�]p��
+�IDE}}=�t4L�L���'��p�a9؎i)�"k�yGo
+��
+:���Ф��En
+�][`�
+�۸R-t�	1T!33H��t���l��&�Y��H���z�B������PK��b�̗-�
+8��'VĈY��a}�O?��VVʣ�:22�P�&͆#�h��>s`�T䢁_�	];��cNۂU]g�k�9
+�
+J	�ñ~��N=!�.��
+G���!���*�2�A�
+A�A��A
+��
+A�A��A
+�̌��ݱ��]�C�m=� ��ߤ&'�P����V� �����EjrV�k��=� �ǡ��� 5Gwc�n�n ��c���g
+########################################################################
+PAGE: cscript-181.svg | cscript-181.svg | 行数 0
+
+########################################################################
+PAGE: simulation_script-135.svg | simulation_script-135.svg | 行数 0
+

@@ -1,0 +1,57 @@
+﻿{
+  "id": "req_990",
+  "type": "response",
+  "version": "v1",
+  "windowId": "29cef377-137d-434a-939f-a3f3ffefd742",
+  "createdAt": "2026-11-16T05:17:30.4808908Z",
+  "ok": true,
+  "result": {
+    "components": [
+      {
+        "description": "鏁伴噺:1涓狽娌熼亾;婕忔簮鐢靛帇(Vdss):600V;杩炵画婕忔瀬鐢垫祦(Id):21mA;瀵奸€氱數闃?RDS(on)):600惟@4.5V;鑰楁暎鍔熺巼(Pd):500mW;闃堝€肩數鍘?Vgs(th)):2.6V;",
+        "footprintName": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-TL",
+        "lcsc": "C3280103",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "manufacturer": "RECTRON(涓芥)",
+        "manufacturerId": "BSS127",
+        "name": "BSS127",
+        "score": 3,
+        "symbolName": "BSS127",
+        "uuid": "f589efdde57b426b9c8ed4f9f40074e5"
+      },
+      {
+        "description": "鏁伴噺:1涓狽娌熼亾;婕忔簮鐢靛帇(Vdss):600V;杩炵画婕忔瀬鐢垫祦(Id):70mA;瀵奸€氱數闃?RDS(on)):160惟@10V;鑰楁暎鍔熺巼(Pd):1.25W;闃堝€肩數鍘?Vgs(th)):4.5V;",
+        "footprintName": "SOT-23_L2.9-W1.3-P1.90-LS2.4-BR",
+        "lcsc": "C154890",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "manufacturer": "DIODES(缇庡彴)",
+        "manufacturerId": "BSS127S-7",
+        "name": "BSS127S-7",
+        "score": 3,
+        "symbolName": "BSS127S-7",
+        "uuid": "38f7585750994855b09819817f66b87f"
+      }
+    ],
+    "count": 2,
+    "query": "BSS127"
+  },
+  "context": {
+    "projectUuid": "898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "projectName": "鏂拌緟鍔╃數婧愭澘",
+    "documentUuid": "856991b18342f31c",
+    "documentType": "schematic",
+    "tabId": "856991b18342f31c@898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "pageVisibility": "visible"
+  },
+  "mutationContext": {
+    "projectUuid": "898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "projectName": "鏂拌緟鍔╃數婧愭澘",
+    "documentUuid": "856991b18342f31c",
+    "documentType": "schematic",
+    "tabId": "856991b18342f31c@898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "pageVisibility": "visible"
+  },
+  "mutationContextAvailable": true,
+  "seq": 1035,
+  "seqAbandoned": 0
+}

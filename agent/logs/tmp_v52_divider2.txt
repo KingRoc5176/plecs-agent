@@ -1,0 +1,3 @@
+﻿  d=110  FAIL锛歮ethod execution error: Unconnected terminals overlapped by other elements were found in the following schematics:
+  d=150  FAIL锛歮ethod execution error: Unconnected terminals overlapped by other elements were found in the following schematics:
+  d=200  FAIL锛歮ethod execution error: Unconnected terminals overlapped by other elements were found in the following schematics:

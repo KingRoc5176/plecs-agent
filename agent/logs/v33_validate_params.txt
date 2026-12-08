@@ -1,0 +1,9 @@
+﻿[PLECS Agent] 检查仿真数据文件：D:\PLECS\PLECS_AGENT\results\latest_simulation.json
+[PLECS Agent] 已恢复仿真数据：模型 双向DCDC_agent_v3_test，采样点数 159987，通道数 2，保存时间 2026-11-05T18:06:05
+[OK] stop_time_s=0        -> stop_time_s 参数无效：0.0，要求为大于 0 的有限数值（单位：秒）。
+[OK] stop_time_s=-1       -> stop_time_s 参数无效：-1.0，要求为大于 0 的有限数值（单位：秒）。
+[OK] stop_time_s='abc'    -> stop_time_s 参数无效：'abc'，要求为大于 0 的数值（单位：秒）。
+[OK] stop_time_s=inf      -> stop_time_s 参数无效：inf，要求为大于 0 的有限数值（单位：秒）。
+[OK] max_step_s=0         -> max_step_s 参数无效：0.0，要求为大于 0 的有限数值（单位：秒）。
+[OK] max_step_s='x'       -> max_step_s 参数无效：'x'，要求为大于 0 的数值（单位：秒）。
+latest_simulation 是否仍为基准记录： run_20261105_180605_bd72b0

@@ -1,0 +1,47 @@
+﻿{
+  "id": "req_1820",
+  "type": "response",
+  "version": "v1",
+  "windowId": "29cef377-137d-434a-939f-a3f3ffefd742",
+  "createdAt": "2026-11-16T06:09:36.1434447Z",
+  "ok": false,
+  "result": {
+    "geometryGuard": {
+      "findings": [
+        {
+          "type": "pin-exit-direction",
+          "level": "ERROR",
+          "designator": "U1",
+          "primitiveId": "477902572e08029e",
+          "wirePrimitiveId": "proposed-wire",
+          "pins": [
+            "33"
+          ],
+          "message": "pin 33 outward rotation 90° requires its first wire segment to leave outward; segment 0 (480,710)→(450,710) does not",
+          "at": {
+            "x": 480,
+            "y": 710
+          },
+          "segment": [
+            {
+              "x": 480,
+              "y": 710
+            },
+            {
+              "x": 450,
+              "y": 710
+            }
+          ]
+        }
+      ],
+      "mutationApplied": false,
+      "passed": false,
+      "phase": "preflight"
+    }
+  },
+  "error": {
+    "code": "SCHEMATIC_GEOMETRY_INVALID",
+    "message": "schematic geometry guard failed (preflight)",
+    "detail": "Rejected before write: fix source pin exit/wire geometry and replan. pin-exit-direction (U1:33): pin 33 outward rotation 90° requires its first wire segment to leave outward; segment 0 (480,710)→(450,710) does not"
+  }
+}

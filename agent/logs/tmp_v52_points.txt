@@ -1,0 +1,2 @@
+﻿A_orig      load=0 simulate=OK 点数=0 通道=0
+B_nopoints  load=0 simulate=OK 点数=0 通道=0

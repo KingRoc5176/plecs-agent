@@ -1,0 +1,16 @@
+﻿python : Traceback (most recent call last):
+所在位置 行:1 字符: 26
++ ... LECS_AGENT; python -c "from agent.plecs.component_placer import Plecs ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<string>", line 1, in <module>
+    from agent.plecs.component_placer import PlecsDocument; d=PlecsDocument.load(r'D:\PLECS\projects\test1.plecs'); print(len(d.components)); c=d.components[0
+]; print(c.name, c.component_type, c.position); print([a for a in dir(c) if not a.startswith('_')]); print(d.connections()[:3])
+                                                                                                                                                              
+                                                                                                           ~~~~~~~~~~~~~^^
+TypeError: 'list' object is not callable
+33
+FET1 Mosfet (620, 205)
+['as_dict', 'component_type', 'describe', 'direction', 'end_line', 'flipped', 'label_position', 'name', 'parameter', 'parameter_names', 'parameters', 'parameters_dict', 'position', 'raw_lines', 'render', 'rotation', 'show', 'start_line']

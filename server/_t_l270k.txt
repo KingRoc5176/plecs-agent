@@ -1,0 +1,98 @@
+﻿{
+  "id": "req_1138",
+  "type": "response",
+  "version": "v1",
+  "windowId": "29cef377-137d-434a-939f-a3f3ffefd742",
+  "createdAt": "2026-11-16T05:25:23.1051595Z",
+  "ok": true,
+  "result": {
+    "components": [
+      {
+        "description": "电阻类型:厚膜电阻;阻值:270kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;",
+        "footprintName": "R0805",
+        "lcsc": "C137559",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "manufacturer": "YAGEO(国巨)",
+        "manufacturerId": "RC0805FR-07270KL",
+        "name": "RC0805FR-07270KL",
+        "score": 7,
+        "symbolName": "RC0805FR-07270KL",
+        "uuid": "ceca78c02bd94615aa2015e435f4781d",
+        "value": "270kΩ"
+      },
+      {
+        "description": "电阻类型:厚膜电阻;阻值:270kΩ;精度:±1%;功率:100mW;工作电压:50V;温度系数:±100ppm/℃;",
+        "footprintName": "R0603",
+        "lcsc": "C325676",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "manufacturer": "Tyohm(幸亚电阻)",
+        "manufacturerId": "RMC0603270K1%N",
+        "name": "RMC0603270K1%N",
+        "score": 6,
+        "symbolName": "RMC0603270K1%N",
+        "uuid": "b37a7ff5b37549729954799abf98f521",
+        "value": "270kΩ"
+      },
+      {
+        "description": "电阻类型:金属膜电阻;阻值:270kΩ;精度:±1%;功率:3W;温度系数:±200ppm/℃;",
+        "footprintName": "RES-TH_BD5.0-L15.5-P19.50-D0.8",
+        "lcsc": "C714200",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "manufacturer": "华星机电",
+        "manufacturerId": "MF3WS-270KΩ±1%T",
+        "name": "MF3WS-270KΩ±1%T",
+        "score": 6,
+        "symbolName": "MF3WS-270KΩ±1%T",
+        "uuid": "2dd4ea3341284848adad25eb373c6558",
+        "value": "270kΩ"
+      },
+      {
+        "description": "电阻类型:金属膜电阻;阻值:270kΩ;精度:±1%;功率:250mW;温度系数:±100ppm/℃;",
+        "footprintName": "RES-TH_BD2.3-L6.5-P10.50-D0.5",
+        "lcsc": "C119376",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "manufacturer": "CCO(千志电子)",
+        "manufacturerId": "MF1/4W-270KΩ±1% T",
+        "name": "MF1/4W-270KΩ±1% T",
+        "score": 6,
+        "symbolName": "MF1/4W-270KΩ±1% T52",
+        "uuid": "004c5c84f48a4fd8aaed3e1a76760d00",
+        "value": "270kΩ"
+      },
+      {
+        "description": "电阻类型:金属膜电阻;阻值:270kΩ;精度:±1%;功率:250mW;温度系数:±100ppm/℃;",
+        "footprintName": "RES-TH_BD2.7-L6.2-P10.20-D0.4",
+        "lcsc": "C601725",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "manufacturer": "VO(翔胜)",
+        "manufacturerId": "MF1/4W-270K±1%-OT26",
+        "name": "MF1/4W-270K±1%-OT26",
+        "score": 6,
+        "symbolName": "MF1/4W-270K±1%-OT26",
+        "uuid": "b14ade6d47af4b63900c4426e4d9de8b",
+        "value": "270kΩ"
+      }
+    ],
+    "count": 5,
+    "query": "0805 270k 1%"
+  },
+  "context": {
+    "projectUuid": "898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "projectName": "新辅助电源板",
+    "documentUuid": "856991b18342f31c",
+    "documentType": "schematic",
+    "tabId": "856991b18342f31c@898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "pageVisibility": "hidden"
+  },
+  "mutationContext": {
+    "projectUuid": "898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "projectName": "新辅助电源板",
+    "documentUuid": "856991b18342f31c",
+    "documentType": "schematic",
+    "tabId": "856991b18342f31c@898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "pageVisibility": "hidden"
+  },
+  "mutationContextAvailable": true,
+  "seq": 1177,
+  "seqAbandoned": 0
+}

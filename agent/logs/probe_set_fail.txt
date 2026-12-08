@@ -1,0 +1,11 @@
+== 1) 不存在的参数名 ==
+  ERROR: Fault: <Fault -32500: "method execution error: Unknown parameter 'NotAParam'.">
+  R1: [['Name', 'R1'], ['Type', 'Resistor'], ['CommentStatus', 'Active'], ['R', '0.3']]
+== 2) 不存在的元件路径 ==
+  ERROR: Fault: <Fault -32500: "method execution error: Invalid component path: '双向DCDC/NoSuch'.">
+== 3) 非法数值文本（R 受控写入非法串） ==
+  RETURN: 0
+  R1: [['Name', 'R1'], ['Type', 'Resistor'], ['CommentStatus', 'Active'], ['R', 'not-a-number']]
+== 4) 恢复 R1 为 R=0.3 并回读 ==
+  RETURN: 0
+  R1: [['Name', 'R1'], ['Type', 'Resistor'], ['CommentStatus', 'Active'], ['R', '0.3']]

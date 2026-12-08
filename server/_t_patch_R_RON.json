@@ -1,0 +1,13 @@
+{
+  "manufacturer": "YAGEO(国巨)",
+  "manufacturerId": "RC0805FR-07270KL",
+  "supplier": "LCSC",
+  "supplierId": "C137559",
+  "customAttributes": {
+    "Value": "270kΩ",
+    "LCSC Part Name": "270kΩ ±1% 125mW",
+    "Description": "电阻类型:厚膜电阻;阻值:270kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;",
+    "Tolerance": "±1%",
+    "Datasheet": "https://www.lcsc.com/product-detail/C137559.html"
+  }
+}

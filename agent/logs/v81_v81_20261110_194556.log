@@ -1,0 +1,74 @@
+复用调用方已建立的 MCP 通道：4 个工具 → get_component, set_component_parameters, simulate_model, analyze_waveform
+========================================================================
+[1] 模型重载（close → load → get）
+========================================================================
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_V"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_I"})
+  写入前（当前内存）电压环：kp=0.665 ki=6.65 kd=0.0 limit=[0.0, 10.0] aw=none
+  写入前（当前内存）电流环：kp=0.0569675 ki=2.51327 kd=0.0 limit=[-1.0, 1.0] aw=none
+  plecs.close(单相全桥整流_layout) 返回 0
+  plecs.load(D:\PLECS\PLECS_AGENT\results\TEST\单相全桥整流_layout.plecs) 返回 0
+  加载后模型根可读：Name=单相全桥整流_layout, TimeSpan=1.0, MaxStep=1e-3
+  模型根：Name=单相全桥整流_layout TimeSpan=1.0 MaxStep=1e-3 Solver=auto
+========================================================================
+[2] 起始参数由理论计算阶段给出（本步骤暂不写入 PI）
+========================================================================
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_V"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/PID_I"})
+  当前内存参数：电压环 Kp=0.665/Ki=6.65 ｜ 电流环 Kp=0.0569675/Ki=2.51327（将被理论计算值覆盖）
+========================================================================
+[2] 理论 PI 计算（读取模型真实电路参数 → 公式初值）
+========================================================================
+    [MCP] get_component({"component_path": "单相全桥整流_layout/L1"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/R_L1"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/C_dc1"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/C1"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/R_load"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/R_Cdc1"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/Tri"})
+    [MCP] get_component({"component_path": "单相全桥整流_layout/Step"})
+  电感 L = 0.00068 H    来源：单相全桥整流_layout/L1 → L=0.00068
+  电感等效串联电阻 r = 0.02 Ω    来源：单相全桥整流_layout/R_L1 → R=0.02
+  母线电容 C = 0.001 F    来源：单相全桥整流_layout/C_dc1 → C=0.001
+  负载等效电阻 R = 0.258984 Ω    来源：实测等效电阻 R=Vout²/(Vin·|iL|)=0.259 Ω
+  开关频率 fsw = 20000 Hz    来源：单相全桥整流_layout/Tri → f=20000
+  输入侧电压 Vin = 33.94 V    来源：显式指定 Vin=33.94 V
+  工作模式判定：buck_like（依据：实测 Vout=5.996 V 与 Vin=33.94 V（比值 0.1767））
+  其它只读记录：cap_input=4.7e-06，load_alt=0.2
+  公式（电流内环）：Kp_i = 2*pi*fc_i*L/Vout ； Ki_i = Kp_i*r/L
+  公式（电压外环）：Kp_v = 2*pi*fc_v*C ； Ki_v = Kp_v/(R*C)
+  单位：C[F]，Ki_i[A/(V·s)]，Ki_v[A/(V·s)]，Kp_i[A/V]，Kp_v[A/V]，L[H]，R[Ω]，Vin[V]，Vout[V]，fc_i[Hz]，fc_v[Hz]，fsw[Hz]，r[Ω]
+  参数来源：C=单相全桥整流_layout/C_dc1 → C=0.001；L=单相全桥整流_layout/L1 → L=0.00068；R=实测等效电阻 R=Vout²/(Vin·|iL|)=0.259 Ω；f_sw=单相全桥整流_layout/Tri → f=20000；r=单相全桥整流_layout/R_L1 → R=0.02；v_in=显式指定 Vin=33.94 V
+    输入（SI 单位）：L=0.00068 H，r=0.02 Ω，C=0.001 F，R=0.258984 Ω，Vin=33.94 V，fsw=20000 Hz，Vout=5.99587 V
+    电流环参考电压 V_drive=Vout=5.99587 V（plant=vout：boost/升压侧（d 调制输出电压，V_drive = Vout））
+    设计穿越频率：fc_i=1000 Hz，fc_v=100 Hz（fc_i/fc_v=10.00，fc_i/fsw=0.0500）
+    电流内环：Kp_i = 2π×1000×0.00068/5.99587 = 0.712585
+              Ki_i = Kp_i×r/L = 0.712585×0.02/0.00068 = 20.9584
+    电压外环：Kp_v = 2π×100×0.001 = 0.628319
+              Ki_v = Kp_v/(R×C) = 0.628319/(0.258984×0.001) = 2426.09
+  导出量：current_bw_over_fsw=0.05，current_zero_hz=4.68103，current_zero_over_fc=0.00468103，drive_voltage_v=5.99587，duty_estimate=-4.66057，i_l_measured_a=13.450440488224686，operation_mode=buck_like，voltage_kp_full_error_current_a=3.76732，voltage_over_current_bw=0.1，voltage_zero_hz=614.537，voltage_zero_over_fc=6.14537
+  适用条件：
+    - 平均模型（CCM）小信号近似：未计入开关纹波、死区、导通压降、采样与调制延时
+    - PI 无限幅 / 无抗积分饱和时，理论值只保证小信号带宽，不保证大信号启动行为
+    - 两个环按「内环远快于外环」解耦设计，忽略两环动态耦合
+    - 电感电流连续（CCM），且一个开关周期内电流近似线性变化
+    - 电流环穿越频率 fc_i 远低于开关频率（本模块要求 fc_i ≤ fsw/10）
+    - 占空比未长时间饱和（饱和后 PI 失去调节能力，等效开环）
+    - 被调母线可近似为「电容 + 阻性负载」的一阶对象（负载近似恒阻）
+    - 电流内环带宽远高于电压环（本模块要求 fc_v ≤ fc_i/5），可近似为单位增益
+    - 母线电压的右半平面零点（升压 RHP 零点）远高于电压环穿越频率
+    - 电流环对象：升压 CCM 中 ∂iL/∂d = Vout/L（电感工作在 Vin 与 Vin-Vout 之间），因此 V_drive = Vout；用 Vin 会低估环增益 Vout/Vin 倍。
+    [通过] 电流环带宽远低于开关频率（fc_i ≤ fsw/10） → fc_i=1000 Hz，fsw/10=2000 Hz（fc_i/fsw=0.0500）
+    [通过] 电压环带宽不高于电流环的 1/5（fc_v ≤ fc_i/5） → fc_v=100 Hz，fc_i/5=200 Hz（fc_v/fc_i=0.1000）
+    [通过] 电流环零点远低于穿越频率（r/(2πL) ≤ fc_i/5） → fz_i=4.681 Hz，fc_i/5=200 Hz
+    [不满足] 电压环零点低于穿越频率（1/(2πRC) ≤ fc_v/2） → fz_v=614.5 Hz，fc_v/2=50 Hz
+    [不满足] 占空比落在 (0,1) 且右半平面零点高于 2×fc_i → D=1-Vin/Vout=-4.6606，f_RHP=R(1-D)²/(2πL)=nan Hz，2×fc_i=2000 Hz
+    [通过] 电压环满量程误差电流量级合理（≤5×实测稳态 iL） → Kp_v×Vout=3.767 A，实测 |iL|=13.450 A
+    [通过] 两个 PI 参数都是有限正值 → Kp_i=0.712585，Ki_i=20.9584，Kp_v=0.628319，Ki_v=2426.09
+    [注意] 负载元件 R_load=50 Ω 与实测功率估算 0.26 Ω 偏差 99%，本轮改用实测等效电阻参与计算
+    [注意] 未读到外部电源 单相全桥整流_layout/Step（单相全桥整流_layout/Step 的 get_component 输出无法解析：'读取失败：Fault: <Fault -32500: "method execution error: Invalid component path: \'单相全桥整流_layout/Step\'.">'）：本次不记录外部电源支路
+    [注意] 工作模式判为 buck_like，而电流环公式用的是 V_drive=Vout；按 ∂iL/∂d 应使用 Vin。两者相差 0.177 倍：若仿真显示电流环增益偏大，可按该比值修正，或用 plant=vin 重算
+    [注意] 公式基于平均模型小信号近似：未计入开关纹波、死区、导通压降与两环耦合，理论值只作初值
+    [注意] 若两个 PI 为 up_limit=inf / low_limit=-inf / aw_method=none，理论值不保证饱和与抗积分饱和行为
+    [对照] 仅作对照：若按 Vin 参考电压（buck/降压侧（d 调制输入电压，V_drive = Vin））设计电流环，Kp_i 应为此值（与本次结果相差 0.177 倍）
+保留调用方的 MCP 通道（不由本会话关闭）

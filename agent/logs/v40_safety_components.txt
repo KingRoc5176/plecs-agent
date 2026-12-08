@@ -1,0 +1,45 @@
+﻿======================================================================
+组件路径：双向DCDC_agent_v3_test/Triangular Wave
+  Name                   = Triangular Wave
+  Type                   = TriangleGenerator
+  CommentStatus          = Active
+  Min                    = 0
+  Max                    = 1
+  f                      = 20e3
+  DutyCycle              = 1
+  Delay                  = 0
+======================================================================
+组件路径：双向DCDC_agent_v3_test/Comparator
+  Name                   = Comparator
+  Type                   = Comparator
+  CommentStatus          = Active
+======================================================================
+组件路径：双向DCDC_agent_v3_test/Sum
+  Name                   = Sum
+  Type                   = Sum
+  CommentStatus          = Active
+  IconShape              = round
+  Inputs                 = |+-
+  DataType               = floating point (target default)
+======================================================================
+组件路径：双向DCDC_agent_v3_test/Sum1
+  Name                   = Sum1
+  Type                   = Sum
+  CommentStatus          = Active
+  IconShape              = round
+  Inputs                 = |+-
+  DataType               = floating point (target default)
+======================================================================
+组件路径：双向DCDC_agent_v3_test/Gain
+  Name                   = Gain
+  Type                   = Gain
+  CommentStatus          = Active
+  K                      = -1
+  Multiplication         = Element-wise (K.*u)
+  DataType               = floating point (target default)
+======================================================================
+组件路径：双向DCDC_agent_v3_test/Manual Switch
+  Name                   = Manual Switch
+  Type                   = ManualSignalSwitch
+  CommentStatus          = Active
+  SwitchState            = on

@@ -1,0 +1,72 @@
+﻿{
+  "id": "req_996",
+  "type": "response",
+  "version": "v1",
+  "windowId": "29cef377-137d-434a-939f-a3f3ffefd742",
+  "createdAt": "2026-11-16T05:17:41.0814825Z",
+  "ok": true,
+  "result": {
+    "components": [
+      {
+        "description": "闃诲€?10m惟;绮惧害:卤1%;鍔熺巼:2W;娓╁害绯绘暟:卤50ppm/鈩?",
+        "footprintName": "R2512",
+        "lcsc": "C76242",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "manufacturer": "SUP(缇庨殕)",
+        "manufacturerId": "MRF6432(2512)LR010FTS",
+        "name": "MRF6432(2512)LR010FTS",
+        "score": 3,
+        "symbolName": "MRF6432(2512)LR010FTS",
+        "uuid": "435c92e8ce564ac0bd55e64e9a2f729d",
+        "value": "10m惟"
+      },
+      {
+        "description": "鐢甸樆绫诲瀷:-;闃诲€?-;棰濆畾鍘嬮檷:-;鍔熺巼:-;瀹夎鏂瑰紡:-;",
+        "footprintName": "R2512",
+        "lcsc": "C76279",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "manufacturer": "",
+        "manufacturerId": "MRF6432(2512)LR070JTS",
+        "name": "MRF6432(2512)LR070JTS",
+        "score": 0,
+        "symbolName": "MRF6432(2512)LR070JTS",
+        "uuid": "c72e6d10819a49afac4eff0ff52a6f66",
+        "value": "-"
+      },
+      {
+        "description": "闃诲€?400m惟;绮惧害:卤1%;鍔熺巼:2W;娓╁害绯绘暟:卤50ppm/鈩?",
+        "footprintName": "R2512",
+        "lcsc": "C76262",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "manufacturer": "SUP(缇庨殕)",
+        "manufacturerId": "MRF6432(2512)LR400FTS",
+        "name": "MRF6432(2512)LR400FTS",
+        "score": 0,
+        "symbolName": "MRF6432(2512)LR400FTS",
+        "uuid": "b864783fa3c94b00a5a212bc7cc0733d",
+        "value": "400m惟"
+      }
+    ],
+    "count": 3,
+    "query": "MRF6432(2512)LR010FTS"
+  },
+  "context": {
+    "projectUuid": "898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "projectName": "鏂拌緟鍔╃數婧愭澘",
+    "documentUuid": "856991b18342f31c",
+    "documentType": "schematic",
+    "tabId": "856991b18342f31c@898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "pageVisibility": "visible"
+  },
+  "mutationContext": {
+    "projectUuid": "898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "projectName": "鏂拌緟鍔╃數婧愭澘",
+    "documentUuid": "856991b18342f31c",
+    "documentType": "schematic",
+    "tabId": "856991b18342f31c@898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "pageVisibility": "visible"
+  },
+  "mutationContextAvailable": true,
+  "seq": 1041,
+  "seqAbandoned": 0
+}

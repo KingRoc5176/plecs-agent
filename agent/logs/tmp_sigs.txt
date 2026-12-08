@@ -1,0 +1,2 @@
+﻿(model_path, specs, *, output_path=None, model_name: 'str | None' = None, overwrite: 'bool' = False) -> 'list[Placement]'
+(model_path, connections, *, output_path=None, model_name: 'str | None' = None, overwrite: 'bool' = False, wire_type: 'str' = 'Wire', allow_existing: 'bool' = False, strict_terminals: 'bool' = False) -> 'list'

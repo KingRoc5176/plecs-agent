@@ -1,0 +1,327 @@
+﻿### DCVoltageSource  ← boost_converter_multiplier.plecs / V_dc
+    端子：V_dc(DCVoltageSource)：可用端子 1, 2（同类型元件 DCVoltageSource 在已有连线里出现过端子 [1, 2]）
+    |     Component {
+    |       Type          DCVoltageSource
+    |       Name          "V_dc"
+    |       Show          off
+    |       Position      [625, 350]
+    |       Direction     down
+    |       Flipped       on
+    |       LabelPosition east
+    |       Parameter {
+    |         Variable      "V"
+    |         Value         "10"
+    |         Show          on
+    |       }
+    |     }
+
+### Mosfet  ← boost_converter_multiplier.plecs / T1
+    端子：T1(Mosfet)：可用端子 1, 2, 3（同类型元件 Mosfet 在已有连线里出现过端子 [1, 2, 3]）
+    |     Component {
+    |       Type          Mosfet
+    |       Name          "T1"
+    |       Show          on
+    |       Position      [780, 350]
+    |       Direction     up
+    |       Flipped       off
+    |       LabelPosition east
+    |       Parameter {
+    |         Variable      "Ron"
+    |         Value         "0"
+    |         Show          on
+    |       }
+    |       Parameter {
+    |         Variable      "s_init"
+    |         Value         "0"
+    |         Show          off
+    |       }
+    |       Parameter {
+    |         Variable      "thermal"
+    |         Value         ""
+    |         Show          off
+    |       }
+    |       Parameter {
+    |         Variable      "Rth"
+    |         Value         "0"
+    |         Show          off
+    |       }
+    |       Parameter {
+    |         Variable      "T_init"
+    |         Value         "0"
+    |         Show          off
+    |       }
+    |     }
+
+### Diode  ← boost_converter_multiplier.plecs / D1
+    端子：D1(Diode)：可用端子 1, 2（同类型元件 Diode 在已有连线里出现过端子 [1, 2]）
+    |     Component {
+    |       Type          Diode
+    |       Name          "D1"
+    |       Show          on
+    |       Position      [825, 305]
+    |       Direction     right
+    |       Flipped       on
+    |       LabelPosition north
+    |       Parameter {
+    |         Variable      "Vf"
+    |         Value         "0"
+    |         Show          off
+    |       }
+    |       Parameter {
+    |         Variable      "Ron"
+    |         Value         "0"
+    |         Show          off
+    |       }
+    |       Parameter {
+    |         Variable      "thermal"
+    |         Value         ""
+    |         Show          off
+    |       }
+    |       Parameter {
+    |         Variable      "Rth"
+    |         Value         "0"
+    |         Show          off
+    |       }
+    |       Parameter {
+    |         Variable      "T_init"
+    |         Value         "0"
+    |         Show          off
+    |       }
+    |     }
+
+### Inductor  ← boost_converter_multiplier.plecs / L1
+    端子：L1(Inductor)：可用端子 1, 2（同类型元件 Inductor 在已有连线里出现过端子 [1, 2]）
+    |     Component {
+    |       Type          Inductor
+    |       Name          "L1"
+    |       Show          off
+    |       Position      [685, 305]
+    |       Direction     left
+    |       Flipped       off
+    |       LabelPosition north
+    |       Parameter {
+    |         Variable      "L"
+    |         Value         "0.0001"
+    |         Show          on
+    |       }
+    |       Parameter {
+    |         Variable      "i_init"
+    |         Value         "0"
+    |         Show          off
+    |       }
+    |     }
+
+### Capacitor  ← boost_converter_multiplier.plecs / C1
+    端子：C1(Capacitor)：可用端子 1, 2（同类型元件 Capacitor 在已有连线里出现过端子 [1, 2]）
+    |     Component {
+    |       Type          Capacitor
+    |       Name          "C1"
+    |       Show          on
+    |       Position      [980, 350]
+    |       Direction     down
+    |       Flipped       on
+    |       LabelPosition west
+    |       Parameter {
+    |         Variable      "C"
+    |         Value         "200e-6"
+    |         Show          on
+    |       }
+    |       Parameter {
+    |         Variable      "v_init"
+    |         Value         "0"
+    |         Show          off
+    |       }
+    |     }
+
+### Resistor  ← boost_converter_multiplier.plecs / R1
+    端子：R1(Resistor)：可用端子 1, 2（同类型元件 Resistor 在已有连线里出现过端子 [1, 2]）
+    |     Component {
+    |       Type          Resistor
+    |       Name          "R1"
+    |       Show          off
+    |       Position      [1035, 350]
+    |       Direction     down
+    |       Flipped       off
+    |       LabelPosition west
+    |       Parameter {
+    |         Variable      "R"
+    |         Value         "4"
+    |         Show          on
+    |       }
+    |     }
+
+### PulseGenerator  ← boost_converter_multiplier.plecs / Pulse\nGenerator
+    端子：Pulse\nGenerator(PulseGenerator)：可用端子 1（同类型元件 PulseGenerator 在已有连线里出现过端子 [1]）
+    |     Component {
+    |       Type          PulseGenerator
+    |       Name          "Pulse\nGenerator"
+    |       Show          off
+    |       Position      [705, 350]
+    |       Direction     right
+    |       Flipped       off
+    |       LabelPosition south
+    |       Parameter {
+    |         Variable      "Hi"
+    |         Value         "1"
+    |         Show          off
+    |       }
+    |       Parameter {
+    |         Variable      "Lo"
+    |         Value         "0"
+    |         Show          off
+    |       }
+    |       Parameter {
+    |         Variable      "f"
+    |         Value         "5000"
+    |         Show          off
+    |       }
+    |       Parameter {
+    |         Variable      "DutyCycle"
+    |         Value         "0.3"
+    |         Show          on
+    |       }
+    |       Parameter {
+    |         Variable      "Delay"
+    |         Value         "0"
+    |         Show          off
+    |       }
+    |       Parameter {
+    |         Variable      "DataType"
+    |         Value         "10"
+    |         Show          off
+    |       }
+    |     }
+
+### Ground  ← analogies_el_mech_domain.plecs / Ground
+    端子：Ground(Ground)：可用端子 1（同类型元件 Ground 在已有连线里出现过端子 [1]）
+    |     Component {
+    |       Type          Ground
+    |       Name          "Ground"
+    |       Show          off
+    |       Position      [80, 410]
+    |       Direction     up
+    |       Flipped       off
+    |       LabelPosition east
+    |     }
+
+### Voltmeter  ← BOOST.plecs / Vm3
+    端子：Vm3(Voltmeter)：可用端子 1, 2, 3（同类型元件 Voltmeter 在已有连线里出现过端子 [1, 2, 3]）
+    |     Component {
+    |       Type          Voltmeter
+    |       Name          "Vm3"
+    |       Show          on
+    |       Position      [1220, 575]
+    |       Direction     up
+    |       Flipped       off
+    |       LabelPosition west
+    |     }
+
+### Scope  ← boost_converter_multiplier.plecs / Scope
+    端子：Scope(Scope)：可用端子 1, 2, 3（同类型元件 Scope 在已有连线里出现过端子 [1, 2, 3]）
+    |     Component {
+    |       Type          Scope
+    |       Name          "Scope"
+    |       Show          on
+    |       Position      [740, 210]
+    |       Direction     up
+    |       Flipped       off
+    |       LabelPosition south
+    |       Location      [1170, 53; 1614, 624]
+    |       State         "AAAA/wAAAAD9AAAAAgAAAAEAAAC0AAABuPwCAAAAA/sAAAAQAFoAbwBvA"
+    | "G0AQQByAGUAYQAAAAAA/////wAAAIQA////+wAAABQAUwBhAHYAZQBkAFYAaQBlAHcAcwAAAAAA//"
+    | "///wAAAGYA////+wAAAAwAVAByAGEAYwBlAHMAAAAAHAAAAbgAAABmAP///wAAAAMAAAJ6AAAAZvw"
+    | "BAAAAAfsAAAAUAEQAYQB0AGEAVwBpAGQAZwBlAHQAAAAAAAAAAnoAAAA+AP///wAAAbwAAAIfAAAA"
+    | "BAAAAAQAAAAIAAAACPwAAAABAAAAAgAAAAEAAAAOAFQAbwBvAGwAQgBhAHIBAAAAAP////8AAAAAA"
+    | "AAAAA=="
+    |       SavedViews    "AAAAAgAAAAA="
+    |       HeaderState   "AAAA/wAAAAAAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAAL/gMAAAAJAAAAC"
+    | "QAAAGQAAAAIAAAAZAAAAAMAAABkAAAAAgAAAGQAAAABAAAAZAAAAAcAAABkAAAABgAAAGQAAAAFAA"
+    | "AAZAAAAAQAAABkAAACegAAAAsBAAABAAAAAAAAAAAAAAAAZP////8AAACBAAAAAAAAAAsAAADPAAA"
+    | "AAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAA"
+    | "AAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAA"
+    | "AGrAAAAAQAAAAAAAAPoAAAAABM="
+    |       PlotPalettes  "AAAAAQAAAAEAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAA"
+    | "AEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    | "=="
+    |       Axes          "3"
+    |       TimeRange     "0"
+    |       ScrollingMode "1"
+    |       SingleTimeAxis "1"
+    |       Open          "1"
+    |       Ts            "-1"
+    |       SampleLimit   "0"
+    |       XAxisLabel    "Time / s"
+    |       ShowLegend    "2"
+    |       Axis {
+    |         Name          "MOSFET Conductivity"
+    |         AutoScale     1
+    |         MinValue      0
+    |         MaxValue      1
+    |         Signals       {}
+    |         SignalTypes   [ ]
+    |         Untangle      0
+    |         KeepBaseline  off
+    |         BaselineValue 0
+    |       }
+    |       Axis {
+    |         Name          "Diode Conductivity"
+    |         AutoScale     1
+    |         MinValue      0
+    |         MaxValue      1
+    |         Signals       {}
+    |         SignalTypes   [ ]
+    |         Untangle      1
+    |         KeepBaseline  off
+    |         BaselineValue 0
+    |       }
+    |       Axis {
+    |         Name          "Capacitor Voltages"
+    |         AutoScale     1
+    |         MinValue      0
+    |         MaxValue      1
+    |         Signals       {}
+    |         SignalTypes   [ ]
+    |         AxisLabel     "V"
+    |         Untangle      0
+    |         KeepBaseline  off
+    |         BaselineValue 0
+    |       }
+    |       Fourier {
+    |         SingleXAxis       on
+    |         AxisLabel         "Frequency"
+    |         Scaling           0
+    |         PhaseDisplay      0
+    |         ShowFourierLegend off
+    |         Axis {
+    |           Name          ""
+    |           AutoScale     1
+    |           MinValue      0
+    |           MaxValue      1
+    |           Signals       {}
+    |           Untangle      0
+    |           KeepBaseline  off
+    |           BaselineValue 0
+    |         }
+    |         Axis {
+    |           Name          ""
+    |           AutoScale     1
+    |           MinValue      0
+    |           MaxValue      1
+    |           Signals       {}
+    |           Untangle      0
+    |           KeepBaseline  off
+    |           BaselineValue 0
+    |         }
+    |         Axis {
+    |           Name          ""
+    |           AutoScale     1
+    |           MinValue      0
+    |           MaxValue      1
+    |           Signals       {}
+    |           Untangle      0
+    |           KeepBaseline  off
+    |           BaselineValue 0
+    |         }
+    |       }
+    |     }
+

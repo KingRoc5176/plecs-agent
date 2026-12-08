@@ -1,0 +1,129 @@
+﻿{
+  "id": "req_1165",
+  "type": "response",
+  "version": "v1",
+  "windowId": "29cef377-137d-434a-939f-a3f3ffefd742",
+  "createdAt": "2026-11-16T05:27:31.1703552Z",
+  "ok": true,
+  "result": {
+    "components": [
+      {
+        "description": "",
+        "footprintName": "IND-SMD_L7.4-W6.6",
+        "lcsc": "C9900013584",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "manufacturer": "",
+        "manufacturerId": "Inductor,47UH/功率电感",
+        "name": "Inductor,47UH/功率电感",
+        "score": 6,
+        "symbolName": "INDUCTOR,47UH/功率电感",
+        "uuid": "0ef81669b0ff4c3193e0cd7966af0f5f"
+      },
+      {
+        "description": "",
+        "footprintName": "IND-SMD_L5.7-W5.1",
+        "lcsc": "C9900015114",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "manufacturer": "",
+        "manufacturerId": "功率电感(贴片),CKST0502-10uH/M,10uH,±20%,3A,封装5.7mm*5.1mm*2.0mm,岑科,RoHS",
+        "name": "功率电感(贴片),CKST0502-10uH/M,10uH,±20%,3A,封装5.7mm*5.1mm*2.0mm,岑科,RoHS",
+        "score": 3,
+        "symbolName": "功率电感(贴片),CKST0502-10UH/M,10UH,±20%,3A,封装5.7MM*5.1MM*2.0MM,岑科,ROHS",
+        "uuid": "70064afff7a24b0ca09f576b54ed848e"
+      },
+      {
+        "description": "复位有效电平:低电平有效;受监控电压数:1;复位超时:-;",
+        "footprintName": "SNT-6A_L1.6-W1.6-P0.50-LS1.8-TL",
+        "lcsc": "C2069141",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "manufacturer": "ABLIC(艾普凌科)",
+        "manufacturerId": "S-1003NB42I-I6T1U",
+        "name": "S-1003NB42I-I6T1U",
+        "score": 2,
+        "symbolName": "S-1003NB42I-I6T1U",
+        "uuid": "af561bbc72a54c34be5bed6d61cb34d0"
+      },
+      {
+        "description": "功能类型:降压型;输出类型:-;工作电压:2.2V~5.5V;输出电压:-;输出电流:-;",
+        "footprintName": "SNT-6A_L1.6-W1.6-P0.50-LS1.8-TL",
+        "lcsc": "C19761399",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "manufacturer": "ABLIC(艾普凌科)",
+        "manufacturerId": "S-85V1AB37-I6T1U",
+        "name": "S-85V1AB37-I6T1U",
+        "score": 2,
+        "symbolName": "S-85V1AB37-I6T1U",
+        "uuid": "6439680e5f0146bc83128470bc7274bf"
+      },
+      {
+        "description": "功能类型:降压型;工作电压:2.2V~5.5V;输出电压:1.7V;输出电流:200mA;输出类型:固定;",
+        "footprintName": "SNT-6A_L1.6-W1.6-P0.50-LS1.8-TL",
+        "lcsc": "C3192266",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "manufacturer": "ABLIC(艾普凌科)",
+        "manufacturerId": "S-85S1AB17-I6T1U",
+        "name": "S-85S1AB17-I6T1U",
+        "score": 2,
+        "symbolName": "S-85S1AB17-I6T1U",
+        "uuid": "86d3b85e43614d0499f69d9884151346"
+      },
+      {
+        "description": "功能类型:降压型;工作电压:2.2V~5.5V;输出电压:1.4V;输出电流:200mA;输出类型:固定;",
+        "footprintName": "SNT-6A_L1.6-W1.6-P0.50-LS1.8-TL",
+        "lcsc": "C3192280",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "manufacturer": "ABLIC(艾普凌科)",
+        "manufacturerId": "S-85S1AB14-I6T1U",
+        "name": "S-85S1AB14-I6T1U",
+        "score": 2,
+        "symbolName": "S-85S1AB14-I6T1U",
+        "uuid": "0d4e0f77d1d546288a910b5fb3f25544"
+      },
+      {
+        "description": "功能类型:降压型;工作电压:2.2V~5.5V;输出电压:2.7V;输出电流:200mA;输出类型:固定;",
+        "footprintName": "SNT-6A_L1.6-W1.6-P0.50-LS1.8-TL",
+        "lcsc": "C3192274",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "manufacturer": "ABLIC(艾普凌科)",
+        "manufacturerId": "S-85S1AB27-I6T1U",
+        "name": "S-85S1AB27-I6T1U",
+        "score": 2,
+        "symbolName": "S-85S1AB27-I6T1U",
+        "uuid": "f4c959d70ecb4c088f872d9012836220"
+      },
+      {
+        "description": "功能类型:降压型;工作电压:2.2V~5.5V;输出电压:1.8V;输出电流:50mA;输出类型:固定;",
+        "footprintName": "SNT-6A_L1.6-W1.6-P0.50-LS1.8-TL",
+        "lcsc": "C2070836",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "manufacturer": "ABLIC(艾普凌科)",
+        "manufacturerId": "S-85S0AB18-I6T1U",
+        "name": "S-85S0AB18-I6T1U",
+        "score": 2,
+        "symbolName": "S-85S0AB18-I6T1U",
+        "uuid": "4a6360fda03b42f39bab7c8fdc5c2c4c"
+      }
+    ],
+    "count": 8,
+    "query": "功率电感 47uH 6A"
+  },
+  "context": {
+    "projectUuid": "898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "projectName": "新辅助电源板",
+    "documentUuid": "856991b18342f31c",
+    "documentType": "schematic",
+    "tabId": "856991b18342f31c@898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "pageVisibility": "visible"
+  },
+  "mutationContext": {
+    "projectUuid": "898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "projectName": "新辅助电源板",
+    "documentUuid": "856991b18342f31c",
+    "documentType": "schematic",
+    "tabId": "856991b18342f31c@898561abc3ebc03dbed350272e54a4035c5cdf370b6162f33f3f2f23e5a1d00f",
+    "pageVisibility": "visible"
+  },
+  "mutationContextAvailable": true,
+  "seq": 1207,
+  "seqAbandoned": 0
+}

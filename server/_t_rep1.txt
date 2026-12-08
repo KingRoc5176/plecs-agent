@@ -1,0 +1,15 @@
+﻿{
+  "id": "req_1107",
+  "type": "response",
+  "version": "v1",
+  "windowId": "29cef377-137d-434a-939f-a3f3ffefd742",
+  "createdAt": "2026-11-16T05:22:22.872165Z",
+  "ok": false,
+  "error": {
+    "code": "EDA_CALL_FAILED",
+    "message": "Schematic replacement failed during phase \"replacement-restore\". Read the original document and reconcile the reported instances before retrying.",
+    "detail": "replace transaction facts: {\"phase\":\"replacement-restore\",\"cause\":\"Replacement or rollback-original pose rotation differs from the original.\",\"oldPrimitive\":{\"primitiveId\":\"5bfce8a3e9cb91e8\",\"present\":false},\"replacement\":{\"primitiveId\":\"8a8ce16da416630c\",\"present\":false},\"rollback\":{\"attempted\":true,\"verified\":false,\"errors\":[\"Replacement or rollback-original pose rotation differs from the original.\"],\"restoredOriginal\":{\"primitiveId\":\"bcff12ef26931aad\",\"verified\":false}}}"
+  },
+  "seq": 1152,
+  "seqAbandoned": 0
+}

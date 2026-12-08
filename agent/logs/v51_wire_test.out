@@ -1,0 +1,160 @@
+﻿
+==============================================================================
+① 源模型（V5.0 放置结果，只读）
+==============================================================================
+v50_place_test.plecs：53 个元件、33 条连线、21 种类型（Ammeter, Capacitor, Comparator, Constant, From, Gain, Goto, Inductor, LogicalOperator, ManualSignalSwitch, ManualSwitch2, MosfetWithDiode, Output, Reference, Resistor, Scope, Step, Sum, TriangleGenerator, VoltageSource, Voltmeter）
+v50_place_test.plecs：33 条连线（Signal 20，Wire 13）、13 个电气网络（最大 8 个端子）
+坐标网格：5
+PASS  源模型里 Rtest1 存在
+PASS  源模型里 Ctest1 存在
+PASS  源模型元件数 = 53  — 53
+PASS  源模型连线数 = 33（占位基线）  — 33
+PASS  源模型电气网络数 = 13  — 13
+PASS  Rtest1:2 与 Ctest1:1 在连线前不属于同一电气网络
+PASS  Rtest1:1 与 Ctest1:2 在连线前不属于同一电气网络
+PASS  源模型读取过程没有改动文件
+
+==============================================================================
+② 端子编号的证据（来自真实连线与 Terminal 子块）
+==============================================================================
+Rtest1  → Rtest1(Resistor)：可用端子 1, 2（同类型元件 Resistor 在已有连线里出现过端子 [1, 2]）
+Ctest1  → Ctest1(Capacitor)：可用端子 1, 2（同类型元件 Capacitor 在已有连线里出现过端子 [1, 2]）
+Am1     → Am1(Ammeter)：可用端子 1, 2, 3（同类型元件 Ammeter 在已有连线里出现过端子 [1, 2, 3]）
+PID     → Continuous PID\nController(Reference)：可用端子 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12（元件自带 12 个 Terminal 子块（子系统端口 1..12）；同类型元件 Reference 在已有连线里出现过端子 [1, 2, 3]）
+PASS  Rtest1(Resistor) 可用端子 = [1, 2]  — [1, 2]
+PASS  Ctest1(Capacitor) 可用端子 = [1, 2]  — [1, 2]
+PASS  Rtest1 的端子证据来自同类型元件的真实连线  — 同类型元件 Resistor 在已有连线里出现过端子 [1, 2]
+PASS  Am1(Ammeter) 观测到 3 个端子（说明不是都只有 2 个）  — [1, 2, 3]
+PASS  子系统元件 PID 的端子来自自带 Terminal 子块（12 个端口）  — 元件自带 12 个 Terminal 子块（子系统端口 1..12）；同类型元件 Reference 在已有连线里出现过端子 [1, 2, 3]
+PASS  component_terminals() 覆盖全部 53 个元件  — 53
+
+==============================================================================
+③ 单条接口 connect_components（写临时副本后删除）
+==============================================================================
+Rtest1:2 — Ctest1:1（Wire，折点 [350, 900; 350, 850; 450, 850]）→ tmp_v51_single.plecs 第 2091~2098 行
+  注：连线模板取自 第 1672~1678 行的 Connection（Type Wire）（缩进 4、键名对齐 14、字段 Type, SrcComponent, SrcTerminal, DstComponent, DstTerminal）
+PASS  单条接口写出了文件
+PASS  单条接口回读：连线数 33 → 34  — 34
+PASS  单条接口回读：Rtest1:2 与 Ctest1:1 同一电气网络
+PASS  单条接口回读：折点与写入一致  — [(350, 900), (350, 850), (450, 850)]
+PASS  单条接口生成的文件根 Name = 输出文件主名（避免与源模型重名）  — tmp_v51_single
+PASS  临时副本已删除
+
+==============================================================================
+④ 批量接口 connect_components_batch → v51_wire_test.plecs
+==============================================================================
+Rtest1:2 — Ctest1:1（Wire，折点 [350, 900; 350, 850; 450, 850]）→ v51_wire_test.plecs 第 2091~2098 行
+  注：连线模板取自 第 1672~1678 行的 Connection（Type Wire）（缩进 4、键名对齐 14、字段 Type, SrcComponent, SrcTerminal, DstComponent, DstTerminal）
+Ctest1:2 — Rtest1:1（Wire，无折点）→ v51_wire_test.plecs 第 2099~2105 行
+  注：连线模板取自 第 1672~1678 行的 Connection（Type Wire）（缩进 4、键名对齐 14、字段 Type, SrcComponent, SrcTerminal, DstComponent, DstTerminal）
+PASS  批量接口写好 2 条连线  — 2
+PASS  第 1 条带 3 个折点  — ((350, 900), (350, 850), (450, 850))
+PASS  第 2 条不带折点（交给 PLECS 直连）  — ()
+
+==============================================================================
+⑤ 回读校验：是否真的连成同一个电气网络 / 原有内容是否保留
+==============================================================================
+v51_wire_test.plecs：35 条连线（Signal 20，Wire 15）、15 个电气网络（最大 8 个端子）
+电气网络（共 15 个）：
+  网络 1 （8 个端子）：FETD1:2, Li-ion\nRC Model:3, R1:2, R3:2, S3:1, S5:1, Vm1:2, Vm2:2
+  网络 2 （6 个端子）：C1:1, FETD:1, R4:1, R5:1, S4:1, Vm2:1
+  网络 3 （3 个端子）：Am1:1, FETD:2, FETD1:1
+  网络 4 （3 个端子）：Am2:1, C2:1, R2:1
+  网络 5 （3 个端子）：Am2:2, Li-ion\nRC Model:1, Vm1:1
+  网络 6 （3 个端子）：R5:2, S2:2, S4:3
+  网络 7 （2 个端子）：Am1:2, L1:1
+  网络 8 （2 个端子）：C1:2, R1:1
+  网络 9 （2 个端子）：C2:2, R3:1
+  网络 10（2 个端子）：Ctest1:1, Rtest1:2
+  网络 11（2 个端子）：Ctest1:2, Rtest1:1
+  网络 12（2 个端子）：L1:2, R2:2
+  网络 13（2 个端子）：R4:2, S5:3
+  网络 14（2 个端子）：S2:1, V:1
+  网络 15（2 个端子）：S3:2, V:2
+PASS  生成的模型里 Rtest1 仍在
+PASS  生成的模型里 Ctest1 仍在
+PASS  原有 53 个元件一个不少  — []
+PASS  连线数 33 → 35  — 35
+PASS  电气网络数 13 → 15  — 15
+PASS  Rtest1:2 与 Ctest1:1 处于同一个电气网络
+PASS  Ctest1:2 与 Rtest1:1 处于同一个电气网络
+PASS  Rtest1:1 与 Rtest1:2 不在同一个网络（是串联，不是短路）
+PASS  Ctest1:1 与 Ctest1:2 不在同一个网络（是串联，不是短路）
+PASS  含 Rtest1:2 的网络正好是 {Rtest1:2, Ctest1:1}  — [{'terminals': [('Ctest1', 1), ('Rtest1', 2)], 'size': 2}]
+PASS  折点回读一致（第 1 条）  — [(350, 900), (350, 850), (450, 850)]
+PASS  折点回读一致（第 2 条无折点）
+PASS  原有 33 条连线逐条一致（类型/起点/端子/终点/折点/行号）
+PASS  去掉新增的 2 个 Connection 块后，行数与源文件相同  — 2094 vs 2094
+PASS  除根 Name 行外，其余内容与源文件逐行一致（没有夹带修改）  — [(2, '  Name base64 "djUwX3BsY')]
+PASS  被改写的根 Name 解码后 = 输出文件主名（避免与源模型重名）
+新增的 Connection 块：
+  —— Rtest1:2 — Ctest1:1
+  2091|     Connection {
+  2092|       Type          Wire
+  2093|       SrcComponent  "Rtest1"
+  2094|       SrcTerminal   2
+  2095|       Points        [350, 900; 350, 850; 450, 850]
+  2096|       DstComponent  "Ctest1"
+  2097|       DstTerminal   1
+  2098|     }
+  —— Ctest1:2 — Rtest1:1
+  2099|     Connection {
+  2100|       Type          Wire
+  2101|       SrcComponent  "Ctest1"
+  2102|       SrcTerminal   2
+  2103|       DstComponent  "Rtest1"
+  2104|       DstTerminal   1
+  2105|     }
+PASS  源模型文件在整个过程中没有被改动
+
+==============================================================================
+⑥ 负向用例：不存在的元件 / 非法端子 / 重复连线 / 错误坐标
+==============================================================================
+PASS  拒绝：元件不存在  — 拒绝：元件不存在：Rnotexist（近似匹配：无；模型现有 53 个元件）
+PASS  拒绝：Resistor 没有端子 9（证据来自模型）  — 拒绝：Rtest1(Resistor) 没有端子 9：同类型元件 Resistor 在已有连线里出现过端子 [1, 2]；可用端子 [1, 2]
+PASS  拒绝：端子号 0  — 拒绝：端子号 port_a 必须 ≥ 1（PLECS 端子号从 1 开始）：0
+PASS  拒绝：端子号不是整数  — 拒绝：端子号 port_a 必须是整数：'1.5'
+PASS  拒绝：已有同一端子对（同向）  — 拒绝：Rtest1 与 Ctest1 之间已经存在连线（Type Wire，第 2091~2098 行）；如需重复连接请显式 allow_existing=True
+PASS  拒绝：已有同一端子对（反向）  — 拒绝：Ctest1 与 Rtest1 之间已经存在连线（Type Wire，第 2091~2098 行）；如需重复连接请显式 allow_existing=True
+PASS  拒绝：同一元件的同一端子自连  — 拒绝：同一元件的同一端子不能自连：Rtest1:1
+PASS  拒绝：折点不在模型坐标网格上  — 拒绝：第 1 个折点 (351, 900) 不在模型坐标网格上：模型网格为 5，坐标须为 5 的整数倍
+PASS  拒绝：折点不是整数  — 拒绝：第 1 个折点的 x 必须是整数：350.5
+PASS  拒绝：折点不是数字  — 拒绝：第 1 个折点的 x 不是数字：'x'
+PASS  拒绝：折点重复  — 拒绝：折点重复：第 1 与第 2 个折点都是 (350, 900)
+PASS  拒绝：模型里不存在的连线类型 Cable  — 拒绝：模型里没有 Type Cable 的连线，无法从文件确认该类型结构（模型现有类型：Signal, Wire）
+PASS  拒绝：输出路径 = 源模型（不覆盖原模型）  — 拒绝：拒绝覆盖模板模型本身：D:\PLECS\PLECS_AGENT\results\schematics\v50_place_test.plecs
+PASS  拒绝：批量请求内部重复端子对  — 拒绝：同一次连线里出现重复端子对：Ctest1:1 — Rtest1:2（Wire，无折点（由 PLECS 直接连接））（与 Rtest1:2 — Ctest1:1（Wire，无折点（由 PLECS 直接连接）） 相同）
+PASS  拒绝：输出文件已存在且未 overwrite  — 拒绝：输出文件已存在：D:\PLECS\PLECS_AGENT\results\schematics\tmp_v51_negative.plecs（需显式 overwrite=True）
+PASS  负向用例全部未落盘（临时输出不存在）
+PASS  负向用例没有改动交付文件
+PASS  负向用例没有改动源模型（含「输出=源模型」用例）
+
+==============================================================================
+⑦ 用 PLECS 实际打开生成的模型（XML-RPC）
+==============================================================================
+实验模型快照：51 个元件（打开前）
+PASS  实验模型当前在 PLECS 中可读  — []
+plecs.load(v51_wire_test.plecs) 返回 0
+PASS  PLECS 接受并打开了生成的模型（load 无异常）
+PLECS 读回 Rtest1 → {'Name': 'Rtest1', 'Type': 'Resistor', 'CommentStatus': 'Active', 'R': '12.5'}
+PLECS 读回 Ctest1 → {'Name': 'Ctest1', 'Type': 'Capacitor', 'CommentStatus': 'Active', 'C': '100e-6', 'v_init': '0'}
+PLECS 读回 R4（原有元件）→ {'Name': 'R4', 'Type': 'Resistor', 'CommentStatus': 'Active', 'R': '30'}
+PASS  PLECS 中 Rtest1 类型 = Resistor
+PASS  PLECS 中 Rtest1 的 R = 12.5  — 12.5
+PASS  PLECS 中 Ctest1 类型 = Capacitor
+PASS  PLECS 中 Ctest1 的 C = 100e-6  — 100e-6
+PASS  PLECS 中新模型里原有元件 R4 仍在且 R = 30  — {'Name': 'R4', 'Type': 'Resistor', 'CommentStatus': 'Active', 'R': '30'}
+PLECS 打开的模型里与本文件对应的条目：[{'age': '0s', 'filename': 'D:/PLECS/PLECS_AGENT/results/schematics/v51_wire_test.plecs', 'id': 'v51_wire_test', 'library': False, 'state': 'idle'}]
+PASS  PLECS 的模型列表里出现 v51_wire_test 且指向我们的文件  — [{'age': '0s', 'filename': 'D:/PLECS/PLECS_AGENT/results/schematics/v51_wire_test.plecs', 'id': 'v51_wire_test', 'library': False, 'state': 'idle'}]
+PASS  PLECS 报告该模型状态正常（未处于 error 状态）  — [{'age': '0s', 'filename': 'D:/PLECS/PLECS_AGENT/results/schematics/v51_wire_test.plecs', 'id': 'v51_wire_test', 'library': False, 'state': 'idle'}]
+PASS  PLECS 打开模型后没有回写我们的文件（哈希不变）
+已关闭生成的模型：v51_wire_test
+PASS  新模型打开期间，实验模型参数完全未变  — []
+
+说明：PLECS 的 XML-RPC 没有网表/保存接口（实测 plecs.save 不可用，且对非法端子也不报错），
+      因此「是否同一电气网络」由 ⑤ 的结构证据给出：Src/Dst 端子字段的并查集 + 与源文件逐行 diff。
+
+==============================================================================
+汇总
+==============================================================================
+√ 69 项检查全部通过，0 失败

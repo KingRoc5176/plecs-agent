@@ -1,0 +1,75 @@
+1:         Value         "0"
+2:         Show          off
+3:       }
+4:     }
+5:     Component {
+6:       Type          Resistor
+7:       Name          "R3"
+8:       Show          on
+9:       Position      [850, 550]
+10:       Direction     up
+11:       Flipped       off
+12:       LabelPosition east
+13:       Parameter {
+14:         Variable      "R"
+15:         Value         "0.2"
+16:         Show          off
+17:       }
+18:     }
+19:     Component {
+20:       Type          TriangleGenerator
+21:       Name          "Triangular Wave"
+22:       Show          on
+23:       Position      [705, 145]
+24:       Direction     right
+25:       Flipped       off
+26:       LabelPosition south
+27:       Parameter {
+28:         Variable      "Min"
+29:         Value         "0"
+30:         Show          off
+31:       }
+32:       Parameter {
+33:         Variable      "Max"
+34:         Value         "1"
+35:         Show          off
+36:       }
+37:       Parameter {
+38:         Variable      "f"
+39:         Value         "20e3"
+40:         Show          off
+41:       }
+42:       Parameter {
+43:         Variable      "DutyCycle"
+44:         Value         "1"
+45:         Show          off
+46:       }
+47:       Parameter {
+48:         Variable      "Delay"
+49:         Value         "0"
+50:         Show          off
+51:       }
+52:     }
+53:     Component {
+54:       Type          LogicalOperator
+55:       Name          "Logical\nOperator"
+56:       Show          on
+57:       Position      [855, 140]
+58:       Direction     up
+59:       Flipped       off
+60:       LabelPosition south
+61:       Parameter {
+62:         Variable      "Operator"
+63:         Value         "6"
+64:         Show          off
+65:       }
+66:       Parameter {
+67:         Variable      "Inputs"
+68:         Value         "2"
+69:         Show          off
+70:       }
+71:     }
+72:     Component {
+73:       Type          From
+74:       Name          "From"
+75:       Show          off

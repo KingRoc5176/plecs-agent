@@ -1,0 +1,49 @@
+{
+  "id": "req_790",
+  "ok": true,
+  "result": {
+    "passed": false,
+    "summary": {
+      "floatingPins": 0,
+      "componentsWithFloating": 0,
+      "geomNetMismatches": 0,
+      "netMarkerMismatches": 0,
+      "multiNetWires": 0,
+      "wireContacts": 0,
+      "wireCrossings": 0,
+      "wireOverPins": 0,
+      "zeroLengthWires": 0,
+      "danglingWires": 0,
+      "duplicateNetMarkers": 0,
+      "titleblockOverlaps": 0,
+      "outOfSheet": 0,
+      "markerOverlaps": 0,
+      "missingPartitions": 0,
+      "redundantNetMarkers": 0,
+      "foldedNetLabels": 0,
+      "reversedNetFlags": 0,
+      "polarityConventionOutliers": 0,
+      "total": 1
+    },
+    "findings": [
+      {
+        "type": "text-overlap",
+        "level": "warn",
+        "primitiveId": "6d707e7b60b31c82",
+        "message": "text 6d707e7b60b31c82 overlaps netflag 329f780a8a69378f by 11.00×6.00 raw (marker text bands are estimated)",
+        "primitiveIds": [
+          "6d707e7b60b31c82",
+          "329f780a8a69378f"
+        ],
+        "bbox": {
+          "minX": 744,
+          "minY": 592,
+          "maxX": 796.5299835205078,
+          "maxY": 612
+        }
+      }
+    ]
+  },
+  "type": "response",
+  "version": "v1"
+}
