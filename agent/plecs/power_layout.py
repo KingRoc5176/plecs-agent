@@ -162,6 +162,32 @@ POWER_LADDER = {
     "output_x": 1240,
 }
 
+# 控制链布局规范（V8.6）：这是控制链反复返工后固化的规则
+CONTROL_LAYOUT = {
+    "voltage_row_y": 540,      # SINE -> SumV -> PIDv -> SumFF -> iref
+    "current_row_y": 760,      # SumI -> PIDi -> Kneg
+    "pwm_row_y": 980,          # TRI -> SumCp/SumCn -> 比较器
+    "sum_orientation": 270,    # direction up：输入在左、输出在右
+    "pid_orientation": 270,    # direction up：宽框，输入左、输出右
+    "label_policy": (
+        "共享/分叉信号在源头放 Goto、每个目标端口放 From；"
+        "Goto/From 不并排串联，连线只保留端口到标签的短接线"),
+    "comparator_output": "输出标签放在比较器正右方同一高度，避免先右后上的多余折点",
+}
+
+
+def describe_control_rules() -> str:
+    """控制链布线规范摘要（写进文档/自检报告）。"""
+
+    return "\n".join([
+        "控制链布局规范（V8.6）",
+        "  1. 三行从左到右：电压环 / 电流环 / PWM，不上下乱跳。",
+        "  2. Sum/PID 用 direction up（rotation 270）：输入左、输出右。",
+        "  3. 共享信号用 Goto/From 标签：源头 Goto、目标端 From；不并排串联。",
+        "  4. 不给共享信号拉长分支；连线只保留端口到标签的短接线。",
+        "  5. 比较器输出标签同高度放右侧，避免多余竖折。",
+    ])
+
 
 def describe_rules() -> str:
     """人类可读的规范摘要（写进构建报告/文档）。"""
@@ -174,6 +200,8 @@ def describe_rules() -> str:
         "  4. 电压表用 up（1 上 2 下 3 右）；GND 用 up；MOSFET 用 up。",
         "  5. 母线上下轨 + 双桥臂 + 中点错层 + 右侧 LC/负载的梯状布局。",
         "  6. 布线端子级、正交、不穿元件本体；构建后必须过 validate_layout。",
+        "",
+        describe_control_rules(),
     ])
 
 
@@ -273,6 +301,38 @@ def validate_layout(model_path) -> list:
                 "warning",
                 "%s(%s) 用 right：端口左右镜像，横向串接容易穿符号；"
                 "串接建议 left" % (b.name, kind)))
+
+    # 3.1b 控制链信号布线：禁止长信号分支、禁止 Goto/From 并排串联
+    tags: dict = {}
+
+    for b in document.components:
+        if b.component_type in ("Goto", "From"):
+            tag = dict(b.parameters).get("Tag")
+            tags.setdefault(tag, []).append(b)
+
+    for tag, items in tags.items():
+        gotos = [b for b in items if b.component_type == "Goto"]
+        froms = [b for b in items if b.component_type == "From"]
+
+        for g in gotos:
+            for f in froms:
+                if (abs(g.position[0] - f.position[0]) < 60
+                        and abs(g.position[1] - f.position[1]) < 60):
+                    findings.append(LayoutFinding(
+                        "warning",
+                        "%s/%s（tag=%s）并排过近：Goto/From 只应放在源头和"
+                        "目标端口，不能串在同一条线上" % (g.name, f.name, tag)))
+
+    for connection in document.connections:
+        if connection.get("type") != "Signal":
+            continue
+
+        if any(link.get("points") for link in connection.get("links") or []):
+            findings.append(LayoutFinding(
+                "warning",
+                "信号 %s.%s 带长折点/分支：共享信号请用端口就近的 "
+                "Goto/From，不要拉长分支"
+                % (connection.get("src"), connection.get("src_terminal"))))
 
     # 3.2 折点不得落在任何元件框内（只查电气线；信号线允许 Simulink 风格斜直连）
     for connection in document.connections:
