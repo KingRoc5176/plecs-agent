@@ -79,7 +79,10 @@ BOX_HALF_HORIZONTAL = (130, 50)     # 水平放置（left/right）：(半宽, �
 # 飞线和斜穿元件（V8.4 修复）。
 TERMINAL_OFFSETS = {
     ("DCVoltageSource", "up", "off"): {1: (0, -84), 2: (0, 4)},
-    ("DCVoltageSource", "down", "off"): {1: (0, -110), 2: (0, 100)},
+    # BUCK 官方样例：Direction down + Flipped on，1（+）在顶部。
+    # flipped off 是镜像，1 会落到下方——母线正极在上时必须用 on。
+    ("DCVoltageSource", "down", "on"): {1: (0, -110), 2: (0, 100)},
+    ("DCVoltageSource", "down", "off"): {1: (0, 100), 2: (0, -110)},
     ("MosfetWithDiode", "up", "off"): {1: (0, -19), 2: (0, 21), 3: (-29, 0)},
     ("MosfetWithDiode", "down", "off"): {1: (0, 19), 2: (0, -21), 3: (-29, 0)},
     ("MosfetWithDiode", "right", "off"): {1: (-19, 0), 2: (21, 0), 3: (0, -29)},

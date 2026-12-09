@@ -43,7 +43,8 @@ from pathlib import Path
 # --------------------------------------------------------------------------
 TERMINAL_OFFSETS: dict[tuple[str, str, str], dict[int, tuple[int, int]]] = {
     ("DCVoltageSource", "up", "off"): {1: (0, -84), 2: (0, 4)},
-    ("DCVoltageSource", "down", "off"): {1: (0, -110), 2: (0, 100)},
+    ("DCVoltageSource", "down", "on"): {1: (0, -110), 2: (0, 100)},
+    ("DCVoltageSource", "down", "off"): {1: (0, 100), 2: (0, -110)},
     ("MosfetWithDiode", "up", "off"): {1: (0, -19), 2: (0, 21), 3: (-29, 0)},
     ("Inductor", "left", "off"): {1: (-27, 0), 2: (27, 0)},
     ("Inductor", "right", "off"): {1: (27, 0), 2: (-27, 0)},
