@@ -4316,6 +4316,10 @@ def plecs_build_circuit(
                        "rotation": 0, "flipped": "off", "parameters": {"R": "10"}}
                     * "Resistor:R1:100:200"（第 5 段可选 rotation）
                     * 省略 x/y 时由 auto_layout 自动排网格
+                    可选 "role": series/shunt/load/bus/measure/ground/leg：
+                    省略 rotation/flipped 时，按 `agent/plecs/power_layout.py`
+                    的功率级规范自动补齐（横向 L/R 用 left、母线源 + 朝上、
+                    电压表 up、GND up 等），避免线穿器件。
     links         ：连接表，每项支持三种写法
                     * {"a": "L1", "pa": 2, "b": "C1", "pb": 1}（也接受
                       component_a/port_a/component_b/port_b）
@@ -4337,6 +4341,7 @@ def plecs_build_circuit(
 
     try:
         builder = _import_agent_module("agent.plecs.circuit_builder")
+        layout_mod = _import_agent_module("agent.plecs.power_layout")
 
     except Exception as exc:
         return f"电路搭建模块加载失败：{type(exc).__name__}: {exc}"
@@ -4355,6 +4360,14 @@ def plecs_build_circuit(
 
     except ValueError as exc:
         return f"参数无效：{exc}"
+
+    # V8.5：先按功率级规范补齐未显式给出的朝向（L/R 用 left、母线源 + 朝上、
+    # 电压表 up、GND up 等），再进入布局与布线——不要边摆边连。
+    try:
+        layout_mod.apply_orientation(part_items)
+
+    except Exception:
+        pass        # 规范补全失败不阻断生成，下面还会做布局检查
 
     if not part_items:
         return "参数无效：parts 至少要给一个元件"
@@ -4416,14 +4429,59 @@ def plecs_build_circuit(
     else:
         verdict = "自证存在失败项（verify=False，文件已保留，未确认可用）"
 
+    try:
+        layout_report = layout_mod.format_findings(
+            layout_mod.validate_layout(result.output_path))
+
+    except Exception as exc:                                   # noqa: BLE001
+        layout_report = (f"布局规范检查失败：{type(exc).__name__}: {exc}")
+
     return "\n".join([
         result.describe(),
         "",
         f"结论：{verdict}",
         f"输出文件：{result.output_path}",
+        layout_report,
         "下一步：plecs_inspect_schematic 复核 → plecs_open_model 载入 → "
         "plecs_simulate 取波形（顶层 Output 端口已自动在根级声明）。",
         "生成多个版本后，可用 plecs_cleanup(keep=[最终文件名]) 清理中间测试版本。",
+    ])
+
+
+@mcp.tool()
+def plecs_power_layout_check(model_file: str) -> str:
+    """
+    按功率级布局规范检查一张 .plecs（V8.5）。
+
+    检查四类问题：
+      1. 朝向/极性：母线源 + 是否朝上、横向 L/R 是否误用 right、GND/电压表方向；
+      2. 折点是否落在元件符号框内（“线从器件中间穿过”的根因）；
+      3. 是否存在斜线段；
+      4. 线段是否穿过其它元件本体。
+
+    规范与「为什么这样画」的说明收录在 `agent/plecs/power_layout.py` 顶部。
+    """
+
+    try:
+        path = _validate_plecs_path(model_file)
+
+    except ValueError as exc:
+        return f"参数无效：{exc}"
+
+    try:
+        layout_mod = _import_agent_module("agent.plecs.power_layout")
+        findings = layout_mod.validate_layout(path)
+        report = layout_mod.format_findings(findings)
+        rules = layout_mod.describe_rules()
+
+    except Exception as exc:                                   # noqa: BLE001
+        return f"布局检查失败：{type(exc).__name__}: {exc}"
+
+    return "\n".join([
+        f"文件：{path}",
+        report,
+        "",
+        rules,
     ])
 
 

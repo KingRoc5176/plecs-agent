@@ -1362,6 +1362,26 @@ BUCK 布局的实测安全值——间距太密时 PLECS 会把连线压在元�
 
 并自动避开模板模型里已有元件的坐标。坐标只给一半会直接报错，不猜。
 
+### 功率级布局规范（V8.5，源码见 `plecs/power_layout.py`）
+
+这些规则是单相全桥功率回路反复返工后固化下来的，生成前先定朝向、再摆坐标、
+最后布线：
+
+- **横向 L/R 串接用 `left`**（1 左、2 右）。用 `right` 会把端口镜像，
+  L1.2 跑到左边、RL1.1 跑到右边，连线直接穿过两个符号。
+- **母线源 `DCVoltageSource` 用 `down + flipped on`**，+ 在顶部接母线正；
+  `flipped off` 会把 + 镜像到下方，等于反接。
+- **电容 `Capacitor` 用 `down + flipped on`**，+ 在上。
+- **电压表 `Voltmeter` 用 `up + flipped off`**：1 上、2 下、3 信号在右；
+  用 `down` 时信号端口在左，接右侧 Out 会穿过圆圈。
+- **接地 `Ground` 用 `up`**；**MOSFET 用 `up + off`**（漏极在上、源极在下）。
+- 梯状布局：上下母线轨、双桥臂竖直、两中点故意错层、右中点经专用竖直通道
+  接到 NEUTRAL 轨，电容组竖挂在 LINE/NEUTRAL 之间，负载与电压表在最右。
+
+`plecs_build_circuit` 会对省略 `rotation`/`flipped` 的元件自动套用上述规范；
+构建完成后自动跑 `validate_layout`（朝向 / 折点落框 / 斜线 / 穿本体），
+也可以用 `plecs_power_layout_check` 单独检查任意 `.plecs`。
+
 `links`（连线）三种写法：
 
 ```python
