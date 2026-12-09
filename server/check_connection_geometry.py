@@ -255,6 +255,12 @@ def check_file(path: Path) -> tuple[list[str], list[str]]:
     for index, (keyword, body, _, _) in enumerate(iter_blocks(text)):
         if keyword != "Connection":
             continue
+
+        # 信号线允许 Simulink 风格斜直连（PLECS 信号线本来就是直线）；
+        # 正交性只约束电气线（斜电气线拖动元件时会触发 PLECS 内部断言）。
+        if (field(body, "Type") or "").strip() == "Signal":
+            continue
+
         connection = parse_connection(body)
         src = connection["src_component"]
         src_terminal = connection["src_terminal"]

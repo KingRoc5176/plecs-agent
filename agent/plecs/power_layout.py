@@ -274,8 +274,11 @@ def validate_layout(model_path) -> list:
                 "%s(%s) 用 right：端口左右镜像，横向串接容易穿符号；"
                 "串接建议 left" % (b.name, kind)))
 
-    # 3.2 折点不得落在任何元件框内
+    # 3.2 折点不得落在任何元件框内（只查电气线；信号线允许 Simulink 风格斜直连）
     for connection in document.connections:
+        if connection.get("type") == "Signal":
+            continue
+
         for link in connection.get("links") or []:
             for point in link.get("points") or []:
                 for name, rect in rects.items():
@@ -288,8 +291,11 @@ def validate_layout(model_path) -> list:
                                link.get("to"), link.get("to_terminal"),
                                tuple(point), name, kinds.get(name))))
 
-    # 3.3 斜线 / 穿本体
+    # 3.3 斜线 / 穿本体（只查电气线）
     for connection in document.connections:
+        if connection.get("type") == "Signal":
+            continue
+
         src = connection.get("src")
         src_terminal = connection.get("src_terminal")
         start = terminal_xy(src, src_terminal, positions, directions, kinds)
