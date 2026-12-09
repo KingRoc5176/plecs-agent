@@ -84,8 +84,9 @@ TERMINAL_OFFSETS = {
     ("MosfetWithDiode", "down", "off"): {1: (0, 19), 2: (0, -21), 3: (-29, 0)},
     ("MosfetWithDiode", "right", "off"): {1: (-19, 0), 2: (21, 0), 3: (0, -29)},
     ("MosfetWithDiode", "left", "off"): {1: (19, 0), 2: (-21, 0), 3: (0, -29)},
-    ("Inductor", "right", "off"): {1: (-27, 0), 2: (27, 0)},
-    ("Inductor", "left", "off"): {1: (27, 0), 2: (-27, 0)},
+    # 注意左右是镜像的：BUCK.plecs 实测 direction=left 时 1 在左、2 在右。
+    ("Inductor", "right", "off"): {1: (27, 0), 2: (-27, 0)},
+    ("Inductor", "left", "off"): {1: (-27, 0), 2: (27, 0)},
     ("Inductor", "up", "off"): {1: (0, -27), 2: (0, 27)},
     ("Inductor", "down", "off"): {1: (0, 27), 2: (0, -27)},
     ("Capacitor", "down", "on"): {1: (0, -24), 2: (0, 11)},
@@ -94,11 +95,14 @@ TERMINAL_OFFSETS = {
     ("Capacitor", "up", "off"): {1: (0, 24), 2: (0, -11)},
     ("Resistor", "down", "on"): {1: (0, -19), 2: (0, 16)},
     ("Resistor", "down", "off"): {1: (0, -19), 2: (0, 16)},
-    ("Resistor", "right", "off"): {1: (-20, 0), 2: (20, 0)},
-    ("Resistor", "left", "off"): {1: (20, 0), 2: (-20, 0)},
-    ("Voltmeter", "down", "on"): {1: (0, -14), 2: (0, 21), 3: (-15, 0)},
-    ("Voltmeter", "up", "off"): {1: (0, 14), 2: (0, -21), 3: (-15, 0)},
+    ("Resistor", "right", "off"): {1: (20, 0), 2: (-20, 0)},
+    ("Resistor", "left", "off"): {1: (-20, 0), 2: (20, 0)},
+    # 电压表 up（BUCK 实测）：1 在上、2 在下、3（信号）在右。
+    ("Voltmeter", "up", "off"): {1: (0, -60), 2: (0, 60), 3: (40, 0)},
+    ("Voltmeter", "down", "on"): {1: (0, 60), 2: (0, -60), 3: (-40, 0)},
     ("Ground", "right", "off"): {1: (0, 0)},
+    ("Ground", "up", "off"): {1: (0, 0)},
+    ("Ground", "down", "off"): {1: (0, 0)},
     ("Output", "right", "off"): {1: (-10, 0)},
 }
 
