@@ -1,2 +1,0 @@
-﻿已补充解释： D:\PLECS\PLECS_AGENT\results\baseline\v33_baseline_1s.json
-keys: ['stage', 'created_at', 'run_id', 'model_name', 'model_file', 'stop_time_s', 'time_start_s', 'time_end_s', 'sample_count', 'channel_count', 'channels', 'switching_frequency_hz', 'reference_v', 'pi_snapshot_before', 'pi_snapshot_after', 'checks', 'metrics', 'data_archive', 'latest_json', 'integrity', 'supplementary', 'supplemented_at', 'interpretation', 'interpreted_at']

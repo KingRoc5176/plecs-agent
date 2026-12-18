@@ -33,21 +33,47 @@ class ConfigError(RuntimeError):
     """配置缺失或取值非法。"""
 
 
-# .env 上一次加载时的 mtime（用来判断文件是否被改过）
+# 上一次加载时的 (文件路径, mtime)：用来判断文件是否被改过 / 换了文件
 _DOTENV_STATE: dict = {}
 
 
+def _dotenv_candidates() -> list:
+    """按优先级列出 .env 的候选位置。
+
+    1. `PLECS_AGENT_ENV_FILE` 显式指定（队友想把 key 放在任意位置时用）；
+    2. 项目根目录（git clone 方式，与以前一致）；
+    3. 当前工作目录（在别的目录启动 MCP 客户端时也能认）；
+    4. `~/.plecs-agent/.env`（pip 安装后 PROJECT_ROOT 是 site-packages，
+       那里不会有 .env，用户主目录是唯一合理的位置）。
+    """
+
+    candidates = []
+
+    explicit = os.environ.get("PLECS_AGENT_ENV_FILE", "").strip()
+
+    if explicit:
+        candidates.append(Path(explicit).expanduser())
+
+    candidates.append(PROJECT_ROOT / ".env")
+    candidates.append(Path.cwd() / ".env")
+    candidates.append(Path.home() / ".plecs-agent" / ".env")
+
+    return candidates
+
+
 def _load_dotenv_if_present() -> None:
-    """项目根目录存在 .env 时加载。
+    """存在 .env 时加载（候选位置见 `_dotenv_candidates`，取第一个存在的）。
 
     默认不覆盖已有环境变量（系统环境优先）。但 .env **文件内容变化**时
     会用新值覆盖一次——否则 `override=False` 会让进程里第一次读到的旧值
     一直生效，出现「改了 .env 却怎么都不生效、必须重启进程」的坑。
     """
 
-    env_file = PROJECT_ROOT / ".env"
+    env_file = next(
+        (path for path in _dotenv_candidates() if path.is_file()), None
+    )
 
-    if not env_file.is_file():
+    if env_file is None:
         return
 
     try:
@@ -63,10 +89,13 @@ def _load_dotenv_if_present() -> None:
         stamp = None
 
     previous = _DOTENV_STATE.get("mtime")
-    changed = stamp is not None and previous is not None and stamp != previous
+    same_file = _DOTENV_STATE.get("file") == str(env_file)
+    changed = (stamp is not None and previous is not None
+               and same_file and stamp != previous)
 
     load_dotenv(env_file, override=changed)
     _DOTENV_STATE["mtime"] = stamp
+    _DOTENV_STATE["file"] = str(env_file)
 
 
 def _env_str(name: str, default: str) -> str:

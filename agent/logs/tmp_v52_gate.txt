@@ -1,9 +1,0 @@
-﻿鍏冧欢鎬绘暟锛歿'MosfetWithDiode': 15, 'Mosfet': 17, 'Ground': 5}
-
-Mosfet/right/off:3 dst                   n=1
-     offset (0, -80)   test1.plecs
-MosfetWithDiode/right/on:3 dst           n=1
-     offset (0, -40)   state_space_matrices.plecs
-MosfetWithDiode/up/off:3 dst             n=2
-     offset (-125, 0)   BOOST.plecs
-     offset (-125, 0)   BUCK.plecs

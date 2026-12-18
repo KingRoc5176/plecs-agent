@@ -64,6 +64,8 @@ import os
 import re
 from pathlib import Path
 
+from .install_paths import install_files
+
 __all__ = [
     "LIBRARY_CANDIDATES", "DEFAULT_FRAME", "VERTICAL_DIRECTIONS", "MEASURED_PATH",
     "load_library_frames", "library_frames", "reset_library_cache",
@@ -75,14 +77,22 @@ __all__ = [
 # PLECS 元件库：每个 Type 的 Frame 就是它的图标边界。
 # 4.8 起 PLECS 装在 D:\PLECS4.8.2（旧版仍在 D:\PLECS4.7.5，两者可并存），
 # 按候选顺序找第一个存在的；换安装位置时用环境变量 PLECS_COMPONENTS 覆盖首选。
+# 队里其他人的 PLECS 在别的盘时设 PLECS_INSTALL_DIR（见 install_paths.py）。
 LIBRARY_CANDIDATES = (
     r"D:\PLECS4.8.2\components.plecs",
     r"D:\PLECS4.7.5\components.plecs",
 )
 
+# PLECS_INSTALL_DIR 下的 components.plecs 优先于上面两条默认候选；
+# PLECS_COMPONENTS（单个文件）优先级最高。两者都没设时候选与原来逐字一致。
+_INSTALL_LIBRARY = install_files("components.plecs")
+
 _ENV_LIBRARY = os.environ.get("PLECS_COMPONENTS")
 if _ENV_LIBRARY:
-    LIBRARY_CANDIDATES = (_ENV_LIBRARY,) + LIBRARY_CANDIDATES
+    LIBRARY_CANDIDATES = (
+        (_ENV_LIBRARY,) + _INSTALL_LIBRARY + LIBRARY_CANDIDATES)
+elif _INSTALL_LIBRARY:
+    LIBRARY_CANDIDATES = _INSTALL_LIBRARY + LIBRARY_CANDIDATES
 
 # 实测尺寸表：由 results/TEST/symbol_probe.plecs 导出 SVG 后反解而来（V7.11）
 MEASURED_PATH = Path(__file__).with_name("symbol_frames.json")

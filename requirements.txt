@@ -1,0 +1,15 @@
+# PLECS Agent 运行依赖（git clone 方式安装时用：pip install -r requirements.txt）
+# pip 方式（pip install . / pip install git+<url>）会从 pyproject.toml 读同一份依赖。
+
+mcp>=1.2.0
+numpy>=1.26
+matplotlib>=3.8
+httpx>=0.27
+python-dotenv>=1.0
+
+# ---- 可选：只有 plecs_screenshot（窗口截图）需要 ----
+pillow>=10.0
+pywin32>=306; sys_platform == "win32"
+
+# ---- 可选：跑 pytest 用例时才需要 ----
+# pytest>=8.0

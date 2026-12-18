@@ -33,13 +33,19 @@ from .llm_client import LLMClient
 from .mcp_client import MCPToolError
 from .optimizer import ExperimentMemory, parse_goal
 from .optimizer.model_reader import read_operating_point
+from .plecs.install_paths import install_dirs
 from .tuning.bridge import BridgeError, PlecsBridge
 from .tuning.engine import AutoTuner, TunerError, TunerSettings
 from .tuning.metrics import Goals
 from .tuning.params import ParamSet
 
 MODEL = "双向DCDC_agent_v3_test"
-MODEL_FILE = "D:/PLECS4.7.5/projects/双向DCDC_agent_v3_test.plecs"
+
+# 模型文件路径不再写死盘符：PLECS_INSTALL_DIR 有值时用它的第一个目录，
+# 否则沿用老路径 D:\PLECS4.7.5（与原来逐字一致）
+_DEFAULT_INSTALL = (install_dirs() or (Path(r"D:\PLECS4.7.5"),))[0]
+MODEL_FILE = str(
+    _DEFAULT_INSTALL / "projects" / "双向DCDC_agent_v3_test.plecs")
 CTRL_V = "%s/Continuous PID\nController1" % MODEL
 CTRL_I = "%s/Continuous PID\nController" % MODEL
 BATTERY = "%s/Li-ion\nRC Model" % MODEL

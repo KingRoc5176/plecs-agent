@@ -1033,9 +1033,15 @@ def text_roundtrip(model_path, *, with_geometry: bool = True,
 # CLI
 # ---------------------------------------------------------------------------
 
-# 空画布模板：仓库自己的 results\TEST（按本文件位置推导，搬目录不用改）
-DEFAULT_TEMPLATE = str(
+# 空画布模板：优先用仓库自己的 results\TEST（按本文件位置推导，搬目录不用改）；
+# pip 安装（没有 results\）或别人刚 clone 下来（results\ 不入库）时，
+# 回退到随包分发的 templates\blank_canvas.plecs —— 内容与 agent_test1.plecs 相同。
+_RESULTS_TEMPLATE = (
     Path(__file__).resolve().parents[2] / "results" / "TEST" / "agent_test1.plecs")
+_BUNDLED_TEMPLATE = Path(__file__).resolve().with_name("templates") / "blank_canvas.plecs"
+
+DEFAULT_TEMPLATE = str(
+    _RESULTS_TEMPLATE if _RESULTS_TEMPLATE.is_file() else _BUNDLED_TEMPLATE)
 
 
 def _report_wiring(model_path) -> None:

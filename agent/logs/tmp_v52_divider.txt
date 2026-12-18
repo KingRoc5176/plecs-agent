@@ -1,6 +1,0 @@
-﻿A. 鎶樼偣璧颁腑鐐癸細
-  mid      FAIL锛歮ethod execution error: Unconnected terminals overlapped by other elements were found in the following schematics:
-B. 涓嶅甫 Points锛?
-  none     FAIL锛歋imulation error: Error: Undefined physical measurements.
-C. 鐙楄吙鎶樼偣锛?
-  dogleg   FAIL锛歮ethod execution error: Unconnected terminals overlapped by other elements were found in the following schematics:

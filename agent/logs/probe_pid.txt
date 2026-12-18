@@ -1,7 +1,0 @@
-PATH: '双向DCDC/Continuous PID\nController'
-  TYPE: list
-  VALUE: [['Name', 'Continuous PID\nController'], ['Type', 'Subsystem'], ['CommentStatus', 'Active'], ['cont_type', 'PID'], ['par_source', 'internal'], ['kp', '0.046053'], ['ki', '41.8663'], ['kd', '0'], ['kf', '1'], ['ex_reset', 'none'], ['x0_source', 'internal'], ['x0', '0'], ['ex_sat', 'internal'], ['sat_lim', 'constant'], ['up_limit', 'inf'], ['low_limit', '-inf'], ['aw_method', 'none'], ['kbc', '1']]
-PATH: '双向DCDC/Continuous PID Controller'
-  ERROR: Fault: <Fault -32500: "method execution error: Invalid component path: '双向DCDC/Continuous PID Controller'.">
-PATH: '双向DCDC/PID'
-  ERROR: Fault: <Fault -32500: "method execution error: Invalid component path: '双向DCDC/PID'.">

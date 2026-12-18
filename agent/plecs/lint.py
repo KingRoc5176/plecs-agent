@@ -20,6 +20,8 @@ R6 duplicate-point       相邻折点重合（真正的冗余点）             
 R7 component-overlap     两个元件中心几乎重合                       warning
 R8 box-overlap           两个元件的图标外框相交（看得见的重叠）      warning / info
 
+R9 input-bend-clearance  不同信号的相邻输入折线同轴且过近             warning
+
 R1 的口径是**实测校准**过的，不是猜的：
   - 手工模型 `双向DCDC.plecs` 里有 15 条「单目标、无折点」的连线，渲染完全正常；
     PLECS 对这类连线自己算一条干净的单折路径（保存时才按需补 Points）。所以
@@ -126,6 +128,8 @@ RULES = (
          "两个元件中心几乎重合，画面会叠在一起"),
     Rule("R8", "box-overlap", "warning",
          "两个元件的图标外框相交；无库 Frame 的元件只能估算判定（降级为 info）"),
+    Rule("R9", "input-bend-clearance", "warning",
+         "同一元件不同信号的末段折线共线且间距不超过一格，检查输入端走线"),
 )
 
 RULES_BY_CODE = {rule.code: rule for rule in RULES}
@@ -456,6 +460,51 @@ def _check_terminal_multiuse(findings, connections, rules) -> None:
             uses[0][1]))
 
 
+def _check_input_bends(findings, connections, rules) -> None:
+    """R9：检查不同信号在同一元件输入端前的最后一段显式折线。
+
+    只检查文件提供的折点，不推断端子位置。同一信号的分支允许共用主干。
+    典型问题是两个输入共用一个折弯列，间隔仅一格，紧贴输入箭头。
+    """
+    if "R9" not in rules:
+        return
+
+    lanes = {}
+    for conn in connections:
+        if conn.get("type") != "Signal":
+            continue
+        source = (conn["src"], conn["src_terminal"])
+        for link in conn["links"]:
+            points = link["points"]
+            if len(points) < 2 or not link["to"]:
+                continue
+            a, b = points[-2:]
+            if a[0] == b[0] and a[1] != b[1]:
+                axis = 0
+            elif a[1] == b[1] and a[0] != b[0]:
+                axis = 1
+            else:
+                continue
+            key = (link["to"], axis, a[axis])
+            lo, hi = sorted((a[1 - axis], b[1 - axis]))
+            terminal = link["to_terminal"]
+            lane = lanes.setdefault(key, [])
+            for other, port, start, end in lane:
+                if other == source or port == terminal:
+                    continue
+                gap = max(lo, start) - min(hi, end)
+                if gap > 5:  # PLECS 4.7 的一格
+                    continue
+                detail = ("重叠或相接" if gap <= 0 else "只相隔 %d 个坐标单位" % gap)
+                findings.append(LintFinding(
+                    "R9", "warning", "%s 端口 %s / %s" % (link["to"], port, terminal),
+                    "%s 与 %s 的末段折线在 %s=%s 上%s，建议一路对齐输入端直连，另一路错开拐点"
+                    % (_label(*other), _label(*source), "xy"[axis], a[axis], detail),
+                    conn["line_range"]))
+            lane.append((source, terminal, lo, hi))
+
+
+
 def _check_overlap(findings, positions, rules, overlap_gap) -> None:
     """R7：两个元件中心几乎重合。"""
 
@@ -575,6 +624,7 @@ def lint_document(document, *, outbound_limit: int = DEFAULT_OUTBOUND_LIMIT,
         _check_mixed_target(report.findings, document, connection, selected)
 
     _check_terminal_multiuse(report.findings, connections, selected)
+    _check_input_bends(report.findings, connections, selected)
     _check_overlap(report.findings, positions, selected, overlap_gap)
     _check_box_overlap(report.findings, document, positions, selected,
                        report.notes)

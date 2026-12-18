@@ -43,4 +43,8 @@ collect_ignore = [
     # V8.1 搬家回归：L5 会真的载入模型 + 仿真（默认自动跳过，但 pytest
     # 收集阶段是 import，等于把整篇跑一遍，所以必须排除）
     "v81_migration_test.py",
+    # V8.2 / V8.3 也是脚本式（模块级读本机 ~/.codex/config.toml / 读样例模型，
+    # 缺文件直接 sys.exit），pytest 收集阶段 import 会中断整个会话，必须排除
+    "v82_codex_mcp_test.py",
+    "v83_power_layout_test.py",
 ]

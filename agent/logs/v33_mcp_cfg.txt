@@ -1,7 +1,0 @@
-﻿[C:\Users\21567\AppData\Roaming\Code\User\globalStorage\saoudrizwan.claude-dev\settings\cline_mcp_settings.json] exists=True
-[C:\Users\21567\AppData\Roaming\Code\User\mcp.json] exists=False
-[C:\Users\21567\AppData\Roaming\Claude\claude_desktop_config.json] exists=False
---- search ---
-C:\Users\21567\AppData\Roaming\Code\User\globalStorage\saoudrizwan.claude-dev\cache\mcp_marketplace_catalog.json
-C:\Users\21567\AppData\Roaming\Code\User\globalStorage\saoudrizwan.claude-dev\settings\cline_mcp_settings.json
-C:\Users\21567\AppData\Roaming\Code\User\sync\mcp\lastSyncmcp.json

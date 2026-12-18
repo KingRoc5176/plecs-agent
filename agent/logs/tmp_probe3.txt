@@ -1,6 +1,0 @@
-﻿v52_buck_test/V_dc -> [['Name', 'V_dc'], ['Type', 'DCVoltageSource'], ['CommentStatus', 'Active']]
-v52_buck_test/BUCK_S1 ERR <Fault -32500: "method execution error: Invalid component path: 'v52_buck_test/BUCK_S1'.">
-v52_buck_test/R1 -> [['Name', 'R1'], ['Type', 'Resistor'], ['CommentStatus', 'Active']]
-load src 0
-vector_circuit/V_dc -> [['Name', 'V_dc'], ['Type', 'DCVoltageSource'], ['CommentStatus', 'Active']]
-vector_circuit/R1 -> [['Name', 'R1'], ['Type', 'Resistor'], ['CommentStatus', 'Active']]

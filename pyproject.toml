@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plecs-agent"
+version = "8.5.0"
+description = "PLECS Agent：MCP Server + Agent，自然语言驱动 PLECS 仿真、波形分析与双闭环 PI 整定"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "PLECS Agent contributors" }]
+keywords = ["PLECS", "MCP", "LLM", "power-electronics", "simulation", "tuning"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+]
+# 运行时依赖：只有这 5 个是 MCP Server 起得来、跑得动仿真分析所必需的。
+# 截图工具（plecs_screenshot）另需 pillow + pywin32，放在可选依赖 [gui] 里。
+dependencies = [
+    "mcp>=1.2.0",
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+    "httpx>=0.27",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+gui = ["pillow>=10.0", "pywin32>=306"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+# 在任意 MCP 客户端里作为 command 直接使用：plecs-agent-mcp（不带参数也能找到服务端）
+plecs-agent-mcp = "agent.mcp_launcher:main"
+# 自然语言命令行：plecs-agent "加载BUCK模型并仿真，分析输出纹波"
+plecs-agent = "agent.__main__:main"
+# 打印给队友粘贴的 MCP 配置（json / toml）：plecs-agent-config --format all
+plecs-agent-config = "agent.mcp_config:main"
+
+[tool.setuptools]
+packages = ["agent", "agent.plecs", "agent.tuning", "agent.optimizer", "server"]
+# 只打包里显式声明的文件：不加这句 setuptools 会把工作区里 MANIFEST/VCS 能看到的
+# 文件一并塞进 wheel（实测会把 server/_t_*.py 这类调试脚本带进去）。
+include-package-data = false
+
+[tool.setuptools.package-data]
+"agent.plecs" = ["symbol_frames.json", "templates/*.plecs"]

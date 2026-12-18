@@ -32,6 +32,7 @@ from .config import AgentConfig, ConfigError, PROJECT_ROOT
 from .llm_client import LLMClient, LLMError
 from .mcp_client import MCPToolError
 from .optimizer import ExperimentMemory, parse_goal
+from .plecs.install_paths import install_dirs
 from .tuning.bridge import BridgeError
 from .tuning.engine import AutoTuner, TunerError, TunerSettings
 from .tuning.metrics import Goals
@@ -39,7 +40,12 @@ from .tuning.params import GuardError, ParamSet
 from .tuning.records import new_task_id
 
 DEFAULT_MODEL = "双向DCDC_agent_v3_test"
-DEFAULT_MODEL_FILE = "D:/PLECS4.7.5/projects/双向DCDC_agent_v3_test.plecs"
+
+# 模型文件路径不再写死盘符：PLECS_INSTALL_DIR 有值时用它的第一个目录，
+# 否则沿用老路径 D:\PLECS4.7.5（与原来逐字一致）
+_DEFAULT_INSTALL = (install_dirs() or (Path(r"D:\PLECS4.7.5"),))[0]
+DEFAULT_MODEL_FILE = str(
+    _DEFAULT_INSTALL / "projects" / "双向DCDC_agent_v3_test.plecs")
 
 EXIT_OK = 0
 EXIT_CONFIG = 2

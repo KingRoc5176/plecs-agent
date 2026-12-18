@@ -1,8 +1,0 @@
-﻿A 字段： ['channel_count', 'max_step_s', 'model_name', 'run_id', 'sample_count', 'saved_at', 'stop_time_s', 'time', 'time_end_s', 'time_span_s', 'time_start_s', 'values']
-B 字段： ['channel_count', 'max_step_s', 'model_name', 'run_id', 'sample_count', 'saved_at', 'time', 'time_end_s', 'time_span_s', 'time_start_s', 'values']
-A stop_time_s = 1.0  max_step_s = None
-B stop_time_s = None  max_step_s = None
-A 点数 159987 / 通道 2 ；B 点数 159987 / 通道 2
-A 区间 0.000000~1.000000 ；B 区间 0.000000~1.000000
-时间轴完全一致： True
-两个通道全部数据完全一致： True

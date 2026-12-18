@@ -55,7 +55,12 @@ proxy = xmlrpc.client.ServerProxy(
 # 安装目录，最后迁到现在的独立目录——每次搬动都会打断写死路径的 MCP 服务（V8.1）。
 AGENT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-RESULTS_DIR = os.path.join(AGENT_ROOT, "results")
+# 结果目录：缺省仍是仓库内的 results/（与原行为逐字一致）。
+# pip 安装时代码落在 site-packages（不该往那里写数据），或想把产物挪到别处，
+# 用 PLECS_AGENT_RESULTS_DIR 覆盖；agent/mcp_launcher.py 在「非仓库目录」下
+# 会自动把它设为 ~/.plecs-agent/results，不需要手工填。
+RESULTS_DIR = (os.environ.get("PLECS_AGENT_RESULTS_DIR", "").strip()
+               or os.path.join(AGENT_ROOT, "results"))
 
 LATEST_SIMULATION_JSON = os.path.join(
     RESULTS_DIR,
@@ -957,7 +962,17 @@ _OUTPUT_SOURCE_QUANTITY = {
 }
 
 # 按模型名定位 .plecs 时要搜索的目录。只读：找不到就如实说找不到。
-MODEL_SEARCH_ROOTS = (
+#
+# 队友机器上 PLECS 未必装在 D:\PLECS4.x：设环境变量 PLECS_INSTALL_DIR
+# （多个目录用 os.pathsep 分隔，Windows 是分号）后，它的 <安装目录>\projects
+# 会排在最前面；下面两条默认候选不动，未设置环境变量时行为不变。
+_ENV_PROJECT_ROOTS = tuple(
+    os.path.join(part.strip().strip('"'), "projects")
+    for part in os.environ.get("PLECS_INSTALL_DIR", "").split(os.pathsep)
+    if part.strip().strip('"')
+)
+
+MODEL_SEARCH_ROOTS = _ENV_PROJECT_ROOTS + (
     r"D:\PLECS4.7.5\projects",   # 用户工程目录仍在 4.7.5 安装目录下
     r"D:\PLECS4.8.2\projects",   # 4.8.2 下自建 projects 时也能找到（不存在则跳过）
     os.path.join(RESULTS_DIR, "schematics"),
@@ -6548,7 +6563,8 @@ def plecs_tune_pi(
                 "无法运行完整整定：LLM 配置不可用。\n"
                 f"原因：{type(exc).__name__}: {exc}\n"
                 "处理方式（任选其一）：\n"
-                "  1. 在项目根目录 D:\\PLECS_AGENT 放一个 .env，写入 "
+                f"  1. 在项目根目录 {AGENT_ROOT}（pip 安装时用 ~/.plecs-agent/.env）"
+                "放一个 .env，写入 "
                 "PLECS_AGENT_API_KEY=...（可参考 .env.example）；\n"
                 "  2. 传 safety_only=True —— 该模式不需要 LLM，"
                 "可先验证「读写 PI + 短时仿真」这条链路。"

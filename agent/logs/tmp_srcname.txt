@@ -1,3 +1,0 @@
-﻿Plecs {
-  Name          "vector_circuit"
-  Version       "4.7"

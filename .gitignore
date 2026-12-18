@@ -1,10 +1,31 @@
 # 本地配置（含 API 密钥，绝不提交）
 .env
+.env.local
+.env.*.local
 
 # Python
 __pycache__/
 *.py[cod]
+*.egg-info/
+build/
+dist/
+dist_wheel/
+.pytest_cache/
 
 # 仿真产物（体积大、可再生，不入库/不随源码包分发）
 results/
-.pytest_cache/
+
+# ---- 运行日志 / 调试中间产物（不入库：体积大且含本机路径）----
+agent/logs/
+codex/
+*.log
+*.npz
+*.bak
+*.bak_*
+server/*.bak*
+server/_*
+!server/__init__.py
+server/sch_final*.png
+*.autosave
+*.epro2
+.easyeda/

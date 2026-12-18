@@ -1,5 +1,0 @@
-﻿autoconnect: 1 connection(s), mode=connect 鈥?1 new, 0 already-connected, 0 conflict
-  鉁?U1:7 鈫?OCSET [net_label]: left offset=40 end=(390.00,630.00) score=1084.00
-      鈿?WARN 钀界偣甯︾棔(score=1084):label collides with an existing flag/port/label 鈥斺€?寤鸿鎸欢鑵句綅鍚庨噸杩?      wire=0ca8b0566afc9d94 flag=3fdbdc7fb248841e
-      rejected right offset=40 score=1000010604.00 鈥?寮曞嚭鏂瑰悜涓嶆部寮曡剼鏈濆鏂瑰悜锛坔ard reject锛?      rejected down  offset=40 score=3000010094.00 鈥?stub crosses a non-target pin (hard reject)
-      rejected up    offset=40 score=3000010104.00 鈥?stub crosses a non-target pin (hard reject)

@@ -1,9 +1,0 @@
-﻿V_dc:1 — L_test:1（Wire，无折点）→ tmp_v52_det.plecs 第 210~216 行
-L_test:2 — R_test:1（Wire，无折点）→ tmp_v52_det.plecs 第 217~223 行
-R_test:2 — V_dc:2（Wire，无折点）→ tmp_v52_det.plecs 第 224~230 行
-load = 0
-仿真失败：
-method execution error: Unconnected terminals overlapped by other elements were found in the following schematics:
-tmp_v52_det
-
-To view all involved components, choose 'Show highlighted' from the View menu.

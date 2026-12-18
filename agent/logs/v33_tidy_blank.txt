@@ -1,3 +1,0 @@
-﻿原文件换行： '\r\n'
-原片段 repr： '    return "\\n".join(lines)\r\n\r\n\r\n\r\n\r\n\r\n\r\n'
-已整理为： '    return "\\n".join(lines)\r\n\r\n\r\n'

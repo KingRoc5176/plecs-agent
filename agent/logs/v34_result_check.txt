@@ -1,5 +1,0 @@
-﻿keys: ['stage', 'model', 'voltage_loop_fixed', 'sim_settings', 'rounds', 'baseline', 'best', 'improvement_vs_baseline', 'selection_reason', 'reproducibility', 'caveats']
-best: {"label": "C1_kp_x1.2", "run_id": "run_20261105_182631_c1d9f8", "i_kp": "0.0552636", "i_ki": "41.8663", "i_peak_startup_a": 26.936721, "i_mean_100ms_a": -5.72156, "i_rms_100ms_a": 5.815306, "i_pp_2ms_a": 3.157491, "i_ripple_20k_a": 3.157677, "v_settle_2pct_ms": 5.625, "v_rise_10_90_ms": 2.75, "v_overshoot_lp_pct": -0.001454, "v_mean_100ms": 59.999127, "v_ss_err_mv": -0.872954, "v_pp_100ms_lp": 7.44e-07, "v_pp_2ms": 2.046592, "v_ripple_20k": 2.046359, "i_charge_0_5ms_as": 0.054883}
-improve: {"i_peak_startup_a": -0.959613, "i_peak_startup_pct": -3.4399, "v_settle_ms": 0.25, "v_settle_pct": 4.2553, "v_steady_err_mv": -1e-06, "v_pp_2ms": -1e-06, "i_ripple_20k": 1e-06, "i_charge_0_5ms_as": -0.000305}
-repro: {"best_run": "run_20261105_182631_c1d9f8", "repro_run": "run_20261105_182807_03fad9", "time_axis_identical": true, "max_abs_deviation": 0.0, "channels_compared": 3}
-rounds: 5

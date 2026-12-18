@@ -1,6 +1,0 @@
-﻿鍐欏叆 d:\PLECS\PLECS_AGENT\results\schematics\TmpBuckOrig.plecs锛?660 琛岋級
-  load -> 0
-  simulate -> OK锛岃繑鍥炲瓧娈?['Time', 'Values']
-鍐欏叆 d:\PLECS\PLECS_AGENT\results\schematics\TmpBuckNoPoints.plecs锛?622 琛岋級
-  load -> 0
-  simulate -> OK锛岃繑鍥炲瓧娈?['Time', 'Values']

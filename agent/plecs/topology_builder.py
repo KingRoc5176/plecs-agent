@@ -46,6 +46,7 @@ from .component_wirer import (ELECTRICAL_WIRE_TYPE, SIGNAL_WIRE_TYPE,
                               connect_components_batch, electrical_nets,
                               list_connections)
 from . import template_cache
+from .install_paths import install_subdirs
 from .routing import (BOX_HALF_HORIZONTAL, BOX_HALF_VERTICAL, GRID,
                       outside_symbols, relative_points, route_from,
                       route_points)
@@ -74,6 +75,14 @@ TEMPLATE_ROOTS = (
     Path(r"D:\PLECS4.8.2\demos"),
     Path(r"D:\PLECS4.8.2\tsps"),
 )
+
+# 队友机器上的 PLECS 不在 D:\PLECS4.x 时设 PLECS_INSTALL_DIR（见 install_paths.py），
+# 它的这些子目录会排在最前面；未设置时为空元组，TEMPLATE_ROOTS 与原来逐字一致。
+_ENV_TEMPLATE_ROOTS = install_subdirs(
+    "projects", "examples", "MODE", "tsps", "demos")
+
+if _ENV_TEMPLATE_ROOTS:
+    TEMPLATE_ROOTS = _ENV_TEMPLATE_ROOTS + TEMPLATE_ROOTS
 
 # 默认布局大小（供 origin 缺省时估算放置区域）
 LAYOUT_WIDTH = 1120
