@@ -57,7 +57,10 @@ git clone <你的仓库地址> D:\PLECS_AGENT
 cd /d D:\PLECS_AGENT
 pip install -r requirements.txt
 copy .env.example .env
+python -m agent.mcp_config --install codex
 ```
+
+最后一条命令把 MCP 配置直接写进客户端（把 `codex` 换成 `cline` / `cursor` / `claude` 即可）。
 
 > 目录名建议保持 `PLECS_AGENT`：迁移回归测试会核对仓库根目录名，其它功能对目录名无要求。
 
@@ -92,6 +95,20 @@ plecs-agent-config
 
 会同时打印两份：**JSON**（Cline / Cursor / Claude Desktop / Windsurf）和
 **TOML**（Codex CLI）。复制粘贴即可。
+
+更省事：**直接写进客户端配置文件**，不用复制粘贴、也不用找文件：
+
+```bat
+python -m agent.mcp_config --install codex    :: ~/.codex/config.toml
+python -m agent.mcp_config --install cline    :: cline_mcp_settings.json
+python -m agent.mcp_config --install cursor   :: ~/.cursor/mcp.json
+python -m agent.mcp_config --install claude   :: claude_desktop_config.json
+```
+
+- 写之前自动备份为 `<原文件名>.bak-plecs-agent`；
+- 已有同名服务段会**整段替换**（重复执行结果一致，不会越写越长）；
+- 同一文件里的其它 MCP 服务原样保留；
+- 写完**重启客户端**即可，然后让它执行 `plecs_model_status` 验证。
 
 ### 4.1 Codex CLI（`~/.codex/config.toml`）
 
