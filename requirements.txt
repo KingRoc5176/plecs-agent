@@ -1,7 +1,8 @@
 # PLECS Agent 运行依赖（git clone 方式安装时用：pip install -r requirements.txt）
 # pip 方式（pip install . / pip install git+<url>）会从 pyproject.toml 读同一份依赖。
 
-mcp>=1.2.0
+# 本仓库在 mcp 1.x（实测 1.30.0）上验证；2.x 未经测试，先锁 <2 防踩坑
+mcp>=1.2.0,<2
 numpy>=1.26
 matplotlib>=3.8
 httpx>=0.27

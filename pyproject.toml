@@ -22,7 +22,7 @@ classifiers = [
 # 运行时依赖：只有这 5 个是 MCP Server 起得来、跑得动仿真分析所必需的。
 # 截图工具（plecs_screenshot）另需 pillow + pywin32，放在可选依赖 [gui] 里。
 dependencies = [
-    "mcp>=1.2.0",
+    "mcp>=1.2.0,<2",
     "numpy>=1.26",
     "matplotlib>=3.8",
     "httpx>=0.27",
