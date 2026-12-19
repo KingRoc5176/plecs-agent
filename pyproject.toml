@@ -40,6 +40,8 @@ plecs-agent-mcp = "agent.mcp_launcher:main"
 plecs-agent = "agent.__main__:main"
 # 打印给队友粘贴的 MCP 配置（json / toml）：plecs-agent-config --format all
 plecs-agent-config = "agent.mcp_config:main"
+# 装完没反应时的体检：plecs-agent-doctor
+plecs-agent-doctor = "agent.doctor:main"
 
 [tool.setuptools]
 packages = ["agent", "agent.plecs", "agent.tuning", "agent.optimizer", "server"]

@@ -211,7 +211,8 @@ async def async_main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
-        config = AgentConfig.from_env()
+        # --list-tools 只连 MCP 不调 LLM，缺 API Key 不该拦住它
+        config = AgentConfig.from_env(require_api_key=not args.list_tools)
 
     except ConfigError as exc:
         TranscriptLogger().info(f"[配置错误] {exc}")

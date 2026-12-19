@@ -228,12 +228,24 @@ class AgentConfig:
     extra_env: dict = field(default_factory=dict)
 
     @classmethod
-    def from_env(cls) -> "AgentConfig":
-        """从环境变量构造配置。"""
+    def from_env(cls, require_api_key: bool = True) -> "AgentConfig":
+        """从环境变量构造配置。
+
+        require_api_key=False：只连 MCP、不调 LLM 的场景（`--list-tools`、
+        `python -m agent.doctor`）用——没有 key 时给空串而不是直接报错。
+        """
 
         _load_dotenv_if_present()
 
-        api_key, api_key_source = _resolve_api_key()
+        try:
+            api_key, api_key_source = _resolve_api_key()
+
+        except ConfigError:
+
+            if require_api_key:
+                raise
+
+            api_key, api_key_source = "", "未配置"
 
         server_path = _env_path("PLECS_AGENT_SERVER_PATH", DEFAULT_SERVER_PATH)
 
